@@ -59,7 +59,7 @@ def Xform "World"
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
         def Xform "Device" (
-            prepend references = @./assets/vortex_mixer/simready_usd/lab_vortex_mixer.usd@
+            prepend references = @./fixtures/lab_optical_comparator_fixture.usda@
         )
         {
         }

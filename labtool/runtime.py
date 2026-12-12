@@ -36,6 +36,11 @@ def run(app, meta, out):
         raise RuntimeError("missing FR3 articulation")
     if meta["task"] != "D0" and not stage.GetPrimAtPath("/World/Stand/Device/base"):
         raise RuntimeError("instrument reference did not resolve")
+    from admission import SCREENED, screen
+
+    fixture = meta["task"] in SCREENED
+    if fixture:
+        screen(stage, meta["task"])
     if kind == "demo":
         tool = stage.GetPrimAtPath(TOOL)
         if not tool:
@@ -46,12 +51,12 @@ def run(app, meta, out):
         path = str(prim.GetPath())
         if path.startswith(ARM) and prim.HasAPI(UsdPhysics.RigidBodyAPI):
             PhysxSchema.PhysxRigidBodyAPI.Apply(prim).CreateDisableGravityAttr(True)
-        if kind == "demo":
+        if kind == "demo" or fixture:
             if prim.HasAPI(UsdPhysics.CollisionAPI):
                 collision = PhysxSchema.PhysxCollisionAPI.Apply(prim)
                 collision.CreateRestOffsetAttr(0.0)
                 collision.CreateContactOffsetAttr(0.0005)
-            if prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            if kind == "demo" and prim.HasAPI(UsdPhysics.RigidBodyAPI):
                 PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.0)
 
     # One PhysX environment. Use CPU physics for contact reporting, Kit for the renderer.

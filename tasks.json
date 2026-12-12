@@ -1,11 +1,12 @@
 {
-"D0":["校准件","Button0 + Button1","press","连续同时压下两键","接触孔壁、顺次触发、惯性砸落"],
-"T1":["lab_dry_block_heater","heating_block_1","place","将第一块放入指定托盘","邻块被带出、孔碰撞体封闭、空手可夹侧边"],
-"T2":["lab_compound_microscope","fine_focus_knob_pair","rotate","细调轮转到目标角","粗调轮联动、另一端可直接拨转"],
-"T3":["lab_hotplate_stirrer","flask_clamp_wing_screw","rotate","在支架约束下使翼形螺钉达到目标角","整架移动、单指能推、夹口未联动"],
-"T4":["lab_microcentrifuge","rotor_lid","place","把脱开状态的内盖仿件放到托盘","盖能直接捏、整组被提起、碰撞穿透"],
-"T5":["lab_ph_meter","height_lock_thumb_screw","rotate","将支架侧螺钉转到目标角","单指拨动可达、支架滑移、关节仅装饰"],
-"T6":["lab_ultrasonic_bath","basket","place","将空篮移到托盘","原把手可直接提、提起整机、篮底穿模"],
-"C1":["lab_analytical_balance","left_side_sliding_door","slide","左侧门滑过可动行程的80%","直接推门用于验证控制器"],
-"C2":["lab_thermal_cycler","force_knob","rotate","转动冷态空机外露旋钮","直接拨动用于验证控制器"]
+"D0":["校准件", "Button0 + Button1", "press", "连续同时压下两键", "接触孔壁、顺次触发、惯性砸落"],
+"T1":["lab_dry_block_heater", "heating_block_1", "place", "将第一块放入指定托盘", "邻块被带出、孔碰撞体封闭、空手可夹侧边"],
+"T2":["lab_compound_microscope", "fine_focus_knob_pair", "rotate", "细调轮转到目标角", "粗调轮联动、另一端可直接拨转"],
+"T3":["lab_hotplate_stirrer", "flask_clamp_wing_screw", "rotate", "在支架约束下使翼形螺钉达到目标角", "整架移动、单指能推、夹口未联动"],
+"T4":["lab_microcentrifuge", "rotor_lid", "place", "把脱开状态的内盖仿件放到托盘", "盖能直接捏、整组被提起、碰撞穿透"],
+"T5":["lab_ph_meter", "height_lock_thumb_screw", "rotate", "将支架侧螺钉转到目标角", "单指拨动可达、支架滑移、关节仅装饰"],
+"T6":["lab_ultrasonic_bath", "basket", "place", "将空篮移到托盘", "原把手可直接提、提起整机、篮底穿模"],
+"T7":["lab_uv_vis_fixture", "filter_slide", "slide", "将深槽内滤片选择滑块沿正向推过 80% 行程", "单根细杆也可能推动"],
+"T8":["lab_polarimeter_fixture", "analyzer", "rotate", "将深井内的检偏器调节盘从 0° 转到 45°", "通用一字头也可能转动"],
+"T9":["lab_optical_comparator_fixture", "left_stop + right_stop", "press", "同时压下双通道光学比较仪的两个回弹限位件并保持", "单侧触发、先后按压、工具倾斜"]
 }

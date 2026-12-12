@@ -6,7 +6,19 @@
 
 [评测协议](docs/benchmark.md) · [任务设计](docs/suites.md) · [模型包](packages/) · [资产索引](catalog.json) · [来源与许可](NOTICE.md)
 
-> **Isaac Sim 6.1 验收分支**　20 个 FR3 工作台和静态检查已就绪。新增关节运动诊断、D0 参考工具试跑、物理步记录和复算。运行端尚未在 Isaac Sim 6.1 上验证。六项仪器任务仍在候选阶段。
+> **Isaac Sim 6.1 验收分支**　13 个 FR3 仪器工作台和静态检查已就绪。新增关节运动诊断、D0 参考工具试跑、物理步记录和复算。运行端尚未在 Isaac Sim 6.1 上验证。9 项任务处于开发阶段，4 套资产仅作研究储备。主榜暂无通过物理准入的任务。
+
+## 新增仪器的准入条件
+
+新增任务先用当前 FR3 的手指碰撞体检查入口和目标，再做独立的裸爪、固定工具库、人工专用工具试验。具体阈值和反例见[任务清单](docs/suites.md)。单次合规裸爪成功即淘汰。以下三项是原创机械接口仿件，均已通过静态筛查。它们不代表市售机型的操作结构。
+
+| 开发场景 | 目标 | 入口窄边 | 目标深度 |
+|---|---|---:|---:|
+| [T7 分光光度计](lab_uv_vis_fixture.usda) | 推移滤片选择滑块 | 9 mm | 64 mm |
+| [T8 旋光仪](lab_polarimeter_fixture.usda) | 将检偏器调节盘转至 45° | 12 mm | 64 mm |
+| [T9 双通道光学比较仪](lab_optical_comparator_fixture.usda) | 同步压下两侧回弹限位件 | 10 mm × 两孔 | 64 mm |
+
+旧版本解压到 assets/ 的文件不会被重新收录。解包与审计以 catalog.json 为准，保留本地改动。外部 [ChemLab 型号线索](docs/chemlab-sources.json) 与开发场景分开维护。
 
 ## 工作站首次验收
 
@@ -33,7 +45,7 @@ python test.py
 
 FR3 位于 `/World/FR3`，底座在桌面原点，机械臂朝 +X 伸出。仪器参考点为 (0.48, 0, 0) m，原模型绕 Z 轴转 −90°，使原本朝 −Y 的面板正对机器人。末端朝下，初始指间距约 64 mm。详见 [FR3 配置](robots/fr3/README.md)。
 
-也可打开 [D0.usda](D0.usda)，查看带两个凹槽的同步按压校准台和独立双销工具。此场景不依赖资产包。打开仪器场景前，先运行上面的解包命令。只需一套时可以运行 `python unpack.py lab_dry_block_heater`。
+也可打开 [D0.usda](D0.usda)，查看带两个凹槽的同步按压校准台和独立双销工具。此场景不依赖资产包。10 套上游仪器场景需先解包。3 套自建仿件可直接打开。只需一套时可以运行 `python unpack.py lab_dry_block_heater`。
 
 | 场景 | 检查内容 |
 |---|---|
@@ -49,7 +61,8 @@ FR3 位于 `/World/FR3`，底座在桌面原点，机械臂朝 +X 伸出。仪�
 python -m pip install -r requirements.txt
 python audit.py
 python check_fr3.py
-python build.py lab_analytical_balance
+python build.py lab_uv_vis_fixture
+python admission.py
 python build.py D0 reference.json
 python propose.py
 python plan.py
@@ -59,7 +72,7 @@ python test.py
 ## 如何评测
 
 1. 冻结机械臂、夹爪、场景、允许接触区域及动作预算，先测试裸爪与固定库。
-2. 用人工设计的参考件验证同一机械臂可以独立拿起和使用工具。若原有方式已成功，任务转入对照组。
+2. 用人工设计的参考件验证同一机械臂可以独立拿起和使用工具。若裸爪或固定工具库合规完成，移出主评测。
 3. 智能体提交工具几何。设计冻结后由环境把工具放在出件区，机械臂自行拾取、操作并撤开。仿真出件省略物理打印时间，真实制造需单列。
 4. 独立裁判记录接触、目标进度、稳定性与违例。按任务家族等权计算端到端成功率。
 
@@ -67,10 +80,10 @@ python test.py
 
 | 路径 | 用途 |
 |---|---|
-| [LabAssets.html](LabAssets.html) | 下载后在浏览器打开，可离线搜索 20 套 Rigyd 资产与 203 个 ChemLab 型号 |
+| [LabAssets.html](LabAssets.html) | 下载后在浏览器打开，可离线搜索 10 套 Rigyd 资产和 3 套自建仿件 |
 | [packages/](packages/) · [unpack.py](unpack.py) | 带 SHA-256 校验的原始 ZIP，按相对路径展开至 assets/ |
 | [audit.json](audit.json) · [audit.py](audit.py) | 根层、坐标系、刚体、关节、碰撞体路径 |
-| [tasks.json](tasks.json) · [dev.json](dev.json) | 6 个仪器候选、2 个对照、1 个校准任务，30 个种子 × 4 种方法，共 1,080 行计划 |
+| [tasks.json](tasks.json) · [dev.json](dev.json) | 9 个仪器候选、1 个校准任务，30 个种子 × 4 种方法，共 1,200 行计划 |
 | [build.py](build.py) · [reference.json](reference.json) | 生成含 FR3 的工作台和双销校准件 |
 | [propose.py](propose.py) · [tip.scad](tip.scad) | 按实际孔阵列生成的指套概念件，属于人工安装的附加赛道 |
 | [score.py](score.py) · [test.py](test.py) | 可信记录器输出的离线评分示例及合成日志测试 |

@@ -1,0 +1,348 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Root"
+{
+    def Xform "base" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        bool physics:kinematicEnabled = 1
+        float physics:mass = 4
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "Bottom" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.25, 0.33, 0.4)]
+            double size = 1
+            float3 xformOp:scale = (0.26, 0.188, 0.034)
+            double3 xformOp:translate = (0, 0, 0.017)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Front" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.74, 0.79, 0.81)]
+            double size = 1
+            float3 xformOp:scale = (0.26, 0.071, 0.082)
+            double3 xformOp:translate = (0, -0.0585, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Rear" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.74, 0.79, 0.81)]
+            double size = 1
+            float3 xformOp:scale = (0.26, 0.107, 0.082)
+            double3 xformOp:translate = (0, 0.0405, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Web0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.25, 0.33, 0.4)]
+            double size = 1
+            float3 xformOp:scale = (0.066, 0.01, 0.082)
+            double3 xformOp:translate = (-0.097, -0.018, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Web1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.25, 0.33, 0.4)]
+            double size = 1
+            float3 xformOp:scale = (0.108, 0.01, 0.082)
+            double3 xformOp:translate = (0, -0.018, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Web2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.25, 0.33, 0.4)]
+            double size = 1
+            float3 xformOp:scale = (0.066, 0.01, 0.082)
+            double3 xformOp:translate = (0.097, -0.018, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Fascia" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.034, 0.069, 0.105)]
+            double size = 1
+            float3 xformOp:scale = (0.248, 0.004, 0.062)
+            double3 xformOp:translate = (0, -0.096, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Screen" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.06, 0.23, 0.29)]
+            double size = 1
+            float3 xformOp:scale = (0.1092, 0.002, 0.041)
+            double3 xformOp:translate = (-0.0494, -0.099, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Bar0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.055, 0.63, 0.56)]
+            double size = 1
+            float3 xformOp:scale = (0.0104, 0.001, 0.007)
+            double3 xformOp:translate = (-0.0858, -0.1005, 0.068)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Bar1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.055, 0.63, 0.56)]
+            double size = 1
+            float3 xformOp:scale = (0.0104, 0.001, 0.011)
+            double3 xformOp:translate = (-0.06838, -0.1005, 0.071)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Bar2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.055, 0.63, 0.56)]
+            double size = 1
+            float3 xformOp:scale = (0.0104, 0.001, 0.015)
+            double3 xformOp:translate = (-0.05095999999999999, -0.1005, 0.074)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Bar3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.055, 0.63, 0.56)]
+            double size = 1
+            float3 xformOp:scale = (0.0104, 0.001, 0.019)
+            double3 xformOp:translate = (-0.03353999999999999, -0.1005, 0.077)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Bar4" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.055, 0.63, 0.56)]
+            double size = 1
+            float3 xformOp:scale = (0.0104, 0.001, 0.023)
+            double3 xformOp:translate = (-0.016119999999999992, -0.1005, 0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "Key0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Y"
+            double height = 0.004
+            color3f[] primvars:displayColor = [(0.25, 0.33, 0.4)]
+            double radius = 0.008
+            double3 xformOp:translate = (0.0416, -0.1, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Key1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Y"
+            double height = 0.004
+            color3f[] primvars:displayColor = [(0.25, 0.33, 0.4)]
+            double radius = 0.008
+            double3 xformOp:translate = (0.06659999999999999, -0.1, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Key2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Y"
+            double height = 0.004
+            color3f[] primvars:displayColor = [(0.055, 0.63, 0.56)]
+            double radius = 0.008
+            double3 xformOp:translate = (0.0916, -0.1, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Column0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.068
+            color3f[] primvars:displayColor = [(0.034, 0.069, 0.105)]
+            double radius = 0.023
+            double3 xformOp:translate = (-0.059, 0.048, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Collar0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.01
+            color3f[] primvars:displayColor = [(0.055, 0.63, 0.56)]
+            double radius = 0.025
+            double3 xformOp:translate = (-0.059, 0.048, 0.189)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Lens0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.004
+            color3f[] primvars:displayColor = [(0.25, 0.33, 0.4)]
+            double radius = 0.017
+            double3 xformOp:translate = (-0.059, 0.048, 0.196)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Column1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.068
+            color3f[] primvars:displayColor = [(0.034, 0.069, 0.105)]
+            double radius = 0.023
+            double3 xformOp:translate = (0.059, 0.048, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Collar1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.01
+            color3f[] primvars:displayColor = [(0.055, 0.63, 0.56)]
+            double radius = 0.025
+            double3 xformOp:translate = (0.059, 0.048, 0.189)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Lens1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.004
+            color3f[] primvars:displayColor = [(0.25, 0.33, 0.4)]
+            double radius = 0.017
+            double3 xformOp:translate = (0.059, 0.048, 0.196)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "left_stop" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        bool physics:kinematicEnabled = 0
+        float physics:mass = 0.012
+        double3 xformOp:translate = (-0.059, -0.018, 0.048)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "Pad" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.98, 0.49, 0.11)]
+            double size = 1
+            float3 xformOp:scale = (0.007, 0.007, 0.008)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsPrismaticJoint "left_stop_joint" (
+        prepend apiSchemas = ["PhysicsDriveAPI:linear"]
+    )
+    {
+        float drive:linear:physics:damping = 2
+        float drive:linear:physics:stiffness = 400
+        float drive:linear:physics:targetPosition = 0
+        float drive:linear:physics:targetVelocity = 0
+        uniform token drive:linear:physics:type = "force"
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </Root/base>
+        rel physics:body1 = </Root/left_stop>
+        point3f physics:localPos0 = (-0.059, -0.018, 0.048)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -0.008
+        float physics:upperLimit = 0
+    }
+
+    def Xform "right_stop" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        bool physics:kinematicEnabled = 0
+        float physics:mass = 0.012
+        double3 xformOp:translate = (0.059, -0.018, 0.048)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "Pad" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.98, 0.49, 0.11)]
+            double size = 1
+            float3 xformOp:scale = (0.007, 0.007, 0.008)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsPrismaticJoint "right_stop_joint" (
+        prepend apiSchemas = ["PhysicsDriveAPI:linear"]
+    )
+    {
+        float drive:linear:physics:damping = 2
+        float drive:linear:physics:stiffness = 400
+        float drive:linear:physics:targetPosition = 0
+        float drive:linear:physics:targetVelocity = 0
+        uniform token drive:linear:physics:type = "force"
+        uniform token physics:axis = "Z"
+        rel physics:body0 = </Root/base>
+        rel physics:body1 = </Root/right_stop>
+        point3f physics:localPos0 = (0.059, -0.018, 0.048)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -0.008
+        float physics:upperLimit = 0
+    }
+}

@@ -14,7 +14,7 @@ python -m labtool first-run --gui
 
 无桌面的服务器使用 `python -m labtool first-run`。Windows PowerShell 独立安装示例为 `$env:LABTOOL_PYTHON="C:\\isaacsim\\python.bat"`。解释器优先级为 LABTOOL_PYTHON、LABSIM_PYTHON、ISAAC_SIM_PATH 下的启动脚本、当前 Python。若旧变量指向其他版本，用 LABTOOL_PYTHON 覆盖。不要把独立 usd-core 装进 Isaac 环境。
 
-first-run 按顺序解包并校验 20 个 ZIP、跑离线测试、探测解释器、在 T2 显微镜场景测试 FR3 回位、在 D0 尝试抓取参考工具和同步按键。任一阶段失败就停止。每个仿真阶段单独启动和退出 Kit，首次加载可能较慢。输出位于 outputs/first-时间/smoke 和 demo。显式 --output 需要新目录。
+first-run 按顺序解包并校验 10 个 ZIP 和 3 份自建 USD、跑离线测试、探测解释器、在 T2 显微镜场景测试 FR3 回位、在 D0 尝试抓取参考工具和同步按键。任一阶段失败就停止。每个仿真阶段单独启动和退出 Kit，首次加载可能较慢。输出位于 outputs/first-时间/smoke 和 demo。显式 --output 需要新目录。
 
 ## 2. 单项排查
 
@@ -23,6 +23,7 @@ python -m labtool prepare
 python -m labtool doctor
 python -m labtool list
 python -m labtool smoke --task T2 --gui --output outputs/check-t2
+python -m labtool smoke --task T9 --gui --output outputs/check-t9
 python -m labtool demo --seed 0 --headless --output outputs/d0-0
 python -m labtool replay outputs/d0-0
 ```
@@ -41,7 +42,7 @@ python -m labtool replay outputs/d0-0
 
 - 在干净的 Kit 进程中打开 USD，使用临时 session layer。FR3 关闭重力作为理想补偿，工具保持自由刚体。单场景 CPU PhysX，240 Hz，GUI 可使用 GPU 渲染。工具无吸附和固定约束。双指与手臂使用关节位置目标，指令由物理步前回调发出，步后采集反馈。
 - D0 固定使用仓库的 48 mm 双销参考件。seed 0 使用原始工具位置，1–29 对平面位置做确定性扰动，参考轨迹使用真值。双销工具和按钮间隙较小，运行时使用 0.5 mm 接触偏移。此配置未校准摩擦、跟踪误差和接触稳定性。单次真实抓取失败是有效结果。
-- 各场景的 smoke 仅检查控制。D0 是参考工具校准，不测自主几何生成。六项真实仪器候选仍需准入，尚无策略排行榜或 Isaac Lab 向量化训练接口。不要将离线运动学误差写成实际执行精度。
+- T7–T9 在启动运动前复核入口与手指几何，接触偏移设为 0.5 mm。各场景的 smoke 仅检查控制。D0 是参考工具校准，不测自主几何生成。六项上游模型任务与三项自建接口任务仍需准入，尚无策略排行榜或 Isaac Lab 向量化训练接口。不要将离线运动学误差写成实际执行精度。
 - 反馈运行问题时保留 run.json、runtime.json、result.json 和 kit.log，出错时加上 error.txt。日志含机器路径，分享前请去除敏感信息。
 
 ## 4. 在无 GPU 的独立环境复查
@@ -52,6 +53,6 @@ python -m labtool prepare
 python -m labtool check
 ```
 
-check 按 USD 关节坐标独立计算 30 组参考轨迹的末端位姿并验证关节限位，另做场景静态检查和合成日志回归。以上命令在独立几何环境运行。
+check 按 USD 关节坐标独立计算 30 组参考轨迹的末端位姿并验证关节限位，另做新增任务入口与手指碰撞几何检查、场景静态检查和合成日志回归。以上命令在独立几何环境运行。
 
 [Isaac Sim 6.1 Prims](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/py/source/extensions/isaacsim.core.experimental.prims/docs/index.html) · [Simulation Manager](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/py/source/extensions/isaacsim.core.simulation_manager/docs/index.html) · [Stage and timeline](https://docs.isaacsim.omniverse.nvidia.com/6.1.0/py/source/extensions/isaacsim.core.experimental.utils/docs/index.html)

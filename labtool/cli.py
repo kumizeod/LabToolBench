@@ -45,24 +45,36 @@ def doctor():
         "version=next((d.version for d in md.distributions() if d.name in ('isaacsim','isaacsim-core')),None),kit=u.find_spec('isaacsim') is not None,lab=u.find_spec('isaaclab') is not None)))"
     )
     try:
-        r = subprocess.run([exe, "-c", probe], capture_output=True, text=True, timeout=60, cwd=ROOT)
+        r = subprocess.run(
+            [exe, "-c", probe], capture_output=True, text=True, timeout=60, cwd=ROOT
+        )
         info["probe"] = json.loads(
-            next(x for x in reversed(r.stdout.splitlines()) if x.startswith('{"python"'))
+            next(
+                x for x in reversed(r.stdout.splitlines()) if x.startswith('{"python"')
+            )
         )
     except (OSError, ValueError, StopIteration, subprocess.TimeoutExpired) as e:
         info["probe_error"] = (
-            str(e) or "Cannot probe launcher. Use an Isaac Python executable or python.sh."
+            str(e)
+            or "Cannot probe launcher. Use an Isaac Python executable or python.sh."
         )
     version = info.get("probe", {}).get("version")
     if version and not version.startswith("6.1."):
         info["warning"] = "Expected Isaac Sim 6.1. Check LABTOOL_PYTHON."
-    info["missing_assets"] = [a for a, v in ASSETS.items() if not (ROOT / v["root"]).exists()]
-    info["ready_for_smoke"] = bool(info.get("probe", {}).get("kit")) and not info.get("warning")
+    info["missing_assets"] = [
+        a for a, v in ASSETS.items() if not (ROOT / v["root"]).exists()
+    ]
+    info["ready_for_smoke"] = bool(info.get("probe", {}).get("kit")) and not info.get(
+        "warning"
+    )
     print(json.dumps(info, indent=2))
     return 0 if info["ready_for_smoke"] else 2
 
 
 def launch(args):
+    from admission import check_manifest
+
+    check_manifest()
     kind, task = args.cmd, args.task
     scene = "D0" if task == "D0" else TASKS[task][0]
     if scene in ASSETS:
@@ -75,9 +87,16 @@ def launch(args):
         "labtool/records.py",
         "labtool/runtime.py",
         "score.py",
+        "admission.py",
+        "tasks.json",
     ]
     if scene in ASSETS:
-        inputs.append("packages/" + scene.removeprefix("lab_") + ".zip")
+        layer = ASSETS[scene]["root"]
+        inputs.append(
+            layer
+            if layer.startswith("fixtures/")
+            else "packages/" + scene.removeprefix("lab_") + ".zip"
+        )
     try:
         revision = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, stderr=subprocess.DEVNULL, text=True
@@ -98,7 +117,8 @@ def launch(args):
         ranking=False,
     )
     out = (
-        args.output or ROOT / "outputs" / (kind + "-" + task + "-" + time.strftime("%Y%m%d-%H%M%S"))
+        args.output
+        or ROOT / "outputs" / (kind + "-" + task + "-" + time.strftime("%Y%m%d-%H%M%S"))
     ).resolve()
     out.mkdir(parents=True, exist_ok=False)
     (out / "run.json").write_text(json.dumps(meta, indent=2))
@@ -111,7 +131,10 @@ def launch(args):
             stderr=subprocess.STDOUT,
         )
     if proc.returncode or not (out / "result.json").is_file():
-        print("Runtime error. Inspect kit.log and error.txt in the run directory.", file=sys.stderr)
+        print(
+            "Runtime error. Inspect kit.log and error.txt in the run directory.",
+            file=sys.stderr,
+        )
         return 2
     result = replay(out)
     if result != json.loads((out / "result.json").read_text()):
@@ -127,7 +150,9 @@ def main():
         sub.add_parser(name)
     for k in ("smoke", "demo"):
         p = sub.add_parser(k)
-        p.add_argument("--task", choices=list(TASKS) if k == "smoke" else ["D0"], default="D0")
+        p.add_argument(
+            "--task", choices=list(TASKS) if k == "smoke" else ["D0"], default="D0"
+        )
         p.add_argument("--output", type=Path)
         if k == "demo":
             p.add_argument("--seed", type=int, choices=range(30), default=0)
@@ -148,12 +173,15 @@ def main():
         if doctor():
             return 2
         folder = (
-            args.output or ROOT / "outputs" / ("first-" + time.strftime("%Y%m%d-%H%M%S"))
+            args.output
+            or ROOT / "outputs" / ("first-" + time.strftime("%Y%m%d-%H%M%S"))
         ).resolve()
         folder.mkdir(parents=True, exist_ok=False)
         for k, task in (("smoke", "T2"), ("demo", "D0")):
             status = launch(
-                argparse.Namespace(cmd=k, task=task, gui=args.gui, seed=0, output=folder / k)
+                argparse.Namespace(
+                    cmd=k, task=task, gui=args.gui, seed=0, output=folder / k
+                )
             )
             if status:
                 return status
@@ -167,7 +195,9 @@ def main():
         print(json.dumps(replay(args.output), indent=2))
     elif args.cmd in ("prepare", "check"):
         programs = (
-            ["unpack.py", "test.py"] if args.cmd == "prepare" else ["check_fr3.py", "test_runtime.py"]
+            ["unpack.py", "test.py"]
+            if args.cmd == "prepare"
+            else ["admission.py", "check_fr3.py", "test_runtime.py"]
         )
         for program in programs:
             subprocess.run([sys.executable, program], cwd=ROOT, check=True)

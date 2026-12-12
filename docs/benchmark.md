@@ -4,11 +4,12 @@
 
 ## 01 快速开始
 
-先在仓库根目录运行 `python unpack.py`。在 Isaac Sim 中打开 D0.usda，查看蓝灰色凹槽、两个可下压的绿色滑块和桌面独立橙色工具。顶部观察，长度单位米，Z 向上。另有 20 份包含 FR3 的仪器场景，打开仓库根目录的 lab_*.usda。原始资源在 assets 中，务必保留相对目录。请先核对单位、工作台面及相机裁剪范围。可在独立 Python 环境用 python build.py --all 重建 20 个场景和 D0，用 python check_fr3.py 复查全部布局，不要覆盖 Isaac 自带的 USD。
+先在仓库根目录运行 `python unpack.py`。在 Isaac Sim 中打开 D0.usda，查看蓝灰色凹槽、两个可下压的绿色滑块和桌面独立橙色工具。顶部观察，长度单位米，Z 向上。另有 13 份包含 FR3 的仪器场景，打开仓库根目录的 lab_*.usda。原始资源在 assets 中，务必保留相对目录。请先核对单位、工作台面及相机裁剪范围。可在独立 Python 环境用 python build.py --all 重建 13 个场景和 D0，用 python check_fr3.py 复查全部布局，不要覆盖 Isaac 自带的 USD。
 
     python -m pip install usd-core
     python audit.py
-    python build.py lab_analytical_balance
+    python build.py lab_polarimeter_fixture
+    python admission.py
     python build.py D0 reference.json
     python test.py
     python plan.py
@@ -17,16 +18,18 @@ build.py 会覆盖同名预览文件。仅执行 python build.py D0 可创建无
 
 ## 02 成套实验定义
 
-最小单位为任务家族、仪器实例、目标状态、种子和机器人配置。任务以结果命名，指令不写工具形状。tasks.json 每行依次为资产 ID、目标刚体、判定类型、任务、首要反例。候选 T1–T6、对照 C1–C2 和 D0 各有 30 个公开种子，dev.json 按四种方法配对，共 1080 行试验计划。一个种子在环境端生成一份初态，序列化后给每个方法恢复同一快照。当前清单只定义编号，执行器需实现重置和随机化。
+最小单位为任务家族、仪器实例、目标状态、种子和机器人配置。任务以结果命名，指令不写工具形状。tasks.json 每行依次为资产 ID、目标刚体、判定类型、任务、首要反例。候选 T1–T9 和 D0 各有 30 个公开种子，dev.json 按四种方法配对，共 1200 行试验计划。一个种子在环境端生成一份初态，序列化后给每个方法恢复同一快照。当前清单只定义编号，执行器需实现重置和随机化。
 
 先在单一 FR3 和实测平行夹爪上冻结安装位姿、手指网格、开口、负载、夹持上限、控制频率和桌面边界。若换 SR4-C 则另跑一次准入，分榜报告。真实装置只用空载、断电、常温机械仿件，不建立样品处理、运行流程或功能控制。锁定仪器底座前记录实际安装方式。绝不固定目标自由件来方便抓取。
 
 ## 03 任务准入
 
+当前执行[候选清单与几何筛查规则](suites.md)。下述第 3 条的 0/30、0/30、至少 24/30 是本版主榜硬门槛。过去按 20 套资产建立的计划已废止。
+
 1. 原始资产保留只读。逐件核查比例、自由度、惯量、关节轴、限位、阻尼、坐标、碰撞和摩擦。让空场景静置，检查漂移。用几何探针查孔和间隙是否被碰撞代理填平。记录碰撞层哈希和版本。T1 需要开盖初态，隐藏上盖不等于移开碰撞体。T2 检查旋钮与载物台联动。没有联动时只能说旋钮定位。T4 只能称为取走已脱开的盖。支架锁紧、真实调焦等功能需要单独验证。
 2. 同一目标先用全状态规划和人工演示找反例。允许斜夹、推拨、两端接近、重抓、可用指尖边缘。固定工具库含直杆、弯钩、薄叉、通用套筒，冻结每件网格、材质与可用数量，逐件优化动作。直杆不能自动伸缩。允许的桌面辅助物必须列明，未授权场景物件不得充当工具。
-3. 在准入集上每实例分别进行 30 个独立初态的裸爪、最强固定库和人工专用工具试验。建议裸爪和固定库各为 0/30，人工专用工具由同一臂自主抓取并完成至少 24/30。人工只提交设计，不代抓。筛选阶段不使用参赛模型的表现。任何合规反例都能推翻对应的严格必要性声明。30 次零成功的单侧 95% 二项上界仍约 9.5%，只支持预算内结论。
-4. 优先收录能给出几何证据的实例。验证所有可行入口的最小通行截面、接触法向、可用自由度和可达集合。单一间隙小于指厚仅排除一种抓法。另记“预算内未找到解”和“指定动作集已排除”。原机不合格就转为对照，改装挡板、改变孔距等单列合成组。所有方法都失败则退回检查。
+3. 在准入集上每实例分别进行 30 个独立初态的裸爪、最强固定库和人工专用工具试验。要求裸爪和固定库各为 0/30，人工专用工具由同一臂自主抓取并完成至少 24/30。人工只提交设计，不代抓。筛选阶段不使用参赛模型的表现。任何合规反例都能推翻对应的严格必要性声明。30 次零成功的单侧 95% 二项上界仍约 9.5%，只支持预算内结论。
+4. 优先收录能给出几何证据的实例。验证所有可行入口的最小通行截面、接触法向、可用自由度和可达集合。单一间隙小于指厚仅排除一种抓法。另记“预算内未找到解”和“指定动作集已排除”。原机不合格就从评测中移除，改装挡板、改变孔距等单列合成组。所有方法都失败则退回检查。
 5. T1 首先排查原指能否直接插孔。过去的双指套需要人工安装，仅作附加赛道。主赛道只接受可独立放到桌上、由已冻结夹爪拿起的工具。若该条件下连人工参考工具都做不到，暂不纳入主榜。
 
 ## 04 设计与使用
@@ -42,11 +45,11 @@ build.py 会覆盖同名预览文件。仅执行 python build.py D0 可创建无
 1. 按已安装 Isaac Sim 的兼容版本建立 Isaac Lab 工程，记录包版本、PhysX 后端、GPU、步长、接触偏移和控制器。用一个环境开发，多环境时按相同工具几何分组重建。示例物理步长 1/120 s，控制 30 Hz。用半步长复测接触敏感任务。
 2. InteractiveSceneCfg 中注册机器人、三相机、桌面和设备。检查场景已含桌面和 PhysicsScene，若工程已有这两项，仅引用原始资产。审查资产中绝对路径和刚体层级，校验克隆后每套关节绑定在本环境内。用 EventTerm 做初态和扰动重置。通过动作管理器提供统一末端增量位姿与夹爪命令。
 3. 记录器在每个物理步读取目标位姿、关节位置、双指接触对、工具与目标接触、非目标最大位移和碰撞冲量。在裁判进程内生成评分字段。数值发散、非法抓取、抛掷、目标被手直接代做、非许可碰撞、穿模、越界和超预算统一标为 invalid。仿真基础设施崩溃需归档并按预先冻结的重跑规则处理。
-4. 对每个实例确认实际关节限位后冻结目标角及方向。初态必须在容差之外。旋转任务建议误差不超过 3°，非目标角漂移不超过 2°。放置要求完全离槽、最终物体被托盘支撑、邻件偏移不超过 2 mm。滑门依据可动行程。稳定建议线速度小于 2 mm/s、角速度小于 2°/s，末端和工具脱离。所有里程碑要记录首次发生时刻，超限在全程判失败。
+4. 对每个实例确认实际关节限位后冻结目标角及方向。初态必须在容差之外。旋转任务建议误差不超过 3°，非目标角漂移不超过 2°。放置要求完全离槽、最终物体被托盘支撑、邻件偏移不超过 2 mm。滑块依据可动行程。稳定建议线速度小于 2 mm/s、角速度小于 2°/s，末端和工具脱离。所有里程碑要记录首次发生时刻，超限在全程判失败。
 
 ## 06 评分接口与复现
 
-运行 python score.py run.json。顶层字段 task、mode、hz、frames。mode 取 bare / library / design / expert。时间步 step 从 0 连续递增。每步记录 invalid。设计组另记 new_valid_design。用工具的组记录 bilateral、lift_mm、tool_target_contact，裸爪组记录 hand_target_contact。抬升是相对出件区初始高度的增量。D0 另记 left_mm、right_mm 和 both_contacts。其余任务记录 target_progress、passed_milestone、stable、withdrawn 和对应目标字段 angle_error_deg 或 inside_tray 与 supported 或 travel_ratio。示例见 test.py。不能信任参赛方法自行提供的布尔值。此脚本不负责从 PhysX 提取字段，不能当作防作弊服务器。
+运行 python score.py run.json。顶层字段 task、mode、hz、frames。mode 取 bare / library / design / expert。时间步 step 从 0 连续递增。每步记录 invalid。设计组另记 new_valid_design。用工具的组记录 bilateral、lift_mm、tool_target_contact，裸爪组记录 hand_target_contact。抬升是相对出件区初始高度的增量。D0 和 T9 另记 left_mm、right_mm 和 both_contacts。其余任务记录 target_progress、passed_milestone、stable、withdrawn 和对应目标字段 angle_error_deg 或 inside_tray 与 supported 或 travel_ratio。示例见 test.py。不能信任参赛方法自行提供的布尔值。此脚本不负责从 PhysX 提取字段，不能当作防作弊服务器。
 
 主分为在准入任务上逐实例计算端到端成功率，先在家族内平均，再对家族等权平均。未出件、未拿起、掉落、超时与违例进入分母。报告按实例聚类的配对 bootstrap 95% 区间，设计仅一次时不得把 30 次执行当成 30 次独立设计。另报 CAD 有效率、自主拾取率、使用成功率、反例数、设计轮数、耗时、材料量、仿真调用和违规率。人工专用工具展示动作能力上限，不要求新设计。另做去掉工具、错尺寸工具、固定轨迹替换工具的干预复验，排除偶然接触。
 
@@ -54,6 +57,6 @@ build.py 会覆盖同名预览文件。仅执行 python build.py D0 可创建无
 
 ## 来源与许可
 
-- Rigyd Inc.，20 套原始 OpenUSD 及依赖，CC BY 4.0。原文件解压分目录保存，另建场景引用。https://huggingface.co/datasets/rigyd/simready-manipulation-assets 和 https://creativecommons.org/licenses/by/4.0/ 。catalog.json 中的 sha256 对应下载的 ZIP，线上索引路径和版本可能不同。本次以实际下载内容为准。蠕动泵有发布方报告的引擎崩溃记录，暂不列入评测。
-- MBZUAI ChemLab-Assets，203 个型号的目录经筛选、缩写及中文重排，未随包分发其模型。目录和模型按 CC BY-NC 4.0 使用，其他数据须查看 NOTICE。https://github.com/mbzuai-nlp/ChemLab-Assets 和 https://creativecommons.org/licenses/by-nc/4.0/ 。按 catalog.json 的 path 获取父目录及全部依赖，下载示例见上游 README。混合目录按非商业条件使用。
+- Rigyd Inc.，10 套原始 OpenUSD 及依赖，CC BY 4.0。原文件解压分目录保存，另建场景引用。https://huggingface.co/datasets/rigyd/simready-manipulation-assets 和 https://creativecommons.org/licenses/by/4.0/ 。catalog.json 中的 sha256 对应下载的 ZIP，线上索引路径和版本可能不同。本次以实际下载内容为准。
+- MBZUAI ChemLab-Assets，203 个型号的目录经筛选、缩写及中文重排，未随包分发其模型。目录和模型按 CC BY-NC 4.0 使用，其他数据须查看 NOTICE。https://github.com/mbzuai-nlp/ChemLab-Assets 和 https://creativecommons.org/licenses/by-nc/4.0/ 。按独立资料目录 docs/chemlab-sources.json 的 path 获取父目录及全部依赖，下载示例见上游 README。该资料目录按非商业条件使用。
 - 评测设计参考 https://github.com/stepjam/RLBench 、https://github.com/Lifelong-Robot-Learning/LIBERO 、https://arxiv.org/abs/2506.14763 和 https://isaac-sim.github.io/IsaacLab/main/source/how-to/create_manager_base_env.html 。本包任务及阈值由本项目提出。

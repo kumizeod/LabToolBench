@@ -1,370 +1,4 @@
 {
-  "lab_analytical_balance": {
-    "root": "assets/analytical_balance/simready_usd/lab_analytical_balance.usd",
-    "metersPerUnit": 1.0,
-    "up": "Z",
-    "bodies": [
-      "/Root/base",
-      "/Root/front_left_levelling_foot",
-      "/Root/rear_left_levelling_foot",
-      "/Root/front_right_levelling_foot",
-      "/Root/rear_right_levelling_foot",
-      "/Root/front_key_1",
-      "/Root/front_key_2",
-      "/Root/front_key_3",
-      "/Root/front_key_4",
-      "/Root/left_side_sliding_door",
-      "/Root/right_side_sliding_door",
-      "/Root/top_sliding_door",
-      "/Root/removable_weighing_pan"
-    ],
-    "joints": [
-      {
-        "path": "/Root/Joints/front_left_levelling_foot_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/front_left_levelling_foot"
-        ]
-      },
-      {
-        "path": "/Root/Joints/rear_left_levelling_foot_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/rear_left_levelling_foot"
-        ]
-      },
-      {
-        "path": "/Root/Joints/front_right_levelling_foot_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/front_right_levelling_foot"
-        ]
-      },
-      {
-        "path": "/Root/Joints/rear_right_levelling_foot_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/rear_right_levelling_foot"
-        ]
-      },
-      {
-        "path": "/Root/Joints/front_key_1_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/front_key_1"
-        ]
-      },
-      {
-        "path": "/Root/Joints/front_key_2_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/front_key_2"
-        ]
-      },
-      {
-        "path": "/Root/Joints/front_key_3_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/front_key_3"
-        ]
-      },
-      {
-        "path": "/Root/Joints/front_key_4_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/front_key_4"
-        ]
-      },
-      {
-        "path": "/Root/Joints/left_side_sliding_door_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/left_side_sliding_door"
-        ]
-      },
-      {
-        "path": "/Root/Joints/right_side_sliding_door_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/right_side_sliding_door"
-        ]
-      },
-      {
-        "path": "/Root/Joints/top_sliding_door_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/top_sliding_door"
-        ]
-      },
-      {
-        "path": "/Root/Joints/removable_weighing_pan_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/removable_weighing_pan"
-        ]
-      }
-    ],
-    "colliders": [
-      "/Root/base/Visual",
-      "/Root/front_left_levelling_foot/Visual",
-      "/Root/rear_left_levelling_foot/Visual",
-      "/Root/front_right_levelling_foot/Visual",
-      "/Root/rear_right_levelling_foot/Visual",
-      "/Root/front_key_1/Visual",
-      "/Root/front_key_2/Visual",
-      "/Root/front_key_3/Visual",
-      "/Root/front_key_4/Visual",
-      "/Root/left_side_sliding_door/Visual",
-      "/Root/right_side_sliding_door/Visual",
-      "/Root/top_sliding_door/Visual",
-      "/Root/removable_weighing_pan/Visual"
-    ]
-  },
-  "lab_benchtop_autoclave": {
-    "root": "assets/benchtop_autoclave/simready_usd/lab_benchtop_autoclave.usd",
-    "metersPerUnit": 1.0,
-    "up": "Z",
-    "bodies": [
-      "/Root/base",
-      "/Root/adjustable_foot_1",
-      "/Root/adjustable_foot_2",
-      "/Root/adjustable_foot_3",
-      "/Root/adjustable_foot_4",
-      "/Root/pressure_door_hinge",
-      "/Root/t_handle_swing_arm",
-      "/Root/door_clamp_screw_travel",
-      "/Root/t_handle_screw_spin",
-      "/Root/rocker_power_switch",
-      "/Root/timer_knob",
-      "/Root/temperature_knob",
-      "/Root/multiposition_valve_knob",
-      "/Root/drain_valve_handle",
-      "/Root/bottom_tray_slide",
-      "/Root/middle_tray_slide",
-      "/Root/top_tray_slide"
-    ],
-    "joints": [
-      {
-        "path": "/Root/Joints/adjustable_foot_1_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/adjustable_foot_1"
-        ]
-      },
-      {
-        "path": "/Root/Joints/adjustable_foot_2_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/adjustable_foot_2"
-        ]
-      },
-      {
-        "path": "/Root/Joints/adjustable_foot_3_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/adjustable_foot_3"
-        ]
-      },
-      {
-        "path": "/Root/Joints/adjustable_foot_4_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/adjustable_foot_4"
-        ]
-      },
-      {
-        "path": "/Root/Joints/pressure_door_hinge_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/pressure_door_hinge"
-        ]
-      },
-      {
-        "path": "/Root/Joints/t_handle_swing_arm_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/t_handle_swing_arm"
-        ]
-      },
-      {
-        "path": "/Root/Joints/door_clamp_screw_travel_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/door_clamp_screw_travel"
-        ]
-      },
-      {
-        "path": "/Root/Joints/t_handle_screw_spin_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/t_handle_screw_spin"
-        ]
-      },
-      {
-        "path": "/Root/Joints/rocker_power_switch_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/rocker_power_switch"
-        ]
-      },
-      {
-        "path": "/Root/Joints/timer_knob_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/timer_knob"
-        ]
-      },
-      {
-        "path": "/Root/Joints/temperature_knob_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/temperature_knob"
-        ]
-      },
-      {
-        "path": "/Root/Joints/multiposition_valve_knob_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/multiposition_valve_knob"
-        ]
-      },
-      {
-        "path": "/Root/Joints/drain_valve_handle_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/drain_valve_handle"
-        ]
-      },
-      {
-        "path": "/Root/Joints/bottom_tray_slide_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/bottom_tray_slide"
-        ]
-      },
-      {
-        "path": "/Root/Joints/middle_tray_slide_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/middle_tray_slide"
-        ]
-      },
-      {
-        "path": "/Root/Joints/top_tray_slide_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/top_tray_slide"
-        ]
-      }
-    ],
-    "colliders": [
-      "/Root/base/Visual",
-      "/Root/adjustable_foot_1/Visual",
-      "/Root/adjustable_foot_2/Visual",
-      "/Root/adjustable_foot_3/Visual",
-      "/Root/adjustable_foot_4/Visual",
-      "/Root/pressure_door_hinge/Visual",
-      "/Root/t_handle_swing_arm/Visual",
-      "/Root/door_clamp_screw_travel/Visual",
-      "/Root/t_handle_screw_spin/Visual",
-      "/Root/rocker_power_switch/Visual",
-      "/Root/timer_knob/Visual",
-      "/Root/temperature_knob/Visual",
-      "/Root/multiposition_valve_knob/Visual",
-      "/Root/drain_valve_handle/Visual",
-      "/Root/bottom_tray_slide/PhysicsSurface",
-      "/Root/bottom_tray_slide/Collisions/Support_0",
-      "/Root/middle_tray_slide/PhysicsSurface",
-      "/Root/middle_tray_slide/Collisions/Support_0",
-      "/Root/top_tray_slide/PhysicsSurface",
-      "/Root/top_tray_slide/Collisions/Support_0"
-    ]
-  },
-  "lab_bottletop_dispenser": {
-    "root": "assets/bottletop_dispenser/simready_usd/lab_bottletop_dispenser.usd",
-    "metersPerUnit": 1.0,
-    "up": "Z",
-    "bodies": [
-      "/Root/base",
-      "/Root/discharge_arm_swivel",
-      "/Root/piston_plunger",
-      "/Root/volume_adjustment_slider",
-      "/Root/recirculation_valve_lever",
-      "/Root/spout_cap_axial_unthread",
-      "/Root/spout_cap_thread_rotation",
-      "/Root/filling_tube_extension",
-      "/Root/recirculation_tube_extension"
-    ],
-    "joints": [
-      {
-        "path": "/Root/Joints/discharge_arm_swivel_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/discharge_arm_swivel"
-        ]
-      },
-      {
-        "path": "/Root/Joints/piston_plunger_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/piston_plunger"
-        ]
-      },
-      {
-        "path": "/Root/Joints/volume_adjustment_slider_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/volume_adjustment_slider"
-        ]
-      },
-      {
-        "path": "/Root/Joints/recirculation_valve_lever_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/recirculation_valve_lever"
-        ]
-      },
-      {
-        "path": "/Root/Joints/spout_cap_axial_unthread_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/spout_cap_axial_unthread"
-        ]
-      },
-      {
-        "path": "/Root/Joints/spout_cap_thread_rotation_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/spout_cap_thread_rotation"
-        ]
-      },
-      {
-        "path": "/Root/Joints/filling_tube_extension_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/filling_tube_extension"
-        ]
-      },
-      {
-        "path": "/Root/Joints/recirculation_tube_extension_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/recirculation_tube_extension"
-        ]
-      }
-    ],
-    "colliders": [
-      "/Root/base/Visual",
-      "/Root/discharge_arm_swivel/Visual",
-      "/Root/piston_plunger/Visual",
-      "/Root/volume_adjustment_slider/Visual",
-      "/Root/recirculation_valve_lever/Visual",
-      "/Root/spout_cap_axial_unthread/Visual",
-      "/Root/spout_cap_thread_rotation/Visual",
-      "/Root/filling_tube_extension/Visual",
-      "/Root/recirculation_tube_extension/Visual"
-    ]
-  },
   "lab_compound_microscope": {
     "root": "assets/compound_microscope/simready_usd/lab_compound_microscope.usd",
     "metersPerUnit": 1.0,
@@ -529,129 +163,6 @@
       "/Root/aperture_stop_lever/Visual",
       "/Root/brightness_adjustment/Visual",
       "/Root/power_rocker/Visual"
-    ]
-  },
-  "lab_conical_tubes_rack": {
-    "root": "assets/conical_tubes_rack/simready_usd/lab_conical_tubes_rack.usd",
-    "metersPerUnit": 1.0,
-    "up": "Z",
-    "bodies": [
-      "/Root/base",
-      "/Root/tube_50ml_01",
-      "/Root/cap_50ml_01",
-      "/Root/tube_50ml_03",
-      "/Root/cap_50ml_03",
-      "/Root/tube_50ml_05",
-      "/Root/cap_50ml_05",
-      "/Root/tube_50ml_08",
-      "/Root/cap_50ml_08",
-      "/Root/tube_50ml_10",
-      "/Root/cap_50ml_10",
-      "/Root/tube_50ml_12",
-      "/Root/cap_50ml_12",
-      "/Root/tube_15ml_01",
-      "/Root/cap_15ml_01",
-      "/Root/tube_15ml_05",
-      "/Root/cap_15ml_05",
-      "/Root/tube_15ml_06",
-      "/Root/cap_15ml_06",
-      "/Root/tube_15ml_10",
-      "/Root/cap_15ml_10"
-    ],
-    "joints": [
-      {
-        "path": "/Root/Joints/cap_50ml_01_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_50ml_01"
-        ]
-      },
-      {
-        "path": "/Root/Joints/cap_50ml_03_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_50ml_03"
-        ]
-      },
-      {
-        "path": "/Root/Joints/cap_50ml_05_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_50ml_05"
-        ]
-      },
-      {
-        "path": "/Root/Joints/cap_50ml_08_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_50ml_08"
-        ]
-      },
-      {
-        "path": "/Root/Joints/cap_50ml_10_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_50ml_10"
-        ]
-      },
-      {
-        "path": "/Root/Joints/cap_50ml_12_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_50ml_12"
-        ]
-      },
-      {
-        "path": "/Root/Joints/cap_15ml_01_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_15ml_01"
-        ]
-      },
-      {
-        "path": "/Root/Joints/cap_15ml_05_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_15ml_05"
-        ]
-      },
-      {
-        "path": "/Root/Joints/cap_15ml_06_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_15ml_06"
-        ]
-      },
-      {
-        "path": "/Root/Joints/cap_15ml_10_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/cap_15ml_10"
-        ]
-      }
-    ],
-    "colliders": [
-      "/Root/base/Visual",
-      "/Root/tube_50ml_01/Visual",
-      "/Root/cap_50ml_01/Visual",
-      "/Root/tube_50ml_03/Visual",
-      "/Root/cap_50ml_03/Visual",
-      "/Root/tube_50ml_05/Visual",
-      "/Root/cap_50ml_05/Visual",
-      "/Root/tube_50ml_08/Visual",
-      "/Root/cap_50ml_08/Visual",
-      "/Root/tube_50ml_10/Visual",
-      "/Root/cap_50ml_10/Visual",
-      "/Root/tube_50ml_12/Visual",
-      "/Root/cap_50ml_12/Visual",
-      "/Root/tube_15ml_01/Visual",
-      "/Root/cap_15ml_01/Visual",
-      "/Root/tube_15ml_05/Visual",
-      "/Root/cap_15ml_05/Visual",
-      "/Root/tube_15ml_06/Visual",
-      "/Root/cap_15ml_06/Visual",
-      "/Root/tube_15ml_10/Visual",
-      "/Root/cap_15ml_10/Visual"
     ]
   },
   "lab_cryo_box": {
@@ -940,22 +451,6 @@
       "/Root/flask_clamp_wing_screw/Visual"
     ]
   },
-  "lab_media_bottle": {
-    "root": "assets/media_bottle/simready_usd/lab_media_bottle.usd",
-    "metersPerUnit": 1.0,
-    "up": "Z",
-    "bodies": [
-      "/Root/base",
-      "/Root/pouring_ring",
-      "/Root/screw_cap"
-    ],
-    "joints": [],
-    "colliders": [
-      "/Root/base/Visual",
-      "/Root/pouring_ring/Visual",
-      "/Root/screw_cap/Visual"
-    ]
-  },
   "lab_microcentrifuge": {
     "root": "assets/microcentrifuge/simready_usd/lab_microcentrifuge.usd",
     "metersPerUnit": 1.0,
@@ -1117,230 +612,6 @@
       "/Root/rear_power_switch/Visual"
     ]
   },
-  "lab_mini_centrifuge": {
-    "root": "assets/mini_centrifuge/simready_usd/lab_mini_centrifuge.usd",
-    "metersPerUnit": 1.0,
-    "up": "Z",
-    "bodies": [
-      "/Root/base",
-      "/Root/rear_dome_lid",
-      "/Root/rotor_spindle",
-      "/Root/snap_on_rotor",
-      "/Root/tube_01",
-      "/Root/tube_cap_01",
-      "/Root/tube_02",
-      "/Root/tube_cap_02",
-      "/Root/tube_03",
-      "/Root/tube_cap_03",
-      "/Root/tube_04",
-      "/Root/tube_cap_04",
-      "/Root/tube_05",
-      "/Root/tube_cap_05",
-      "/Root/tube_06",
-      "/Root/tube_cap_06",
-      "/Root/tube_07",
-      "/Root/tube_cap_07",
-      "/Root/tube_08",
-      "/Root/tube_cap_08",
-      "/Root/front_snap_latch_tab"
-    ],
-    "joints": [
-      {
-        "path": "/Root/Joints/rear_dome_lid_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/rear_dome_lid"
-        ]
-      },
-      {
-        "path": "/Root/Joints/rotor_spindle_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/rotor_spindle"
-        ]
-      },
-      {
-        "path": "/Root/Joints/tube_cap_01_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/tube_cap_01"
-        ]
-      },
-      {
-        "path": "/Root/Joints/tube_cap_02_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/tube_cap_02"
-        ]
-      },
-      {
-        "path": "/Root/Joints/tube_cap_03_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/tube_cap_03"
-        ]
-      },
-      {
-        "path": "/Root/Joints/tube_cap_04_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/tube_cap_04"
-        ]
-      },
-      {
-        "path": "/Root/Joints/tube_cap_05_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/tube_cap_05"
-        ]
-      },
-      {
-        "path": "/Root/Joints/tube_cap_06_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/tube_cap_06"
-        ]
-      },
-      {
-        "path": "/Root/Joints/tube_cap_07_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/tube_cap_07"
-        ]
-      },
-      {
-        "path": "/Root/Joints/tube_cap_08_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/tube_cap_08"
-        ]
-      },
-      {
-        "path": "/Root/Joints/front_snap_latch_tab_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/front_snap_latch_tab"
-        ]
-      }
-    ],
-    "colliders": [
-      "/Root/base/Visual",
-      "/Root/rear_dome_lid/Visual",
-      "/Root/rotor_spindle/Visual",
-      "/Root/snap_on_rotor/Visual",
-      "/Root/tube_01/Visual",
-      "/Root/tube_cap_01/Visual",
-      "/Root/tube_02/Visual",
-      "/Root/tube_cap_02/Visual",
-      "/Root/tube_03/Visual",
-      "/Root/tube_cap_03/Visual",
-      "/Root/tube_04/Visual",
-      "/Root/tube_cap_04/Visual",
-      "/Root/tube_05/Visual",
-      "/Root/tube_cap_05/Visual",
-      "/Root/tube_06/Visual",
-      "/Root/tube_cap_06/Visual",
-      "/Root/tube_07/Visual",
-      "/Root/tube_cap_07/Visual",
-      "/Root/tube_08/Visual",
-      "/Root/tube_cap_08/Visual",
-      "/Root/front_snap_latch_tab/Visual"
-    ]
-  },
-  "lab_peristaltic_pump": {
-    "root": "assets/peristaltic_pump/simready_usd/lab_peristaltic_pump.usd",
-    "metersPerUnit": 1.0,
-    "up": "Z",
-    "bodies": [
-      "/Root/base",
-      "/Root/speed_control_knob",
-      "/Root/direction_push_button",
-      "/Root/roller_rotor",
-      "/Root/roller_1",
-      "/Root/roller_2",
-      "/Root/roller_3",
-      "/Root/pump_head_loading_cover",
-      "/Root/pump_head_loading_lever",
-      "/Root/rear_power_rocker_switch"
-    ],
-    "joints": [
-      {
-        "path": "/Root/Joints/speed_control_knob_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/speed_control_knob"
-        ]
-      },
-      {
-        "path": "/Root/Joints/direction_push_button_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/direction_push_button"
-        ]
-      },
-      {
-        "path": "/Root/Joints/roller_rotor_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/roller_rotor"
-        ]
-      },
-      {
-        "path": "/Root/Joints/roller_1_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/roller_1"
-        ]
-      },
-      {
-        "path": "/Root/Joints/roller_2_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/roller_2"
-        ]
-      },
-      {
-        "path": "/Root/Joints/roller_3_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/roller_3"
-        ]
-      },
-      {
-        "path": "/Root/Joints/pump_head_loading_cover_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/pump_head_loading_cover"
-        ]
-      },
-      {
-        "path": "/Root/Joints/pump_head_loading_lever_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/pump_head_loading_lever"
-        ]
-      },
-      {
-        "path": "/Root/Joints/rear_power_rocker_switch_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/rear_power_rocker_switch"
-        ]
-      }
-    ],
-    "colliders": [
-      "/Root/base/Visual",
-      "/Root/speed_control_knob/Visual",
-      "/Root/direction_push_button/Visual",
-      "/Root/roller_rotor/Visual",
-      "/Root/roller_1/Visual",
-      "/Root/roller_2/Visual",
-      "/Root/roller_3/Visual",
-      "/Root/pump_head_loading_cover/Visual",
-      "/Root/pump_head_loading_lever/Visual",
-      "/Root/rear_power_rocker_switch/Visual"
-    ]
-  },
   "lab_ph_meter": {
     "root": "assets/ph_meter/simready_usd/lab_ph_meter.usd",
     "metersPerUnit": 1.0,
@@ -1397,75 +668,6 @@
       "/Root/ph_electrode_slide/Visual",
       "/Root/temperature_probe_slide/Visual",
       "/Root/height_lock_thumb_screw/Visual"
-    ]
-  },
-  "lab_pipette": {
-    "root": "assets/pipette/simready_usd/lab_pipette.usd",
-    "metersPerUnit": 1.0,
-    "up": "Z",
-    "bodies": [
-      "/Root/base",
-      "/Root/plunger_button_press",
-      "/Root/volume_adjustment_rotation",
-      "/Root/tip_ejector_button",
-      "/Root/volume_counter_digit_1",
-      "/Root/volume_counter_digit_2",
-      "/Root/volume_counter_digit_3",
-      "/Root/pipette_tip"
-    ],
-    "joints": [
-      {
-        "path": "/Root/Joints/plunger_button_press_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/plunger_button_press"
-        ]
-      },
-      {
-        "path": "/Root/Joints/volume_adjustment_rotation_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/volume_adjustment_rotation"
-        ]
-      },
-      {
-        "path": "/Root/Joints/tip_ejector_button_joint_joint",
-        "type": "PhysicsPrismaticJoint",
-        "targets": [
-          "/Root/tip_ejector_button"
-        ]
-      },
-      {
-        "path": "/Root/Joints/volume_counter_digit_1_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/volume_counter_digit_1"
-        ]
-      },
-      {
-        "path": "/Root/Joints/volume_counter_digit_2_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/volume_counter_digit_2"
-        ]
-      },
-      {
-        "path": "/Root/Joints/volume_counter_digit_3_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/volume_counter_digit_3"
-        ]
-      }
-    ],
-    "colliders": [
-      "/Root/base/Visual",
-      "/Root/plunger_button_press/Visual",
-      "/Root/volume_adjustment_rotation/Visual",
-      "/Root/tip_ejector_button/Visual",
-      "/Root/volume_counter_digit_1/Visual",
-      "/Root/volume_counter_digit_2/Visual",
-      "/Root/volume_counter_digit_3/Visual",
-      "/Root/pipette_tip/Visual"
     ]
   },
   "lab_snapcap_tubes_rack": {
@@ -1589,46 +791,6 @@
       "/Root/cap_09/Visual",
       "/Root/tube_10/Visual",
       "/Root/cap_10/Visual"
-    ]
-  },
-  "lab_thermal_cycler": {
-    "root": "assets/thermal_cycler/simready_usd/lab_thermal_cycler.usd",
-    "metersPerUnit": 1.0,
-    "up": "Z",
-    "bodies": [
-      "/Root/base",
-      "/Root/lid",
-      "/Root/front_latch_lever",
-      "/Root/force_knob"
-    ],
-    "joints": [
-      {
-        "path": "/Root/Joints/lid_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/lid"
-        ]
-      },
-      {
-        "path": "/Root/Joints/front_latch_lever_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/front_latch_lever"
-        ]
-      },
-      {
-        "path": "/Root/Joints/force_knob_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/force_knob"
-        ]
-      }
-    ],
-    "colliders": [
-      "/Root/base/Visual",
-      "/Root/lid/Visual",
-      "/Root/front_latch_lever/Visual",
-      "/Root/force_knob/Visual"
     ]
   },
   "lab_tip_box": {
@@ -2591,46 +1753,138 @@
       "/Root/basket/Visual"
     ]
   },
-  "lab_vortex_mixer": {
-    "root": "assets/vortex_mixer/simready_usd/lab_vortex_mixer.usd",
+  "lab_uv_vis_fixture": {
+    "root": "fixtures/lab_uv_vis_fixture.usda",
     "metersPerUnit": 1.0,
     "up": "Z",
     "bodies": [
       "/Root/base",
-      "/Root/orbiting_cup_shaft",
-      "/Root/cup_head",
-      "/Root/speed_knob",
-      "/Root/three_position_rocker_switch"
+      "/Root/filter_slide"
     ],
     "joints": [
       {
-        "path": "/Root/Joints/orbiting_cup_shaft_joint_joint",
-        "type": "PhysicsRevoluteJoint",
+        "path": "/Root/filter_slide_joint",
+        "type": "PhysicsPrismaticJoint",
         "targets": [
-          "/Root/orbiting_cup_shaft"
-        ]
-      },
-      {
-        "path": "/Root/Joints/speed_knob_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/speed_knob"
-        ]
-      },
-      {
-        "path": "/Root/Joints/three_position_rocker_switch_joint_joint",
-        "type": "PhysicsRevoluteJoint",
-        "targets": [
-          "/Root/three_position_rocker_switch"
+          "/Root/filter_slide"
         ]
       }
     ],
     "colliders": [
-      "/Root/base/Visual",
-      "/Root/orbiting_cup_shaft/Visual",
-      "/Root/cup_head/Visual",
-      "/Root/speed_knob/Visual",
-      "/Root/three_position_rocker_switch/Visual"
+      "/Root/base/Bottom",
+      "/Root/base/Front",
+      "/Root/base/Rear",
+      "/Root/base/Web0",
+      "/Root/base/Web1",
+      "/Root/base/Fascia",
+      "/Root/base/Screen",
+      "/Root/base/Bar0",
+      "/Root/base/Bar1",
+      "/Root/base/Bar2",
+      "/Root/base/Bar3",
+      "/Root/base/Bar4",
+      "/Root/base/Key0",
+      "/Root/base/Key1",
+      "/Root/base/Key2",
+      "/Root/base/OpticalBay",
+      "/Root/base/Hatch",
+      "/Root/base/Stripe",
+      "/Root/filter_slide/Lug"
+    ]
+  },
+  "lab_polarimeter_fixture": {
+    "root": "fixtures/lab_polarimeter_fixture.usda",
+    "metersPerUnit": 1.0,
+    "up": "Z",
+    "bodies": [
+      "/Root/base",
+      "/Root/analyzer"
+    ],
+    "joints": [
+      {
+        "path": "/Root/analyzer_joint",
+        "type": "PhysicsRevoluteJoint",
+        "targets": [
+          "/Root/analyzer"
+        ]
+      }
+    ],
+    "colliders": [
+      "/Root/base/Bottom",
+      "/Root/base/Front",
+      "/Root/base/Rear",
+      "/Root/base/Web0",
+      "/Root/base/Web1",
+      "/Root/base/Fascia",
+      "/Root/base/Screen",
+      "/Root/base/Bar0",
+      "/Root/base/Bar1",
+      "/Root/base/Bar2",
+      "/Root/base/Bar3",
+      "/Root/base/Bar4",
+      "/Root/base/Key0",
+      "/Root/base/Key1",
+      "/Root/base/Key2",
+      "/Root/base/Pedestal0",
+      "/Root/base/Pedestal1",
+      "/Root/base/Optics",
+      "/Root/base/End0",
+      "/Root/base/End1",
+      "/Root/analyzer/Disk",
+      "/Root/analyzer/Jaw0",
+      "/Root/analyzer/Jaw1"
+    ]
+  },
+  "lab_optical_comparator_fixture": {
+    "root": "fixtures/lab_optical_comparator_fixture.usda",
+    "metersPerUnit": 1.0,
+    "up": "Z",
+    "bodies": [
+      "/Root/base",
+      "/Root/left_stop",
+      "/Root/right_stop"
+    ],
+    "joints": [
+      {
+        "path": "/Root/left_stop_joint",
+        "type": "PhysicsPrismaticJoint",
+        "targets": [
+          "/Root/left_stop"
+        ]
+      },
+      {
+        "path": "/Root/right_stop_joint",
+        "type": "PhysicsPrismaticJoint",
+        "targets": [
+          "/Root/right_stop"
+        ]
+      }
+    ],
+    "colliders": [
+      "/Root/base/Bottom",
+      "/Root/base/Front",
+      "/Root/base/Rear",
+      "/Root/base/Web0",
+      "/Root/base/Web1",
+      "/Root/base/Web2",
+      "/Root/base/Fascia",
+      "/Root/base/Screen",
+      "/Root/base/Bar0",
+      "/Root/base/Bar1",
+      "/Root/base/Bar2",
+      "/Root/base/Bar3",
+      "/Root/base/Bar4",
+      "/Root/base/Key0",
+      "/Root/base/Key1",
+      "/Root/base/Key2",
+      "/Root/base/Column0",
+      "/Root/base/Collar0",
+      "/Root/base/Lens0",
+      "/Root/base/Column1",
+      "/Root/base/Collar1",
+      "/Root/base/Lens1",
+      "/Root/left_stop/Pad",
+      "/Root/right_stop/Pad"
     ]
   }
 }

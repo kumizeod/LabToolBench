@@ -59,7 +59,7 @@ def Xform "World"
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
         def Xform "Device" (
-            prepend references = @./assets/mini_centrifuge/simready_usd/lab_mini_centrifuge.usd@
+            prepend references = @./fixtures/lab_uv_vis_fixture.usda@
         )
         {
         }
