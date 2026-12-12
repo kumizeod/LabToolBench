@@ -8,9 +8,9 @@
 
 > **开发版 v0.2**　已在 20 个仪器场景中加入固定底座的 Franka Research 3 和 Franka Hand，提供场景、工具几何示例、公开试验计划与离线评分。尚未集成机械臂控制器、Isaac Lab 环境和 PhysX 轨迹记录器。六项仪器任务仍在候选阶段，未产生成功率或工具必要性结论。
 
-![FR3 正对显微镜](docs/fr3.jpg)
+![LabToolBench 仪器分类总览，按 9 类用途展示 16 套模型](docs/overview.png)
 
-*显微镜工作台。用场景的实际 USD 网格和位姿在 Blender 中渲染，材质与光照经过简化。*
+*图中展示的是 [Isaac 验收分支](https://github.com/kumizeod/LabToolBench/tree/codex/isaac-preflight) 的 16 套模型及评测进度，与本分支的 20 个场景清单不同。模型渲染经过简化，来源与许可见[署名说明](NOTICE.md)。*
 
 ## 快速开始
 
