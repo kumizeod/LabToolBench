@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 from itertools import product
+from selection import DEVELOPMENT, SYNTHETIC
 
 ROOT = Path(__file__).resolve().parent
 LEGACY = set(
@@ -65,9 +66,11 @@ def check_manifest():
         require(tasks[f"T{i}"][0] == "lab_" + name, "unreviewed substitution")
     for t, name in SCREENED.items():
         require(tasks[t][0] == name, "task mismatch")
+    require(set(SYNTHETIC) == set(SCREENED), "unclassified synthetic task")
+    require(set(DEVELOPMENT) == set(tasks) - set(SYNTHETIC), "incorrect development split")
     plan = read("dev.json")
     expected_runs = {
-        (t, i, m) for t in tasks for i in range(30) for m in ("bare", "library", "expert", "design")
+        (t, i, m) for t in DEVELOPMENT for i in range(30) for m in ("bare", "library", "expert", "design")
     }
     require(
         len(plan) == len(expected_runs)

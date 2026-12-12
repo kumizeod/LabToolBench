@@ -6,21 +6,15 @@
 
 [评测协议](docs/benchmark.md) · [任务设计](docs/suites.md) · [模型包](packages/) · [资产索引](catalog.json) · [来源与许可](NOTICE.md)
 
-> **Isaac Sim 5.1 / 6.1 验收分支**　15 个 FR3 仪器工作台和静态检查已就绪。新增关节运动诊断、D0 参考工具试跑、物理步记录和复算。两个运行端均待工作站物理验证。11 项任务处于开发阶段，4 套资产仅作研究储备。主榜暂无通过物理准入的任务。
+> **Isaac Sim 5.1 / 6.1 验收分支**　15 个 FR3 仪器工作台和静态检查已就绪。新增关节运动诊断、D0 参考工具试跑、物理步记录和复算。两个运行端均待工作站物理验证。6 项仪器候选、4 套储备模型和 5 项合成调试。主榜暂无通过物理准入的任务。
 
-![LabToolBench 实验室仪器与器具总览，含 6 套仪器模型、5 套光学接口仿件和 4 套储备模型](docs/instruments.png)
+![LabToolBench 实验室仪器与器具总览，含 6 套仪器模型和 4 套储备模型](docs/instruments.png)
 
 ## 新增仪器的准入条件
 
-新增任务先用当前 FR3 的手指碰撞体检查入口和目标，再做独立的裸爪、固定工具库、人工专用工具试验。具体阈值和反例见[任务清单](docs/suites.md)。单次合规裸爪成功即淘汰。以下五项是原创机械接口仿件，均已通过静态筛查。它们不代表市售机型的操作结构。
+优先考虑在 Nature、Cell、Science 及其子刊中反复使用的生命科学、材料、化学和电化学仪器。设备类别、真实机械接口和工具必要性分别核查。[论文与候选机型](docs/selection.md) · [准入规则](docs/suites.md)
 
-| 开发场景 | 目标 | 入口窄边 | 目标深度 |
-|---|---|---:|---:|
-| [T7 分光光度计](lab_uv_vis_fixture.usda) | 推移滤片选择滑块 | 9 mm | 64 mm |
-| [T8 旋光仪](lab_polarimeter_fixture.usda) | 将检偏器调节盘转至 45° | 12 mm | 64 mm |
-| [T9 双通道光学比较仪](lab_optical_comparator_fixture.usda) | 同步压下两侧回弹限位件 | 10 mm × 两孔 | 64 mm |
-| [T10 荧光分光光度计](lab_fluorometer_fixture.usda) | 三点异深同步按压 | 10 mm × 三孔 | 56 / 64 / 58 mm |
-| [T11 双单色仪](lab_monochromator_fixture.usda) | 同步推移两枚回弹滑块 | 9 mm × 两槽 | 64 mm |
+默认 `python -m labtool list` 列出 T1–T6 和校准件 D0。T7–T11 为合成接口，保留原编号供几何调试，已移出默认试验计划。使用 `python -m labtool list --all` 查看全部。现有模型不代表已满足论文证据和物理准入条件。
 
 旧版本解压到 assets/ 的文件不会被重新收录。解包与审计以 catalog.json 为准，保留本地改动。外部 [ChemLab 型号线索](docs/chemlab-sources.json) 与开发场景分开维护。
 
@@ -91,7 +85,7 @@ python test.py
 | [LabAssets.html](LabAssets.html) | 下载后在浏览器打开，可离线搜索 10 套 Rigyd 资产和 5 套自建仿件 |
 | [packages/](packages/) · [unpack.py](unpack.py) | 带 SHA-256 校验的原始 ZIP，按相对路径展开至 assets/ |
 | [audit.json](audit.json) · [audit.py](audit.py) | 根层、坐标系、刚体、关节、碰撞体路径 |
-| [tasks.json](tasks.json) · [dev.json](dev.json) | 11 个仪器候选、1 个校准任务，30 个种子 × 4 种方法，共 1,440 行计划 |
+| [tasks.json](tasks.json) · [dev.json](dev.json) | 6 个仪器候选、1 个校准任务，30 个种子 × 4 种方法，共 840 行计划 |
 | [build.py](build.py) · [reference.json](reference.json) | 生成含 FR3 的工作台和双销校准件 |
 | [propose.py](propose.py) · [tip.scad](tip.scad) | 按实际孔阵列生成的指套概念件，属于人工安装的附加赛道 |
 | [score.py](score.py) · [test.py](test.py) | 可信记录器输出的离线评分示例及合成日志测试 |

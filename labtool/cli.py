@@ -12,6 +12,7 @@ import time
 from .motion import HZ
 from .records import replay
 from .compat import select
+from selection import DEVELOPMENT, SYNTHETIC
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = json.loads((ROOT / "tasks.json").read_text(encoding="utf-8"))
@@ -153,7 +154,8 @@ def launch(args):
 def main():
     parser = argparse.ArgumentParser(prog="python -m labtool")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("prepare", "doctor", "list", "check"):
+    sub.add_parser("list").add_argument("--all", action="store_true", help="Include synthetic diagnostics")
+    for name in ("prepare", "doctor", "check"):
         sub.add_parser(name)
     for k in ("smoke", "demo"):
         p = sub.add_parser(k)
@@ -191,8 +193,10 @@ def main():
     if args.cmd == "doctor":
         return doctor()
     if args.cmd == "list":
-        for task, desc in TASKS.items():
-            print(task, desc[0], desc[3])
+        for task in DEVELOPMENT + (SYNTHETIC if args.all else ()):
+            desc = TASKS[task]
+            label = "合成调试" if task in SYNTHETIC else ("校准" if task == "D0" else "候选")
+            print(task, label, desc[0], desc[3])
     elif args.cmd == "replay":
         print(json.dumps(replay(args.output), indent=2))
     elif args.cmd in ("prepare", "check"):
