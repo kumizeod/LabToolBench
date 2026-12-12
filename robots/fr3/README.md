@@ -7,7 +7,7 @@ The workcells reference [fr3.usda](fr3.usda), which composes [links.usdc](links.
 - Fixed base at world origin, metres, Z up. The tabletop is at z = 0. The base joint anchors link 0 to the world. To move the base, update its world anchor as well as the link poses.
 - Robot root `/World/FR3`, joint scope `/World/FR3/Joints`, TCP `/World/FR3/fr3_hand/fr3_hand_tcp`.
 - Arm start angles in degrees are [0, −45, 0, −120, 0, 75, 45]. Both finger drives start at 0.032 m. Command the same opening displacement to both axes. The ROS mimic relation is represented by two independent drives.
-- Each instrument is referenced below `/World/Stand`. The stand places the original asset origin at x = 0.48 m. This is a reference point, so clearance to the front surface varies. The negative local Y direction faces the robot. Symmetric items use the same coordinate convention.
+- Each instrument is referenced below `/World/Stand`. The stand uses x = 0.48 m by default. The six ChemLab inspection layouts use individual offsets in selection.py. This is a reference point, so clearance to the front surface varies. The negative local Y direction faces the robot. Symmetric items use the same coordinate convention.
 - Run `python check_fr3.py` after unpacking all devices. It checks USD composition, joint frames and targets, link masses, base height, placement and conservative link-to-device bounds. It does not run PhysX or prove task reachability.
 
 ## Attribution and modifications

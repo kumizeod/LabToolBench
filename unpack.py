@@ -1,4 +1,4 @@
-"""Check and expand the versioned Rigyd bundles without network or external packages."""
+"""Check and expand the versioned Rigyd and ChemLab bundles without network or external packages."""
 
 import argparse
 import hashlib

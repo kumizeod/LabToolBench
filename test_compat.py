@@ -59,12 +59,12 @@ class Compat(unittest.TestCase):
             )
 
     def test_mock_51(self):
-        for task in ("T10", "T11", "D0"):
+        for task in ("T10", "T11", "D0", *cli.INSPECTION):
             with self.subTest(task=task):
                 self.simulate(task)
 
     def test_mock_61(self):
-        for task in ("T10", "D0"):
+        for task in ("T10", "D0", "CHEM-173"):
             with self.subTest(task=task):
                 self.simulate(task, "6.1")
 
@@ -198,7 +198,7 @@ class Compat(unittest.TestCase):
                 }
             )
         demo = task == "D0"
-        scene = "D0" if demo else cli.TASKS[task][0]
+        scene = cli.INSPECTION[task] if task in cli.INSPECTION else ("D0" if demo else cli.TASKS[task][0])
         meta = dict(
             format=1,
             hz=HZ,

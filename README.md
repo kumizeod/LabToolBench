@@ -6,9 +6,17 @@
 
 [评测协议](docs/benchmark.md) · [任务设计](docs/suites.md) · [模型包](packages/) · [资产索引](catalog.json) · [来源与许可](NOTICE.md)
 
-> **Isaac Sim 5.1 / 6.1 验收分支**　15 个 FR3 仪器工作台和静态检查已就绪。新增关节运动诊断、D0 参考工具试跑、物理步记录和复算。两个运行端均待工作站物理验证。6 项仪器候选、4 套储备模型和 5 项合成调试。主榜暂无通过物理准入的任务。
+> **Isaac Sim 5.1 / 6.1 验收分支**　21 个 FR3 仪器工作台和静态检查已就绪。新增关节运动诊断、D0 参考工具试跑、物理步记录和复算。两个运行端均待工作站物理验证。6 项仪器候选、4 套储备模型、6 套 ChemLab 结构检查模型和 5 项合成调试。主榜暂无通过物理准入的任务。
 
 ![LabToolBench 实验室仪器与器具总览，含 6 套仪器模型和 4 套储备模型](docs/instruments.png)
+
+## 六套跨学科仪器
+
+![ChemLab 六套 FR3 结构检查模型](docs/chemlab.png)
+
+[设备清单、模型限制和使用说明](docs/chemlab.md) · [CC BY-NC 4.0 非商业许可](NOTICE.md)
+
+解包后可直接打开工作台，或使用 `python -m labtool smoke --task CHEM-173 --gui`。六套设备均保留初始姿态，尚未纳入评分。
 
 ## 新增仪器的准入条件
 
@@ -44,9 +52,9 @@ python test.py
 
 在 Isaac Sim 中直接打开仓库根目录的 [lab_compound_microscope.usda](lab_compound_microscope.usda) 或任一 `lab_*.usda`。选择相机 `/World/Overview` 查看全景。单独打开 assets 中的原始仪器文件不会显示机械臂。
 
-FR3 位于 `/World/FR3`，底座在桌面原点，机械臂朝 +X 伸出。仪器参考点为 (0.48, 0, 0) m，原模型绕 Z 轴转 −90°，使原本朝 −Y 的面板正对机器人。末端朝下，初始指间距约 64 mm。详见 [FR3 配置](robots/fr3/README.md)。
+FR3 位于 `/World/FR3`，底座在桌面原点，机械臂朝 +X 伸出。默认仪器参考点为 (0.48, 0, 0) m，ChemLab 工作台按实际占地单独布置。原模型绕 Z 轴转 −90°，使原本朝 −Y 的面板正对机器人。末端朝下，初始指间距约 64 mm。详见 [FR3 配置](robots/fr3/README.md)。
 
-也可打开 [D0.usda](D0.usda)，查看带两个凹槽的同步按压校准台和独立双销工具。此场景不依赖资产包。10 套上游仪器场景需先解包。5 套自建仿件可直接打开。只需一套时可以运行 `python unpack.py lab_dry_block_heater`。
+也可打开 [D0.usda](D0.usda)，查看带两个凹槽的同步按压校准台和独立双销工具。此场景不依赖资产包。16 套上游仪器场景需先解包。5 套自建仿件可直接打开。只需一套时可以运行 `python unpack.py lab_dry_block_heater`。
 
 | 场景 | 检查内容 |
 |---|---|
@@ -82,8 +90,8 @@ python test.py
 
 | 路径 | 用途 |
 |---|---|
-| [LabAssets.html](LabAssets.html) | 下载后在浏览器打开，可离线搜索 10 套 Rigyd 资产和 5 套自建仿件 |
-| [packages/](packages/) · [unpack.py](unpack.py) | 带 SHA-256 校验的原始 ZIP，按相对路径展开至 assets/ |
+| [LabAssets.html](LabAssets.html) | 下载后在浏览器打开，可离线搜索 10 套 Rigyd 资产、6 套 ChemLab 转换件和 5 套自建仿件 |
+| [packages/](packages/) · [unpack.py](unpack.py) | 带 SHA-256 校验的模型 ZIP，按相对路径展开至 assets/ |
 | [audit.json](audit.json) · [audit.py](audit.py) | 根层、坐标系、刚体、关节、碰撞体路径 |
 | [tasks.json](tasks.json) · [dev.json](dev.json) | 6 个仪器候选、1 个校准任务，30 个种子 × 4 种方法，共 840 行计划 |
 | [build.py](build.py) · [reference.json](reference.json) | 生成含 FR3 的工作台和双销校准件 |

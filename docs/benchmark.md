@@ -4,7 +4,7 @@
 
 ## 01 快速开始
 
-先在仓库根目录运行 `python unpack.py`。在 Isaac Sim 中打开 D0.usda，查看蓝灰色凹槽、两个可下压的绿色滑块和桌面独立橙色工具。顶部观察，长度单位米，Z 向上。另有 15 份包含 FR3 的仪器场景，打开仓库根目录的 lab_*.usda。原始资源在 assets 中，务必保留相对目录。请先核对单位、工作台面及相机裁剪范围。可在独立 Python 环境用 python build.py --all 重建 15 个场景和 D0，用 python check_fr3.py 复查全部布局，不要覆盖 Isaac 自带的 USD。
+先在仓库根目录运行 `python unpack.py`。在 Isaac Sim 中打开 D0.usda，查看蓝灰色凹槽、两个可下压的绿色滑块和桌面独立橙色工具。顶部观察，长度单位米，Z 向上。另有 21 份包含 FR3 的仪器场景，打开仓库根目录的 lab_*.usda。原始资源在 assets 中，务必保留相对目录。请先核对单位、工作台面及相机裁剪范围。可在独立 Python 环境用 python build.py --all 重建 21 个场景和 D0，用 python check_fr3.py 复查全部布局，不要覆盖 Isaac 自带的 USD。
 
     python -m pip install usd-core
     python audit.py
@@ -58,5 +58,5 @@ build.py 会覆盖同名预览文件。仅执行 python build.py D0 可创建无
 ## 来源与许可
 
 - Rigyd Inc.，10 套原始 OpenUSD 及依赖，CC BY 4.0。原文件解压分目录保存，另建场景引用。https://huggingface.co/datasets/rigyd/simready-manipulation-assets 和 https://creativecommons.org/licenses/by/4.0/ 。catalog.json 中的 sha256 对应下载的 ZIP，线上索引路径和版本可能不同。本次以实际下载内容为准。
-- MBZUAI ChemLab-Assets，203 个型号的目录经筛选、缩写及中文重排，未随包分发其模型。目录和模型按 CC BY-NC 4.0 使用，其他数据须查看 NOTICE。https://github.com/mbzuai-nlp/ChemLab-Assets 和 https://creativecommons.org/licenses/by-nc/4.0/ 。按独立资料目录 docs/chemlab-sources.json 的 path 获取父目录及全部依赖，下载示例见上游 README。该资料目录按非商业条件使用。
+- MBZUAI ChemLab-Assets，203 个型号的目录经筛选、缩写及中文重排，其中六套转换模型仅供结构检查。目录和模型按 CC BY-NC 4.0 使用，其他数据须查看 NOTICE。https://github.com/mbzuai-nlp/ChemLab-Assets 和 https://creativecommons.org/licenses/by-nc/4.0/ 。按独立资料目录 docs/chemlab-sources.json 的 path 获取父目录及全部依赖，下载示例见上游 README。该资料目录按非商业条件使用。
 - 评测设计参考 https://github.com/stepjam/RLBench 、https://github.com/Lifelong-Robot-Learning/LIBERO 、https://arxiv.org/abs/2506.14763 和 https://isaac-sim.github.io/IsaacLab/main/source/how-to/create_manager_base_env.html 。本包任务及阈值由本项目提出。

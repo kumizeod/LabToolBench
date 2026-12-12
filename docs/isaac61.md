@@ -15,7 +15,7 @@ python -m labtool first-run --gui
 
 无桌面的服务器使用 `python -m labtool first-run`。Windows PowerShell 独立安装示例为 `$env:LABTOOL_PYTHON="C:\\isaacsim\\python.bat"`。解释器优先级为 LABTOOL_PYTHON、LABSIM_PYTHON、ISAAC_SIM_PATH 下的启动脚本、当前 Python。若旧变量指向其他版本，用 LABTOOL_PYTHON 覆盖。不要把独立 usd-core 装进 Isaac 环境。
 
-first-run 按顺序解包并校验 10 个 ZIP 和 5 份自建 USD、跑离线测试、探测解释器、在 T2 显微镜场景测试 FR3 回位、在 D0 尝试抓取参考工具和同步按键。任一阶段失败就停止。每个仿真阶段单独启动和退出 Kit，首次加载可能较慢。输出位于 outputs/first-时间/smoke 和 demo。显式 --output 需要新目录。
+first-run 按顺序解包并校验 16 个 ZIP 和 5 份自建 USD、跑离线测试、探测解释器、在 T2 显微镜场景测试 FR3 回位、在 D0 尝试抓取参考工具和同步按键。任一阶段失败就停止。每个仿真阶段单独启动和退出 Kit，首次加载可能较慢。输出位于 outputs/first-时间/smoke 和 demo。显式 --output 需要新目录。
 
 ## 2. 单项排查
 

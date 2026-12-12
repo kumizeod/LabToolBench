@@ -1,5 +1,6 @@
 """Verify the composed workcells without an Isaac Sim installation."""
 from pathlib import Path
+from selection import STAND_XY
 import json
 import numpy as np
 from pxr import Usd, UsdGeom as G, UsdPhysics as P, Gf
@@ -63,7 +64,7 @@ def check(file):
     else:
         device = s.GetPrimAtPath('/World/Stand/Device')
         xf = wc.GetLocalToWorldTransform(device)
-        assert np.allclose(xf.ExtractTranslation(),(.48,0,0))
+        assert np.allclose(xf.ExtractTranslation(),(*STAND_XY.get(file.stem,(.48,0)),0))
         assert np.allclose(xf.TransformDir((0,-1,0)),(-1,0,0))
         obstacles = [device]
     gaps = []

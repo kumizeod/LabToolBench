@@ -3,7 +3,7 @@
 from pathlib import Path
 import json
 from itertools import product
-from selection import DEVELOPMENT, SYNTHETIC
+from selection import DEVELOPMENT, SYNTHETIC, INSPECTION, STAND_XY
 
 ROOT = Path(__file__).resolve().parent
 LEGACY = set(
@@ -32,13 +32,20 @@ def check_manifest():
     catalog = read("catalog.json")
     audit = read("audit.json")
     tasks = read("tasks.json")
-    expected = {"lab_" + name for name in LEGACY} | set(SCREENED.values())
+    added = set(INSPECTION.values())
+    require(set(STAND_XY) == added and len(added) == 6, "inspection layout mismatch")
+    require(
+        {e["source_id"]: e["id"] for e in catalog if e["src"] == "ChemLab"} == INSPECTION,
+        "unreviewed ChemLab asset",
+    )
+    require(not added.intersection(v[0] for v in tasks.values()), "inspection scenes cannot score")
+    expected = {"lab_" + name for name in LEGACY} | set(SCREENED.values()) | added
     require(
         len(catalog) == len(expected) and {e["id"] for e in catalog} == set(audit) == expected,
         "unscreened or missing asset",
     )
     require(
-        {p.stem for p in (ROOT / "packages").glob("*.zip")} == LEGACY,
+        {p.stem for p in (ROOT / "packages").glob("*.zip")} == LEGACY | {k[4:] for k in added},
         "unexpected bundle",
     )
     require({p.stem for p in ROOT.glob("lab_*.usda")} == expected, "unexpected scene")
@@ -70,7 +77,10 @@ def check_manifest():
     require(set(DEVELOPMENT) == set(tasks) - set(SYNTHETIC), "incorrect development split")
     plan = read("dev.json")
     expected_runs = {
-        (t, i, m) for t in DEVELOPMENT for i in range(30) for m in ("bare", "library", "expert", "design")
+        (t, i, m)
+        for t in DEVELOPMENT
+        for i in range(30)
+        for m in ("bare", "library", "expert", "design")
     }
     require(
         len(plan) == len(expected_runs)

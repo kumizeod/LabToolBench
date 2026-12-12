@@ -39,7 +39,10 @@ def _make(target,spec):
  cube(s,'/World/Table',(300,0,-25),(1400,1000,50),(.77,.80,.81))
  if target!='D0':
   a=json.loads((root/'audit.json').read_text())[target]
-  add_stand(s)
+  from selection import STAND_XY
+  stand=add_stand(s)
+  if target in STAND_XY:
+   stand.GetPrim().GetAttribute("xformOp:translate").Set(Gf.Vec3d(*STAND_XY[target],0))
   if not (root/a['root']).exists():raise FileNotFoundError('Run python unpack.py '+target)
   s.DefinePrim('/World/Stand/Device','Xform').GetReferences().AddReference('./'+a['root'])
  else:

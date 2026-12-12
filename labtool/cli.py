@@ -12,7 +12,7 @@ import time
 from .motion import HZ
 from .records import replay
 from .compat import select
-from selection import DEVELOPMENT, SYNTHETIC
+from selection import DEVELOPMENT, SYNTHETIC, INSPECTION
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = json.loads((ROOT / "tasks.json").read_text(encoding="utf-8"))
@@ -82,7 +82,7 @@ def launch(args):
 
     check_manifest()
     kind, task = args.cmd, args.task
-    scene = "D0" if task == "D0" else TASKS[task][0]
+    scene = INSPECTION[task] if task in INSPECTION else ("D0" if task == "D0" else TASKS[task][0])
     if scene in ASSETS:
         subprocess.run([sys.executable, "unpack.py", scene], cwd=ROOT, check=True)
     inputs = [
@@ -97,6 +97,7 @@ def launch(args):
         "score.py",
         "admission.py",
         "tasks.json",
+        "selection.py",
     ]
     if scene in ASSETS:
         layer = ASSETS[scene]["root"]
@@ -154,12 +155,16 @@ def launch(args):
 def main():
     parser = argparse.ArgumentParser(prog="python -m labtool")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("list").add_argument("--all", action="store_true", help="Include synthetic diagnostics")
+    sub.add_parser("list").add_argument(
+        "--all", action="store_true", help="Include synthetic diagnostics and ChemLab inspection scenes"
+    )
     for name in ("prepare", "doctor", "check"):
         sub.add_parser(name)
     for k in ("smoke", "demo"):
         p = sub.add_parser(k)
-        p.add_argument("--task", choices=list(TASKS) if k == "smoke" else ["D0"], default="D0")
+        p.add_argument(
+            "--task", choices=[*TASKS, *INSPECTION] if k == "smoke" else ["D0"], default="D0"
+        )
         p.add_argument("--output", type=Path)
         if k == "demo":
             p.add_argument("--seed", type=int, choices=range(30), default=0)
@@ -197,6 +202,13 @@ def main():
             desc = TASKS[task]
             label = "合成调试" if task in SYNTHETIC else ("校准" if task == "D0" else "候选")
             print(task, label, desc[0], desc[3])
+        if args.all:
+            names = {
+                v["id"]: v["zh"]
+                for v in json.loads((ROOT / "catalog.json").read_text(encoding="utf8"))
+            }
+            for key, asset in INSPECTION.items():
+                print(key, "结构检查", asset, names[asset])
     elif args.cmd == "replay":
         print(json.dumps(replay(args.output), indent=2))
     elif args.cmd in ("prepare", "check"):
@@ -207,6 +219,7 @@ def main():
                 "admission.py",
                 "check_tools.py",
                 "check_fr3.py",
+                "check_chem.py",
                 "test_runtime.py",
                 "test_compat.py",
             ]
