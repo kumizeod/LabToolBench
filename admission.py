@@ -13,6 +13,8 @@ SCREENED = {
     "T7": "lab_uv_vis_fixture",
     "T8": "lab_polarimeter_fixture",
     "T9": "lab_optical_comparator_fixture",
+    "T10": "lab_fluorometer_fixture",
+    "T11": "lab_monochromator_fixture",
 }
 
 
@@ -31,8 +33,7 @@ def check_manifest():
     tasks = read("tasks.json")
     expected = {"lab_" + name for name in LEGACY} | set(SCREENED.values())
     require(
-        len(catalog) == len(expected)
-        and {e["id"] for e in catalog} == set(audit) == expected,
+        len(catalog) == len(expected) and {e["id"] for e in catalog} == set(audit) == expected,
         "unscreened or missing asset",
     )
     require(
@@ -66,10 +67,7 @@ def check_manifest():
         require(tasks[t][0] == name, "task mismatch")
     plan = read("dev.json")
     expected_runs = {
-        (t, i, m)
-        for t in tasks
-        for i in range(30)
-        for m in ("bare", "library", "expert", "design")
+        (t, i, m) for t in tasks for i in range(30) for m in ("bare", "library", "expert", "design")
     }
     require(
         len(plan) == len(expected_runs)
@@ -90,8 +88,7 @@ def measure_hand(s):
         require(
             len(boxes) == 4
             and all(
-                p.IsA(G.Cube) and P.CollisionAPI(p).GetCollisionEnabledAttr().Get()
-                for p in boxes
+                p.IsA(G.Cube) and P.CollisionAPI(p).GetCollisionEnabledAttr().Get() for p in boxes
             ),
             "unexpected hand geometry",
         )
@@ -173,10 +170,9 @@ def screen(s, t):
         "open perimeter",
     )
     results = []
+    ports = []
     for i, name in enumerate(targets):
-        aperture = np.array(
-            [[webs[i][1, 0], front[1, 1]], [webs[i + 1][0, 0], rear[0, 1]]]
-        )
+        aperture = np.array([[webs[i][1, 0], front[1, 1]], [webs[i + 1][0, 0], rear[0, 1]]])
         width = aperture[1] - aperture[0]
         require(min(width) > 0 and min(width) + 1 < diameter, "finger may fit")
         target = device.GetChild(name)
@@ -189,13 +185,13 @@ def screen(s, t):
         require(
             parts
             and all(
-                p.HasAPI(P.CollisionAPI)
-                and P.CollisionAPI(p).GetCollisionEnabledAttr().Get()
+                p.HasAPI(P.CollisionAPI) and P.CollisionAPI(p).GetCollisionEnabledAttr().Get()
                 for p in parts
             ),
             "missing target collider",
         )
         b = bounds(target)
+        ports.append((aperture, b.copy()))
         depth = top - b[1, 2]
         require(depth > radius + 1, "target too shallow")
         j = device.GetChild(name + "_joint")
@@ -206,12 +202,21 @@ def screen(s, t):
         )
         joint = P.RevoluteJoint(j) if t == "T8" else P.PrismaticJoint(j)
         require(
-            joint and joint.GetAxisAttr().Get() == ("X" if t == "T7" else "Z"),
+            joint and joint.GetAxisAttr().Get() == ("X" if t in ("T7", "T11") else "Z"),
             "incorrect axis",
         )
         limits = [joint.GetLowerLimitAttr().Get(), joint.GetUpperLimitAttr().Get()]
         require(
-            same(limits, {"T7": [0, 0.032], "T8": [0, 60], "T9": [-0.008, 0]}[t]),
+            same(
+                limits,
+                {
+                    "T7": [0, 0.032],
+                    "T8": [0, 60],
+                    "T9": [-0.008, 0],
+                    "T10": [-0.008, 0],
+                    "T11": [0, 0.014],
+                }[t],
+            ),
             "stroke mismatch",
         )
         # Swept envelope over the entire joint range, including intermediate angles.
@@ -228,10 +233,18 @@ def screen(s, t):
             for jaw in (a, c):
                 r = max(r, np.linalg.norm(np.max(abs(jaw[:, :2] - center), axis=0)))
             b[:, :2] = [center - r, center + r]
-        if t == "T9":
-            b[0, 2] -= 8
+        if t in ("T9", "T10", "T11"):
+            if t == "T11":
+                b[1, 0] += 14
+            else:
+                b[0, 2] -= 8
             drive = P.DriveAPI(j, "linear")
-            require(drive and drive.GetStiffnessAttr().Get() > 0, "no spring return")
+            require(
+                drive
+                and drive.GetStiffnessAttr().Get() > 0
+                and drive.GetTargetPositionAttr().Get() == 0,
+                "no spring return",
+            )
         require(
             b[0, 2] > z0 + 0.5
             and np.all(b[0, :2] > aperture[0] + 0.5)
@@ -239,6 +252,29 @@ def screen(s, t):
             "obstructed stroke",
         )
         results.append((round(float(min(width)), 2), round(float(depth), 2)))
+    if t in ("T10", "T11"):
+        # A single rigid tool must touch the two extreme targets at the same time.
+        # Lower bound accounts for their full permitted stroke, independent of orientation.
+        span = ports[-1][1][0, 0] - ports[0][1][1, 0] - (14 if t == "T11" else 0)
+        require(span > 130, "insufficient contact separation")
+        expected = [(-82, 56), (-14, 64), (76, 58)] if t == "T10" else [(-86, 64), (74, 64)]
+        require(len(ports) == len(expected), "missing independent target")
+        for (ap, b), (x, depth) in zip(ports, expected):
+            require(
+                same(b[:, :2].mean(axis=0), [x, -18]) and same(top - b[1, 2], depth),
+                "changed interface",
+            )
+            # Geometric witness: 5 mm square tips, lowered from above. For the
+            # slider the pushing tip touches the negative-X face, then translates.
+            tip = np.array([x, -18.0]) if t == "T10" else np.array([x - 6.5, -18.0])
+            travel = np.array([14, 0]) if t == "T11" else np.zeros(2)
+            require(
+                np.all(tip - 2.5 > ap[0] + 1) and np.all(tip + travel + 2.5 < ap[1] - 1),
+                "reference shaft blocked",
+            )
+            if t == "T11":
+                require(same(tip[0] + 2.5, b[0, 0]), "pusher mismatch")
+        print(t, "minimum simultaneous contact separation (mm)", round(float(span), 2))
     return round(float(diameter), 2), round(float(radius), 2), results
 
 
@@ -254,6 +290,7 @@ if __name__ == "__main__":
             screen(stage, t),
         )
     # Negative controls, confined to anonymous session layers.
+    stage = Usd.Stage.Open(str(ROOT / (SCREENED["T9"] + ".usda")))
     for change in ("remove wall", "wider port", "raise pad"):
         with Usd.EditContext(stage, stage.GetSessionLayer()):
             d = stage.GetPrimAtPath("/World/Stand/Device")
@@ -276,9 +313,7 @@ if __name__ == "__main__":
                     size.Set((w, h, z))
                     move.Set((x, y, c))
             else:
-                d.GetChild("left_stop").GetAttribute("xformOp:translate").Set(
-                    (-0.059, -0.018, 0.1)
-                )
+                d.GetChild("left_stop").GetAttribute("xformOp:translate").Set((-0.059, -0.018, 0.1))
             try:
                 screen(stage, "T9")
             except ValueError as e:

@@ -1886,5 +1886,129 @@
       "/Root/left_stop/Pad",
       "/Root/right_stop/Pad"
     ]
+  },
+  "lab_fluorometer_fixture": {
+    "root": "fixtures/lab_fluorometer_fixture.usda",
+    "metersPerUnit": 1.0,
+    "up": "Z",
+    "bodies": [
+      "/Root/base",
+      "/Root/excitation",
+      "/Root/reference",
+      "/Root/emission"
+    ],
+    "joints": [
+      {
+        "path": "/Root/excitation_joint",
+        "type": "PhysicsPrismaticJoint",
+        "targets": [
+          "/Root/excitation"
+        ]
+      },
+      {
+        "path": "/Root/reference_joint",
+        "type": "PhysicsPrismaticJoint",
+        "targets": [
+          "/Root/reference"
+        ]
+      },
+      {
+        "path": "/Root/emission_joint",
+        "type": "PhysicsPrismaticJoint",
+        "targets": [
+          "/Root/emission"
+        ]
+      }
+    ],
+    "colliders": [
+      "/Root/base/Bottom",
+      "/Root/base/Front",
+      "/Root/base/Rear",
+      "/Root/base/Web0",
+      "/Root/base/Web1",
+      "/Root/base/Web2",
+      "/Root/base/Web3",
+      "/Root/base/Fascia",
+      "/Root/base/Screen",
+      "/Root/base/Bar0",
+      "/Root/base/Bar1",
+      "/Root/base/Bar2",
+      "/Root/base/Bar3",
+      "/Root/base/Bar4",
+      "/Root/base/Key0",
+      "/Root/base/Key1",
+      "/Root/base/Key2",
+      "/Root/base/Detector",
+      "/Root/base/Channel0",
+      "/Root/base/Aperture0",
+      "/Root/base/Channel1",
+      "/Root/base/Aperture1",
+      "/Root/base/Channel2",
+      "/Root/base/Aperture2",
+      "/Root/excitation/Pad",
+      "/Root/reference/Pad",
+      "/Root/emission/Pad"
+    ]
+  },
+  "lab_monochromator_fixture": {
+    "root": "fixtures/lab_monochromator_fixture.usda",
+    "metersPerUnit": 1.0,
+    "up": "Z",
+    "bodies": [
+      "/Root/base",
+      "/Root/entry_slide",
+      "/Root/exit_slide"
+    ],
+    "joints": [
+      {
+        "path": "/Root/entry_slide_joint",
+        "type": "PhysicsPrismaticJoint",
+        "targets": [
+          "/Root/entry_slide"
+        ]
+      },
+      {
+        "path": "/Root/exit_slide_joint",
+        "type": "PhysicsPrismaticJoint",
+        "targets": [
+          "/Root/exit_slide"
+        ]
+      }
+    ],
+    "colliders": [
+      "/Root/base/Bottom",
+      "/Root/base/Front",
+      "/Root/base/Rear",
+      "/Root/base/Web0",
+      "/Root/base/Web1",
+      "/Root/base/Web2",
+      "/Root/base/Fascia",
+      "/Root/base/Screen",
+      "/Root/base/Bar0",
+      "/Root/base/Bar1",
+      "/Root/base/Bar2",
+      "/Root/base/Bar3",
+      "/Root/base/Bar4",
+      "/Root/base/Key0",
+      "/Root/base/Key1",
+      "/Root/base/Key2",
+      "/Root/base/Link",
+      "/Root/base/GratingBay0",
+      "/Root/base/Cover0",
+      "/Root/base/Mark0_0",
+      "/Root/base/Mark0_1",
+      "/Root/base/Mark0_2",
+      "/Root/base/Mark0_3",
+      "/Root/base/Mark0_4",
+      "/Root/base/GratingBay1",
+      "/Root/base/Cover1",
+      "/Root/base/Mark1_0",
+      "/Root/base/Mark1_1",
+      "/Root/base/Mark1_2",
+      "/Root/base/Mark1_3",
+      "/Root/base/Mark1_4",
+      "/Root/entry_slide/Lug",
+      "/Root/exit_slide/Lug"
+    ]
   }
 }

@@ -11,6 +11,7 @@ import sys
 import time
 from .motion import HZ
 from .records import replay
+from .compat import select
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = json.loads((ROOT / "tasks.json").read_text(encoding="utf-8"))
@@ -39,34 +40,38 @@ def doctor():
         nvidia_smi=shutil.which("nvidia-smi"),
         asset_count=len(ASSETS),
     )
-    probe = (
-        "import importlib.util as u,importlib.metadata as md,json,sys; "
-        "print(json.dumps(dict(python=sys.version.split()[0],"
-        "version=next((d.version for d in md.distributions() if d.name in ('isaacsim','isaacsim-core')),None),kit=u.find_spec('isaacsim') is not None,lab=u.find_spec('isaaclab') is not None)))"
-    )
+    info["requested_version"] = os.environ.get("LABTOOL_ISAAC_VERSION", "auto")
     try:
         r = subprocess.run(
-            [exe, "-c", probe], capture_output=True, text=True, timeout=60, cwd=ROOT
+            [exe, str(ROOT / "labtool/compat.py")],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            cwd=ROOT,
+            check=True,
         )
         info["probe"] = json.loads(
-            next(
-                x for x in reversed(r.stdout.splitlines()) if x.startswith('{"python"')
-            )
+            next(x for x in reversed(r.stdout.splitlines()) if x.startswith('{"python"'))
         )
-    except (OSError, ValueError, StopIteration, subprocess.TimeoutExpired) as e:
+    except (OSError, ValueError, StopIteration, subprocess.SubprocessError) as e:
         info["probe_error"] = (
-            str(e)
-            or "Cannot probe launcher. Use an Isaac Python executable or python.sh."
+            str(e) or "Cannot probe launcher. Use an Isaac Python executable or python.sh."
         )
     version = info.get("probe", {}).get("version")
-    if version and not version.startswith("6.1."):
-        info["warning"] = "Expected Isaac Sim 6.1. Check LABTOOL_PYTHON."
-    info["missing_assets"] = [
-        a for a, v in ASSETS.items() if not (ROOT / v["root"]).exists()
-    ]
-    info["ready_for_smoke"] = bool(info.get("probe", {}).get("kit")) and not info.get(
-        "warning"
-    )
+    try:
+        info["backend"] = select(version, info["requested_version"]) or "detect after Kit starts"
+        if not info.get("probe", {}).get("kit"):
+            info["warning"] = (
+                "Cannot import isaacsim. Set LABTOOL_PYTHON to the Isaac Sim python.sh or installed environment's Python."
+            )
+        elif info["backend"] == "5.1" and not info["probe"]["python"].startswith("3.11."):
+            info["warning"] = (
+                "Isaac Sim 5.1 requires its Python 3.11 runtime. Check LABTOOL_PYTHON."
+            )
+    except ValueError as exc:
+        info["warning"] = str(exc)
+    info["missing_assets"] = [a for a, v in ASSETS.items() if not (ROOT / v["root"]).exists()]
+    info["ready_for_smoke"] = bool(info.get("probe", {}).get("kit")) and not info.get("warning")
     print(json.dumps(info, indent=2))
     return 0 if info["ready_for_smoke"] else 2
 
@@ -86,6 +91,8 @@ def launch(args):
         "labtool/motion.py",
         "labtool/records.py",
         "labtool/runtime.py",
+        "labtool/compat.py",
+        "labtool/isaac51.py",
         "score.py",
         "admission.py",
         "tasks.json",
@@ -115,10 +122,10 @@ def launch(args):
         sha256={p: digest(ROOT / p) for p in inputs},
         mode="expert" if kind == "demo" else "diagnostic",
         ranking=False,
+        requested_version=os.environ.get("LABTOOL_ISAAC_VERSION", "auto"),
     )
     out = (
-        args.output
-        or ROOT / "outputs" / (kind + "-" + task + "-" + time.strftime("%Y%m%d-%H%M%S"))
+        args.output or ROOT / "outputs" / (kind + "-" + task + "-" + time.strftime("%Y%m%d-%H%M%S"))
     ).resolve()
     out.mkdir(parents=True, exist_ok=False)
     (out / "run.json").write_text(json.dumps(meta, indent=2))
@@ -150,9 +157,7 @@ def main():
         sub.add_parser(name)
     for k in ("smoke", "demo"):
         p = sub.add_parser(k)
-        p.add_argument(
-            "--task", choices=list(TASKS) if k == "smoke" else ["D0"], default="D0"
-        )
+        p.add_argument("--task", choices=list(TASKS) if k == "smoke" else ["D0"], default="D0")
         p.add_argument("--output", type=Path)
         if k == "demo":
             p.add_argument("--seed", type=int, choices=range(30), default=0)
@@ -173,15 +178,12 @@ def main():
         if doctor():
             return 2
         folder = (
-            args.output
-            or ROOT / "outputs" / ("first-" + time.strftime("%Y%m%d-%H%M%S"))
+            args.output or ROOT / "outputs" / ("first-" + time.strftime("%Y%m%d-%H%M%S"))
         ).resolve()
         folder.mkdir(parents=True, exist_ok=False)
         for k, task in (("smoke", "T2"), ("demo", "D0")):
             status = launch(
-                argparse.Namespace(
-                    cmd=k, task=task, gui=args.gui, seed=0, output=folder / k
-                )
+                argparse.Namespace(cmd=k, task=task, gui=args.gui, seed=0, output=folder / k)
             )
             if status:
                 return status
@@ -197,7 +199,13 @@ def main():
         programs = (
             ["unpack.py", "test.py"]
             if args.cmd == "prepare"
-            else ["admission.py", "check_fr3.py", "test_runtime.py"]
+            else [
+                "admission.py",
+                "check_tools.py",
+                "check_fr3.py",
+                "test_runtime.py",
+                "test_compat.py",
+            ]
         )
         for program in programs:
             subprocess.run([sys.executable, program], cwd=ROOT, check=True)

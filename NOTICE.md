@@ -5,6 +5,6 @@
 - **NVIDIA Corporation**. OmniPBR MDL files in the original bundles retain their copyright notices, redistribution conditions and disclaimers. These notices apply to those files.
 - **MBZUAI ChemLab-Assets**. [Original catalog](https://github.com/mbzuai-nlp/ChemLab-Assets/blob/main/catalog/catalog.csv) and [license notice](https://github.com/mbzuai-nlp/ChemLab-Assets/blob/main/LICENSE-ASSETS.md). The separate [research source list](docs/chemlab-sources.json) includes selected, shortened and reorganized metadata under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). ChemLab model files are hosted upstream and are not bundled. Check the upstream notices for third-party terms.
 
-The three optical interface mock-ups in fixtures/ are original synthetic geometries. No vendor geometry or product specifications are represented by these interfaces.
+The five optical interface mock-ups in fixtures/ are original synthetic geometries. No vendor geometry or product specifications are represented by these interfaces.
 
 Source snapshot assembled on 2026-12-12. Upstream main branches may change. These terms apply to the identified assets and metadata. No blanket license for the original project code is granted here.

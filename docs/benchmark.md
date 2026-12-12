@@ -1,10 +1,10 @@
 # LabToolBench · 评测协议与实现说明
 
-本包面向 Isaac Sim 和 Isaac Lab。它提供模型、场景生成、任务定义、公开试验清单和离线评分示例。已完成 OpenUSD 加载和合成轨迹单元测试。已集成 FR3 及平行夹爪。本分支增加了 D0 参考轨迹和 6.1 诊断代码，尚无物理运行结果、真实打印件或通过准入的主榜任务。所有数字均为开发建议，需在预实验后冻结。
+本包面向 Isaac Sim 和 Isaac Lab。它提供模型、场景生成、任务定义、公开试验清单和离线评分示例。已完成 OpenUSD 加载和合成轨迹单元测试。已集成 FR3 及平行夹爪。本分支增加了 D0 参考轨迹和 5.1 / 6.1 诊断代码，尚无物理运行结果、真实打印件或通过准入的主榜任务。所有数字均为开发建议，需在预实验后冻结。
 
 ## 01 快速开始
 
-先在仓库根目录运行 `python unpack.py`。在 Isaac Sim 中打开 D0.usda，查看蓝灰色凹槽、两个可下压的绿色滑块和桌面独立橙色工具。顶部观察，长度单位米，Z 向上。另有 13 份包含 FR3 的仪器场景，打开仓库根目录的 lab_*.usda。原始资源在 assets 中，务必保留相对目录。请先核对单位、工作台面及相机裁剪范围。可在独立 Python 环境用 python build.py --all 重建 13 个场景和 D0，用 python check_fr3.py 复查全部布局，不要覆盖 Isaac 自带的 USD。
+先在仓库根目录运行 `python unpack.py`。在 Isaac Sim 中打开 D0.usda，查看蓝灰色凹槽、两个可下压的绿色滑块和桌面独立橙色工具。顶部观察，长度单位米，Z 向上。另有 15 份包含 FR3 的仪器场景，打开仓库根目录的 lab_*.usda。原始资源在 assets 中，务必保留相对目录。请先核对单位、工作台面及相机裁剪范围。可在独立 Python 环境用 python build.py --all 重建 15 个场景和 D0，用 python check_fr3.py 复查全部布局，不要覆盖 Isaac 自带的 USD。
 
     python -m pip install usd-core
     python audit.py
@@ -18,7 +18,7 @@ build.py 会覆盖同名预览文件。仅执行 python build.py D0 可创建无
 
 ## 02 成套实验定义
 
-最小单位为任务家族、仪器实例、目标状态、种子和机器人配置。任务以结果命名，指令不写工具形状。tasks.json 每行依次为资产 ID、目标刚体、判定类型、任务、首要反例。候选 T1–T9 和 D0 各有 30 个公开种子，dev.json 按四种方法配对，共 1200 行试验计划。一个种子在环境端生成一份初态，序列化后给每个方法恢复同一快照。当前清单只定义编号，执行器需实现重置和随机化。
+最小单位为任务家族、仪器实例、目标状态、种子和机器人配置。任务以结果命名，指令不写工具形状。tasks.json 每行依次为资产 ID、目标刚体、判定类型、任务、首要反例。候选 T1–T11 和 D0 各有 30 个公开种子，dev.json 按四种方法配对，共 1440 行试验计划。一个种子在环境端生成一份初态，序列化后给每个方法恢复同一快照。当前清单只定义编号，执行器需实现重置和随机化。
 
 先在单一 FR3 和实测平行夹爪上冻结安装位姿、手指网格、开口、负载、夹持上限、控制频率和桌面边界。若换 SR4-C 则另跑一次准入，分榜报告。真实装置只用空载、断电、常温机械仿件，不建立样品处理、运行流程或功能控制。锁定仪器底座前记录实际安装方式。绝不固定目标自由件来方便抓取。
 
@@ -49,7 +49,7 @@ build.py 会覆盖同名预览文件。仅执行 python build.py D0 可创建无
 
 ## 06 评分接口与复现
 
-运行 python score.py run.json。顶层字段 task、mode、hz、frames。mode 取 bare / library / design / expert。时间步 step 从 0 连续递增。每步记录 invalid。设计组另记 new_valid_design。用工具的组记录 bilateral、lift_mm、tool_target_contact，裸爪组记录 hand_target_contact。抬升是相对出件区初始高度的增量。D0 和 T9 另记 left_mm、right_mm 和 both_contacts。其余任务记录 target_progress、passed_milestone、stable、withdrawn 和对应目标字段 angle_error_deg 或 inside_tray 与 supported 或 travel_ratio。示例见 test.py。不能信任参赛方法自行提供的布尔值。此脚本不负责从 PhysX 提取字段，不能当作防作弊服务器。
+运行 python score.py run.json。顶层字段 task、mode、hz、frames。mode 取 bare / library / design / expert。时间步 step 从 0 连续递增。每步记录 invalid。设计组另记 new_valid_design。用工具的组记录 bilateral、lift_mm、tool_target_contact，裸爪组记录 hand_target_contact。抬升是相对出件区初始高度的增量。D0 和 T9 另记 left_mm、right_mm 和 both_contacts。T10 与 T11 的字段见[任务清单](suites.md)。其余任务记录 target_progress、passed_milestone、stable、withdrawn 和对应目标字段 angle_error_deg 或 inside_tray 与 supported 或 travel_ratio。示例见 test.py。不能信任参赛方法自行提供的布尔值。此脚本不负责从 PhysX 提取字段，不能当作防作弊服务器。
 
 主分为在准入任务上逐实例计算端到端成功率，先在家族内平均，再对家族等权平均。未出件、未拿起、掉落、超时与违例进入分母。报告按实例聚类的配对 bootstrap 95% 区间，设计仅一次时不得把 30 次执行当成 30 次独立设计。另报 CAD 有效率、自主拾取率、使用成功率、反例数、设计轮数、耗时、材料量、仿真调用和违规率。人工专用工具展示动作能力上限，不要求新设计。另做去掉工具、错尺寸工具、固定轨迹替换工具的干预复验，排除偶然接触。
 

@@ -25,6 +25,15 @@ MODELS = {
         116,
         [(-59, 10, 10), (59, 10, 10)],
     ),
+    "T10": (
+        "荧光分光光度计",
+        "Spectrofluorometer",
+        310,
+        240,
+        140,
+        [(-82, 10, 10), (-14, 10, 10), (76, 10, 10)],
+    ),
+    "T11": ("双单色仪", "Double monochromator", 380, 194, 126, [(-80, 38, 9), (80, 38, 9)]),
 }
 WHITE = (0.74, 0.79, 0.81)
 INK = (0.034, 0.069, 0.105)
@@ -108,9 +117,7 @@ def make(task):
         case("Web" + str(i), ((lo + hi) / 2, y, h - 41), (hi - lo, gap, 82), STEEL)
         lo = x + width / 2
     case("Fascia", (0, -d / 2 - 2, h - 41), (w - 12, 4, 62), INK)
-    case(
-        "Screen", (-w * 0.19, -d / 2 - 5, h - 41), (w * 0.42, 2, 41), (0.06, 0.23, 0.29)
-    )
+    case("Screen", (-w * 0.19, -d / 2 - 5, h - 41), (w * 0.42, 2, 41), (0.06, 0.23, 0.29))
     for i in range(5):
         case(
             f"Bar{i}",
@@ -142,14 +149,29 @@ def make(task):
         shape(s, p + "/Disk", (0, 0, 0), (5, 6), STEEL, "Z")
         for i, sign in enumerate([-1, 1]):
             shape(s, p + f"/Jaw{i}", (0, sign * 3, 6), (5, 1.6, 6), GOLD)
-    else:
+    elif task == "T10":
+        case("Detector", (0, 65, h + 22), (250, 76, 44), INK)
+        for i, (x, _, _) in enumerate(ports):
+            case(f"Channel{i}", (x, 65, h + 49), (20, 10), [MINT, STEEL, GOLD][i], "Z")
+            case(f"Aperture{i}", (x, 65, h + 56), (14, 4), INK, "Z")
+            depth = [56, 64, 58][i]
+            p = joint(s, targets.split(" + ")[i], (x, y, h - depth - 4), "Z", -8, 0, spring=True)
+            shape(s, p + "/Pad", (0, 0, 0), (7, 7, 8), GOLD)
+    elif task == "T11":
+        case("Link", (0, 50, h + 22), (64, 35, 44), STEEL)
+        for i, (x, _, _) in enumerate(ports):
+            case(f"GratingBay{i}", (x, 50, h + 28), (110, 70, 56), INK)
+            case(f"Cover{i}", (x, 50, h + 59), (107, 67, 6), STEEL)
+            for k in range(5):
+                case(f"Mark{i}_{k}", (x + 12 * k - 24, 50, h + 63), (3, 36, 2), MINT)
+            p = joint(s, targets.split(" + ")[i], (x - 6, y, h - 70), "X", 0, 14, spring=True)
+            shape(s, p + "/Lug", (0, 0, 0), (8, 6, 12), GOLD)
+    elif task == "T9":
         for i, (x, _, _) in enumerate(ports):
             case(f"Column{i}", (x, 48, h + 34), (23, 68), INK, "Z")
             case(f"Collar{i}", (x, 48, h + 73), (25, 10), MINT, "Z")
             case(f"Lens{i}", (x, 48, h + 80), (17, 4), STEEL, "Z")
-            p = joint(
-                s, targets.split(" + ")[i], (x, y, h - 68), "Z", -8, 0, spring=True
-            )
+            p = joint(s, targets.split(" + ")[i], (x, y, h - 68), "Z", -8, 0, spring=True)
             shape(s, p + "/Pad", (0, 0, 0), (7, 7, 8), GOLD)
     path = ROOT / "fixtures" / (ident + ".usda")
     path.parent.mkdir(exist_ok=True)
@@ -175,9 +197,7 @@ def make(task):
 if __name__ == "__main__":
     catalog = ROOT / "catalog.json"
     items = [
-        a
-        for a in json.loads(catalog.read_text(encoding="utf8"))
-        if a["src"] != "LabToolBench"
+        a for a in json.loads(catalog.read_text(encoding="utf8")) if a["src"] != "LabToolBench"
     ]
     items.extend(make(t) for t in MODELS)
     data = json.dumps(items, ensure_ascii=False, indent=2)

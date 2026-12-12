@@ -427,5 +427,44 @@
       "left_stop",
       "right_stop"
     ]
+  },
+  {
+    "id": "lab_fluorometer_fixture",
+    "zh": "荧光分光光度计接口仿件",
+    "en": "Spectrofluorometer interface mock-up",
+    "cat": "光学仪器机械仿件",
+    "src": "LabToolBench",
+    "maker": "LabToolBench",
+    "model": "合成接口",
+    "j": 3,
+    "path": "fixtures/lab_fluorometer_fixture.usda",
+    "url": "lab_fluorometer_fixture.usda",
+    "note": "T10 同步压下荧光分光光度计的三个不同深度的回弹限位件",
+    "license": "Project terms",
+    "sha256": "e4aab0354bd6e078eee4bc02df464881c71ef05e3c3f00ef023f1d634c593dda",
+    "components": [
+      "excitation",
+      "reference",
+      "emission"
+    ]
+  },
+  {
+    "id": "lab_monochromator_fixture",
+    "zh": "双单色仪接口仿件",
+    "en": "Double monochromator interface mock-up",
+    "cat": "光学仪器机械仿件",
+    "src": "LabToolBench",
+    "maker": "LabToolBench",
+    "model": "合成接口",
+    "j": 2,
+    "path": "fixtures/lab_monochromator_fixture.usda",
+    "url": "lab_monochromator_fixture.usda",
+    "note": "T11 同步平移双单色仪的两个弹簧滑块并保持",
+    "license": "Project terms",
+    "sha256": "0699b94561e1675beb7923e2fbe4f1115b34ec0abaff6fcd4023216a09579f83",
+    "components": [
+      "entry_slide",
+      "exit_slide"
+    ]
   }
 ]

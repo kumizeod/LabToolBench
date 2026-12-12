@@ -8,5 +8,7 @@
 "T6":["lab_ultrasonic_bath", "basket", "place", "将空篮移到托盘", "原把手可直接提、提起整机、篮底穿模"],
 "T7":["lab_uv_vis_fixture", "filter_slide", "slide", "将深槽内滤片选择滑块沿正向推过 80% 行程", "单根细杆也可能推动"],
 "T8":["lab_polarimeter_fixture", "analyzer", "rotate", "将深井内的检偏器调节盘从 0° 转到 45°", "通用一字头也可能转动"],
-"T9":["lab_optical_comparator_fixture", "left_stop + right_stop", "press", "同时压下双通道光学比较仪的两个回弹限位件并保持", "单侧触发、先后按压、工具倾斜"]
+"T9":["lab_optical_comparator_fixture", "left_stop + right_stop", "press", "同时压下双通道光学比较仪的两个回弹限位件并保持", "单侧触发、先后按压、工具倾斜"],
+"T10":["lab_fluorometer_fixture", "excitation + reference + emission", "triple_press", "同步压下荧光分光光度计的三个不同深度的回弹限位件", "顺次触发、平底压板、复用双销"],
+"T11":["lab_monochromator_fixture", "entry_slide + exit_slide", "dual_slide", "同步平移双单色仪的两个弹簧滑块并保持", "单槽推移、错位、复用标准叉"]
 }

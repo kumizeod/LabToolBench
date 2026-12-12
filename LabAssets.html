@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>实验仪器模型索引 · 13</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>实验仪器模型索引 · 15</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#162d3f;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1350px;margin:auto;padding:32px 4%}h1{margin:4px 0 12px;font-size:30px}p{margin:6px 0}small{font:600 12px system-ui;letter-spacing:1px;color:#18786f}a{color:#006d68;text-underline-offset:3px}header{border-top:5px solid #178375;background:white;padding:23px 26px;border-radius:6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}input,select,button{font:inherit;background:white;color:inherit;padding:9px;border-radius:5px;border:1px solid #bfd0d2}input{flex:1;min-width:225px}button{cursor:pointer}article{background:white;border:1px solid #d4e1e2;border-radius:6px;margin:9px 0;padding:15px 20px}h3{font-size:16px;margin:0}summary{cursor:pointer;color:#476477}section{display:grid;grid-template-columns:3fr 2fr 2fr 90px;gap:13px;align-items:center}b{color:#087869}code{overflow-wrap:anywhere}details{font-size:13px;margin-top:7px}em{font-style:normal;color:#486571;font-size:13px}footer{padding:18px 0}@media(max-width:760px){section{grid-template-columns:1fr}main{padding:14px}}
 </style><main><header><small>LABORATORY ASSETS　/　2026.12</small><h1>实验仪器与器具模型索引</h1>
-<p>10 套 Rigyd 资产与 3 套自建光学接口仿件。9 项开发任务，4 套仅供研究。全部待物理准入。</p>
+<p>10 套 Rigyd 资产与 5 套自建光学接口仿件。11 项开发任务，4 套仅供研究。全部待物理准入。</p>
 <p><a href="https://huggingface.co/datasets/rigyd/simready-manipulation-assets">Rigyd · CC BY 4.0</a>　<a href="docs/suites.md">准入说明</a></p></header>
 <div class="row"><input id="q" placeholder="搜索中文、英文、型号或部件名"><select id="source"><option value="">所有来源</option><option>Rigyd</option><option>LabToolBench</option></select><select id="cat"><option value="">所有分类</option></select><button id="first">仅看开发任务</button><button id="clear">全部</button></div>
 <div id="count"></div><div id="cards"></div><footer>本地场景链接需保持仓库相对路径。模型包中的本地路径以解压后的项目目录为基准。上游 main 分支可能更新。</footer></main>
@@ -436,12 +436,51 @@ const data=[
       "left_stop",
       "right_stop"
     ]
+  },
+  {
+    "id": "lab_fluorometer_fixture",
+    "zh": "荧光分光光度计接口仿件",
+    "en": "Spectrofluorometer interface mock-up",
+    "cat": "光学仪器机械仿件",
+    "src": "LabToolBench",
+    "maker": "LabToolBench",
+    "model": "合成接口",
+    "j": 3,
+    "path": "fixtures/lab_fluorometer_fixture.usda",
+    "url": "lab_fluorometer_fixture.usda",
+    "note": "T10 同步压下荧光分光光度计的三个不同深度的回弹限位件",
+    "license": "Project terms",
+    "sha256": "e4aab0354bd6e078eee4bc02df464881c71ef05e3c3f00ef023f1d634c593dda",
+    "components": [
+      "excitation",
+      "reference",
+      "emission"
+    ]
+  },
+  {
+    "id": "lab_monochromator_fixture",
+    "zh": "双单色仪接口仿件",
+    "en": "Double monochromator interface mock-up",
+    "cat": "光学仪器机械仿件",
+    "src": "LabToolBench",
+    "maker": "LabToolBench",
+    "model": "合成接口",
+    "j": 2,
+    "path": "fixtures/lab_monochromator_fixture.usda",
+    "url": "lab_monochromator_fixture.usda",
+    "note": "T11 同步平移双单色仪的两个弹簧滑块并保持",
+    "license": "Project terms",
+    "sha256": "0699b94561e1675beb7923e2fbe4f1115b34ec0abaff6fcd4023216a09579f83",
+    "components": [
+      "entry_slide",
+      "exit_slide"
+    ]
   }
 ], $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 for(const c of new Set(data.map(d=>d.cat)))$('cat').add(new Option(c,c));
 let focusOnly=false;
 function show(){let list=data.filter(d=>(!focusOnly||/^T[0-9]/.test(d.note))&&(!$('cat').value||d.cat===$('cat').value)&&(!$('source').value||d.src===$('source').value)&&Object.values(d).join(' ').toLowerCase().includes($('q').value.toLowerCase().trim()));
-$('count').textContent='显示 '+list.length+' / 13 条'+(focusOnly?' · 开发任务':'');
+$('count').textContent='显示 '+list.length+' / 15 条'+(focusOnly?' · 开发任务':'');
 $('cards').innerHTML=list.map(d=>`<article><section><div><h3>${esc(d.zh)}</h3><em>${esc(d.en)}</em></div><div>${esc(d.cat)}<br><em>${esc(d.maker)} · ${esc(d.model)}</em></div><div><b>USD · ${d.j} 关节</b><br><em>${esc(d.note)}</em></div><a target="_blank" rel="noopener" href="${esc(d.url)}">${d.src==='Rigyd'?'下载 ZIP':'本地场景'} ↗</a></section><details><summary>${esc(d.id)}　·　${d.license}</summary><code>${esc(d.path)}</code><p>${esc(d.components.join(' / '))}</p></details></article>`).join('')}
 function reset(f){focusOnly=f;for(const id of ['q','cat','source'])$(id).value='';show()}
 $('clear').onclick=()=>reset(false);$('first').onclick=()=>reset(true);for(const id of ['q','cat','source'])$(id).oninput=show;show()

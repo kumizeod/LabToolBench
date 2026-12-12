@@ -63,6 +63,28 @@ for key, value in [("left_mm", 5), ("right_mm", 5), ("both_contacts", False)]:
     assert not score("T9", [dict(f, **{key: value}) for f in frames()])
 assert not score("T7", [dict(f, travel_ratio=0.79) for f in r], mode="bare")
 assert not score("T8", [dict(f, angle_error_deg=4) for f in r], mode="bare")
+# Simultaneous contact and stroke must both hold over the final half second.
+for task, travel in [("T10", 7), ("T11", 13)]:
+    rows = []
+    for f in frames():
+        moving = f["step"] >= 30
+        for side in ("left", "center", "right"):
+            f[side + "_mm"] = travel if moving else 0
+            f[side + "_contact"] = moving
+        rows.append(f)
+    assert score(task, rows)
+    assert not score(task, rows[:89])
+    for key, val in [("left_contact", False), ("right_mm", travel - 2), ("right_mm", 20)] + (
+        [("center_contact", False), ("center_mm", 4)] if task == "T10" else [("right_mm", 14.2)]
+    ):
+        assert not score(
+            task, [dict(f, **{key: val}) if i >= 30 else f for i, f in enumerate(rows)]
+        )
+    assert not score(
+        task,
+        [dict(f, left_contact=i % 2 == 0, right_contact=i % 2 == 1) for i, f in enumerate(rows)],
+    )
+    assert not score(task, [dict(rows[0], left_mm=travel), *rows[1:]])
 from admission import check_manifest
 
 check_manifest()
