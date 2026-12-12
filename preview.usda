@@ -1,0 +1,79 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Device" (
+    prepend references = @./assets/dry_block_heater/simready_usd/lab_dry_block_heater.usd@
+)
+{
+    over "clear_lid"
+    {
+        token visibility = "invisible"
+    }
+}
+
+def "Tips"
+{
+    def "Jaw0"
+    {
+        def Cylinder "Pin0"
+        {
+            double height = 0.019
+            color3f[] primvars:displayColor = [(1, 0.32, 0.03)]
+            double radius = 0.004
+            double3 xformOp:translate = (-0.0239999998981754, -0.017286250134930015, 0.0894999988079071)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Pin1"
+        {
+            double height = 0.019
+            color3f[] primvars:displayColor = [(1, 0.32, 0.03)]
+            double radius = 0.004
+            double3 xformOp:translate = (-0.0239999998981754, -0.000286250033241231, 0.0894999988079071)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Bridge"
+        {
+            color3f[] primvars:displayColor = [(1, 0.32, 0.03)]
+            double size = 1
+            float3 xformOp:scale = (0.01, 0.027, 0.006)
+            double3 xformOp:translate = (-0.0239999998981754, -0.008786250082266633, 0.10099999880790711)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def "Jaw1"
+    {
+        def Cylinder "Pin0"
+        {
+            double height = 0.019
+            color3f[] primvars:displayColor = [(1, 0.32, 0.03)]
+            double radius = 0.004
+            double3 xformOp:translate = (0.0239999998981754, -0.017286250134930015, 0.0894999988079071)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Pin1"
+        {
+            double height = 0.019
+            color3f[] primvars:displayColor = [(1, 0.32, 0.03)]
+            double radius = 0.004
+            double3 xformOp:translate = (0.0239999998981754, -0.000286250033241231, 0.0894999988079071)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Bridge"
+        {
+            color3f[] primvars:displayColor = [(1, 0.32, 0.03)]
+            double size = 1
+            float3 xformOp:scale = (0.01, 0.027, 0.006)
+            double3 xformOp:translate = (0.0239999998981754, -0.008786250082266633, 0.10099999880790711)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+
