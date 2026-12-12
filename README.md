@@ -8,11 +8,9 @@
 
 > **Isaac Sim 5.1 / 6.1 验收分支**　21 个 FR3 仪器工作台和静态检查已就绪。新增关节运动诊断、D0 参考工具试跑、物理步记录和复算。两个运行端均待工作站物理验证。6 项仪器候选、4 套储备模型、6 套 ChemLab 结构检查模型和 5 项合成调试。主榜暂无通过物理准入的任务。
 
-![LabToolBench 实验室仪器与器具总览，含 6 套仪器模型和 4 套储备模型](docs/instruments.png)
+![LabToolBench 仪器总览，含 6 项候选任务、6 套结构检查模型和 4 套储备模型](docs/overview.png)
 
 ## 六套跨学科仪器
-
-![ChemLab 六套 FR3 结构检查模型](docs/chemlab.png)
 
 [设备清单、模型限制和使用说明](docs/chemlab.md) · [CC BY-NC 4.0 非商业许可](NOTICE.md)
 

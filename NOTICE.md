@@ -8,3 +8,5 @@
 The five optical interface mock-ups in fixtures/ are original synthetic geometries. No vendor geometry or product specifications are represented by these interfaces.
 
 Source snapshot assembled on 2026-12-12. Upstream main branches may change. These terms apply to the identified assets and metadata. No blanket license for the original project code is granted here.
+
+The combined overview in `docs/overview.png` uses the same simplified renders as `docs/instruments.png` and `docs/chemlab.png`. Rigyd models retain CC BY 4.0 and ChemLab-Assets models retain CC BY-NC 4.0.
