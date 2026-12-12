@@ -6,18 +6,24 @@
 
 [评测协议](docs/benchmark.md) · [任务设计](docs/suites.md) · [模型包](packages/) · [资产索引](catalog.json) · [来源与许可](NOTICE.md)
 
-> **开发版 v0.2**　已在 20 个仪器场景中加入固定底座的 Franka Research 3 和 Franka Hand，提供场景、工具几何示例、公开试验计划与离线评分。尚未集成机械臂控制器、Isaac Lab 环境和 PhysX 轨迹记录器。六项仪器任务仍在候选阶段，未产生成功率或工具必要性结论。
+> **Isaac Sim 6.1 验收分支**　20 个 FR3 工作台和静态检查已就绪。新增关节运动诊断、D0 参考工具试跑、物理步记录和复算。运行端尚未在 Isaac Sim 6.1 上验证。六项仪器任务仍在候选阶段。
 
-![FR3 正对显微镜](docs/fr3.jpg)
+## 工作站首次验收
 
-*显微镜工作台。用场景的实际 USD 网格和位姿在 Blender 中渲染，材质与光照经过简化。*
+在已配置 Isaac Sim 6.1 的 Python 环境中运行。无桌面时省略 `--gui`。
+
+```bash
+python -m labtool first-run --gui
+```
+
+依次校验模型、探测环境、在显微镜场景检查 FR3 运动和回位，再尝试 D0 双键参考任务。阶段结果和日志写入 outputs。详见 [启动配置、判定标准和排错](docs/isaac61.md)。
 
 ## 快速开始
 
 使用 Python 3.10 或更新版本，在仓库根目录运行以下命令。解包仅使用标准库，模型已随仓库提供。
 
 ```bash
-git clone https://github.com/kumizeod/LabToolBench.git
+git clone -b codex/isaac-preflight https://github.com/kumizeod/LabToolBench.git
 cd LabToolBench
 python unpack.py
 python test.py

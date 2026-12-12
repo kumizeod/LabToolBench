@@ -1,0 +1,176 @@
+"""Host CLI. All Kit imports run in a separate process."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+from .motion import HZ
+from .records import replay
+
+ROOT = Path(__file__).resolve().parents[1]
+TASKS = json.loads((ROOT / "tasks.json").read_text(encoding="utf-8"))
+ASSETS = json.loads((ROOT / "audit.json").read_text(encoding="utf-8"))
+
+
+def isaac_python():
+    for key in ("LABTOOL_PYTHON", "LABSIM_PYTHON"):
+        if os.environ.get(key):
+            return str(Path(os.environ[key]).expanduser())
+    if os.environ.get("ISAAC_SIM_PATH"):
+        script = "python.bat" if os.name == "nt" else "python.sh"
+        return str(Path(os.environ["ISAAC_SIM_PATH"]).expanduser() / script)
+    return sys.executable
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def doctor():
+    exe = isaac_python()
+    info = dict(
+        python=sys.executable,
+        isaac_launcher=exe,
+        nvidia_smi=shutil.which("nvidia-smi"),
+        asset_count=len(ASSETS),
+    )
+    probe = (
+        "import importlib.util as u,importlib.metadata as md,json,sys; "
+        "print(json.dumps(dict(python=sys.version.split()[0],"
+        "version=next((d.version for d in md.distributions() if d.name in ('isaacsim','isaacsim-core')),None),kit=u.find_spec('isaacsim') is not None,lab=u.find_spec('isaaclab') is not None)))"
+    )
+    try:
+        r = subprocess.run([exe, "-c", probe], capture_output=True, text=True, timeout=60, cwd=ROOT)
+        info["probe"] = json.loads(
+            next(x for x in reversed(r.stdout.splitlines()) if x.startswith('{"python"'))
+        )
+    except (OSError, ValueError, StopIteration, subprocess.TimeoutExpired) as e:
+        info["probe_error"] = (
+            str(e) or "Cannot probe launcher. Use an Isaac Python executable or python.sh."
+        )
+    version = info.get("probe", {}).get("version")
+    if version and not version.startswith("6.1."):
+        info["warning"] = "Expected Isaac Sim 6.1. Check LABTOOL_PYTHON."
+    info["missing_assets"] = [a for a, v in ASSETS.items() if not (ROOT / v["root"]).exists()]
+    info["ready_for_smoke"] = bool(info.get("probe", {}).get("kit")) and not info.get("warning")
+    print(json.dumps(info, indent=2))
+    return 0 if info["ready_for_smoke"] else 2
+
+
+def launch(args):
+    kind, task = args.cmd, args.task
+    scene = "D0" if task == "D0" else TASKS[task][0]
+    if scene in ASSETS:
+        subprocess.run([sys.executable, "unpack.py", scene], cwd=ROOT, check=True)
+    inputs = [
+        scene + ".usda",
+        "robots/fr3/fr3.usda",
+        "robots/fr3/links.usdc",
+        "labtool/motion.py",
+        "labtool/records.py",
+        "labtool/runtime.py",
+        "score.py",
+    ]
+    if scene in ASSETS:
+        inputs.append("packages/" + scene.removeprefix("lab_") + ".zip")
+    try:
+        revision = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, stderr=subprocess.DEVNULL, text=True
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        revision = None
+    meta = dict(
+        format=1,
+        kind=kind,
+        task=task,
+        seed=args.seed,
+        scene=inputs[0],
+        hz=HZ,
+        gui=args.gui,
+        revision=revision,
+        sha256={p: digest(ROOT / p) for p in inputs},
+        mode="expert" if kind == "demo" else "diagnostic",
+        ranking=False,
+    )
+    out = (
+        args.output or ROOT / "outputs" / (kind + "-" + task + "-" + time.strftime("%Y%m%d-%H%M%S"))
+    ).resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    (out / "run.json").write_text(json.dumps(meta, indent=2))
+    print(f"Run: {out}", flush=True)
+    with (out / "kit.log").open("x") as log:
+        proc = subprocess.run(
+            [isaac_python(), str(ROOT / "labtool/runtime.py"), str(out)],
+            cwd=ROOT,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+        )
+    if proc.returncode or not (out / "result.json").is_file():
+        print("Runtime error. Inspect kit.log and error.txt in the run directory.", file=sys.stderr)
+        return 2
+    result = replay(out)
+    if result != json.loads((out / "result.json").read_text()):
+        raise ValueError("independent replay mismatch")
+    print(json.dumps(result, indent=2))
+    return 0 if result["runtime_ok"] and result["task_success"] is not False else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="python -m labtool")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    for name in ("prepare", "doctor", "list", "check"):
+        sub.add_parser(name)
+    for k in ("smoke", "demo"):
+        p = sub.add_parser(k)
+        p.add_argument("--task", choices=list(TASKS) if k == "smoke" else ["D0"], default="D0")
+        p.add_argument("--output", type=Path)
+        if k == "demo":
+            p.add_argument("--seed", type=int, choices=range(30), default=0)
+        else:
+            p.set_defaults(seed=0)
+        mode = p.add_mutually_exclusive_group()
+        mode.add_argument("--gui", action="store_true")
+        mode.add_argument("--headless", dest="gui", action="store_false")
+        p.set_defaults(gui=False)
+    first = sub.add_parser("first-run")
+    first.add_argument("--gui", action="store_true")
+    first.add_argument("--output", type=Path)
+    sub.add_parser("replay").add_argument("output", type=Path)
+    args = parser.parse_args()
+    if args.cmd == "first-run":
+        for program in ("unpack.py", "test.py"):
+            subprocess.run([sys.executable, program], cwd=ROOT, check=True)
+        if doctor():
+            return 2
+        folder = (
+            args.output or ROOT / "outputs" / ("first-" + time.strftime("%Y%m%d-%H%M%S"))
+        ).resolve()
+        folder.mkdir(parents=True, exist_ok=False)
+        for k, task in (("smoke", "T2"), ("demo", "D0")):
+            status = launch(
+                argparse.Namespace(cmd=k, task=task, gui=args.gui, seed=0, output=folder / k)
+            )
+            if status:
+                return status
+        return 0
+    if args.cmd == "doctor":
+        return doctor()
+    if args.cmd == "list":
+        for task, desc in TASKS.items():
+            print(task, desc[0], desc[3])
+    elif args.cmd == "replay":
+        print(json.dumps(replay(args.output), indent=2))
+    elif args.cmd in ("prepare", "check"):
+        programs = (
+            ["unpack.py", "test.py"] if args.cmd == "prepare" else ["check_fr3.py", "test_runtime.py"]
+        )
+        for program in programs:
+            subprocess.run([sys.executable, program], cwd=ROOT, check=True)
+    else:
+        return launch(args)
+    return 0
