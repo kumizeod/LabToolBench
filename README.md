@@ -6,7 +6,11 @@
 
 [评测协议](docs/benchmark.md) · [任务设计](docs/suites.md) · [模型包](packages/) · [资产索引](catalog.json) · [来源与许可](NOTICE.md)
 
-> **开发版 v0.1**　已检查 20 套 OpenUSD 资产，提供场景、工具几何示例、公开试验计划与离线评分。尚未集成机械臂控制器、Isaac Lab 环境和 PhysX 轨迹记录器。六项仪器任务仍在候选阶段，未产生成功率或工具必要性结论。
+> **开发版 v0.2**　已在 20 个仪器场景中加入固定底座的 Franka Research 3 和 Franka Hand，提供场景、工具几何示例、公开试验计划与离线评分。尚未集成机械臂控制器、Isaac Lab 环境和 PhysX 轨迹记录器。六项仪器任务仍在候选阶段，未产生成功率或工具必要性结论。
+
+![FR3 正对显微镜](docs/fr3.jpg)
+
+*显微镜工作台。用场景的实际 USD 网格和位姿在 Blender 中渲染，材质与光照经过简化。*
 
 ## 快速开始
 
@@ -19,7 +23,11 @@ python unpack.py
 python test.py
 ```
 
-在 Isaac Sim 中打开 [D0.usda](D0.usda)，查看带两个凹槽的同步按压校准台和独立双销工具。此场景不依赖资产包。打开仪器场景前，先运行上面的解包命令。只需一套时可以运行 `python unpack.py lab_dry_block_heater`。
+在 Isaac Sim 中直接打开仓库根目录的 [lab_compound_microscope.usda](lab_compound_microscope.usda) 或任一 `lab_*.usda`。选择相机 `/World/Overview` 查看全景。单独打开 assets 中的原始仪器文件不会显示机械臂。
+
+FR3 位于 `/World/FR3`，底座在桌面原点，机械臂朝 +X 伸出。仪器参考点为 (0.48, 0, 0) m，原模型绕 Z 轴转 −90°，使原本朝 −Y 的面板正对机器人。末端朝下，初始指间距约 64 mm。详见 [FR3 配置](robots/fr3/README.md)。
+
+也可打开 [D0.usda](D0.usda)，查看带两个凹槽的同步按压校准台和独立双销工具。此场景不依赖资产包。打开仪器场景前，先运行上面的解包命令。只需一套时可以运行 `python unpack.py lab_dry_block_heater`。
 
 | 场景 | 检查内容 |
 |---|---|
@@ -34,6 +42,7 @@ python test.py
 ```bash
 python -m pip install -r requirements.txt
 python audit.py
+python check_fr3.py
 python build.py lab_analytical_balance
 python build.py D0 reference.json
 python propose.py
@@ -56,7 +65,7 @@ python test.py
 | [packages/](packages/) · [unpack.py](unpack.py) | 带 SHA-256 校验的原始 ZIP，按相对路径展开至 assets/ |
 | [audit.json](audit.json) · [audit.py](audit.py) | 根层、坐标系、刚体、关节、碰撞体路径 |
 | [tasks.json](tasks.json) · [dev.json](dev.json) | 6 个仪器候选、2 个对照、1 个校准任务，30 个种子 × 4 种方法，共 1,080 行计划 |
-| [build.py](build.py) · [reference.json](reference.json) | 生成单机预览和双销校准件 |
+| [build.py](build.py) · [reference.json](reference.json) | 生成含 FR3 的工作台和双销校准件 |
 | [propose.py](propose.py) · [tip.scad](tip.scad) | 按实际孔阵列生成的指套概念件，属于人工安装的附加赛道 |
 | [score.py](score.py) · [test.py](test.py) | 可信记录器输出的离线评分示例及合成日志测试 |
 

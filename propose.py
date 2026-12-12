@@ -2,6 +2,7 @@
 from pxr import Usd, UsdGeom as G
 import numpy as np
 import json
+from layout import add_robot,add_stand
 source='assets/dry_block_heater/simready_usd/lab_dry_block_heater.usd'
 s=Usd.Stage.Open(source)
 assert G.GetStageMetersPerUnit(s)==1 and G.GetStageUpAxis(s)=='Z'
@@ -43,17 +44,20 @@ union(){{
 # Visual-only overlay, no attachment or constraints.
 out=Usd.Stage.CreateInMemory()
 G.SetStageUpAxis(out,G.Tokens.z);G.SetStageMetersPerUnit(out,1)
-out.DefinePrim('/Device','Xform').GetReferences().AddReference('./'+source)
+out.SetDefaultPrim(G.Xform.Define(out,'/World').GetPrim())
+add_robot(out)
+add_stand(out)
+out.DefinePrim('/World/Stand/Device','Xform').GetReferences().AddReference('./'+source)
 for i,xx in enumerate([x.mean()-span/2,x.mean()+span/2]):
  for j,yy in enumerate(y[1:3]):
-  c=G.Cylinder.Define(out,f'/Tips/Jaw{i}/Pin{j}')
+  c=G.Cylinder.Define(out,f'/World/Stand/Tips/Jaw{i}/Pin{j}')
   c.CreateRadiusAttr(pin/2000);c.CreateHeightAttr((depth+4)/1000)
   c.AddTranslateOp().Set((xx/1000,yy/1000,(top+(4-depth)/2)/1000))
   c.CreateDisplayColorAttr([(1,.32,.03)])
- c=G.Cube.Define(out,f'/Tips/Jaw{i}/Bridge')
+ c=G.Cube.Define(out,f'/World/Stand/Tips/Jaw{i}/Bridge')
  c.CreateSizeAttr(1);c.AddTranslateOp().Set((xx/1000,y.mean()/1000,(top+6)/1000))
  c.AddScaleOp().Set((.010,(pitch+10)/1000,.006));c.CreateDisplayColorAttr([(1,.32,.03)])
-G.Imageable(out.GetPrimAtPath('/Device/clear_lid')).MakeInvisible()
+G.Imageable(out.GetPrimAtPath('/World/Stand/Device/clear_lid')).MakeInvisible()
 out.GetRootLayer().Export('preview.usda')
 check=Usd.Stage.Open('preview.usda')
-assert check.GetPrimAtPath('/Device/heating_block_1/Visual')
+assert check.GetPrimAtPath('/World/Stand/Device/heating_block_1/Visual')

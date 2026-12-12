@@ -1,7 +1,8 @@
 """Generate a passive tool calibration fixture or a single-instrument inspection scene.
-All distances in the spec are mm, stage units m. No policy or arm is bundled.
+All distances in the spec are mm, stage units m. Includes a fixed-base FR3 with a parallel hand.
 """
-import json,sys,math
+import json,sys,os
+from layout import add_robot, add_stand
 from pathlib import Path
 from pxr import Usd,UsdGeom as G,UsdPhysics as P,UsdLux,Gf
 root=Path(__file__).resolve().parent
@@ -17,18 +18,29 @@ def dynamic(prim,kg):
  P.RigidBodyAPI.Apply(prim)
  P.MassAPI.Apply(prim).CreateMassAttr(kg)
 def make(target,spec=None):
+ # Anonymous USD layers resolve ./ references relative to the working directory.
+ cwd=Path.cwd()
+ spec=Path(spec).resolve() if spec else None
+ try:
+  os.chdir(root)
+  _make(target,spec)
+ finally:
+  os.chdir(cwd)
+
+def _make(target,spec):
  s=Usd.Stage.CreateInMemory()
  s.SetDefaultPrim(G.Xform.Define(s,'/World').GetPrim())
  G.SetStageMetersPerUnit(s,1);G.SetStageUpAxis(s,G.Tokens.z)
  scene=P.Scene.Define(s,'/World/Physics')
  scene.CreateGravityDirectionAttr((0,0,-1));scene.CreateGravityMagnitudeAttr(9.81)
  UsdLux.DomeLight.Define(s,'/World/Light').CreateIntensityAttr(700)
+ add_robot(s)
  gray=(.32,.43,.5)
- cube(s,'/World/Table',(400,0,-25),(1200,1000,50),(.77,.80,.81))
+ cube(s,'/World/Table',(300,0,-25),(1400,1000,50),(.77,.80,.81))
  if target!='D0':
   a=json.loads((root/'audit.json').read_text())[target]
-  device=G.Xform.Define(s,'/World/Stand')
-  device.AddTranslateOp().Set((.48,0,0))
+  add_stand(s)
+  if not (root/a['root']).exists():raise FileNotFoundError('Run python unpack.py '+target)
   s.DefinePrim('/World/Stand/Device','Xform').GetReferences().AddReference('./'+a['root'])
  else:
   # Two spring-return buttons in square recesses. Downward stroke 8 mm.
@@ -65,6 +77,10 @@ def make(target,spec=None):
  s.GetRootLayer().Export(str(file))
  test=Usd.Stage.Open(str(file))
  assert test.GetPrimAtPath('/World/Table')
- if target!='D0':assert any(x.HasAPI(P.RigidBodyAPI) for x in test.Traverse())
+ if target!='D0':assert test.GetPrimAtPath('/World/Stand/Device/base').HasAPI(P.RigidBodyAPI)
  print(file)
-if __name__=='__main__':make(*sys.argv[1:])
+if __name__=='__main__':
+ if sys.argv[1:]==['--all']:
+  for name in json.loads((root/'audit.json').read_text()):make(name)
+  make('D0',root/'reference.json')
+ else:make(*sys.argv[1:])

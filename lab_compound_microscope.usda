@@ -1,5 +1,14 @@
 #usda 1.0
 (
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Perspective = {
+                double3 position = (-0.63, -1.8, 1.14)
+                double3 target = (0.19, 0, 0.39)
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+    }
     defaultPrim = "World"
     metersPerUnit = 1
     upAxis = "Z"
@@ -18,21 +27,36 @@ def Xform "World"
         float inputs:intensity = 700
     }
 
+    def Xform "FR3" (
+        prepend references = @./robots/fr3/fr3.usda@
+    )
+    {
+    }
+
+    def Camera "Overview"
+    {
+        float2 clippingRange = (0.01, 20)
+        float focalLength = 19
+        matrix4d xformOp:transform = ( (0.910019880219349, -0.4145646120999256, 0, 0), (0.14698121169848477, 0.3226416842161861, 0.9350395002425235, 0), (-0.38763428771615005, -0.8509045340110611, 0.35454355583794206, 0), (-0.6300000000000001, -1.8000000000000003, 1.14, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
     def Cube "Table" (
         prepend apiSchemas = ["PhysicsCollisionAPI"]
     )
     {
         color3f[] primvars:displayColor = [(0.77, 0.8, 0.81)]
         double size = 1
-        float3 xformOp:scale = (1.2, 1, 0.05)
-        double3 xformOp:translate = (0.4, 0, -0.025)
+        float3 xformOp:scale = (1.4, 1, 0.05)
+        double3 xformOp:translate = (0.3, 0, -0.025)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
 
     def Xform "Stand"
     {
+        float xformOp:rotateZ = -90
         double3 xformOp:translate = (0.48, 0, 0)
-        uniform token[] xformOpOrder = ["xformOp:translate"]
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
 
         def Xform "Device" (
             prepend references = @./assets/compound_microscope/simready_usd/lab_compound_microscope.usd@
