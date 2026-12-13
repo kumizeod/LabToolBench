@@ -7,8 +7,9 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def show(app, task, initial):
+def show(app, task, initial, english=False):
     sys.path.insert(0, str(ROOT))
+    from labtool.cards import CARDS
     from labtool.pointer import Illustration, DURATION, AccessDemo
     from labtool.operations import EXTRA, GOALS
     import omni.timeline
@@ -52,17 +53,21 @@ def show(app, task, initial):
         view.camera_path = "/World/Guide/Detail" if detail else "/World/Overview"
 
     camera(initial == "Detail")
-    action, event, result, invariant = GOALS[task]
-    criterion = "Required: " + result.replace("_", " ")
-    panel = ui.Window("LabToolBench | " + task, width=365, height=324)
+    title = CARDS[task][0]
+    action, _, result, invariant = GOALS[task]
+    label = ROOT / "labtool" / "cards_zh" / (task + ".png")
+    panel = ui.Window("LabToolBench | " + title, width=430, height=365)
     with panel.frame:
         with ui.VStack(spacing=5):
-            phase = ui.Label(task, height=20)
-            ui.Label(action, word_wrap=True, height=42)
-            ui.Label(criterion, word_wrap=True, height=40)
-            ui.Label("Maintain: " + invariant.replace("_", " "), height=30)
-            ui.Label("Release and withdraw. Observe for 2 s.", height=20)
-            ui.Label("DEMO ONLY   /   Outcome not verified", height=20)
+            if not english and label.is_file():
+                ui.Image(label.as_uri(), width=408, height=206)
+            else:
+                ui.Label(title, height=28)
+                ui.Label(action, word_wrap=True, height=46)
+                ui.Label("Required: " + result.replace("_", " "), word_wrap=True, height=40)
+                ui.Label("Maintain: " + invariant.replace("_", " "), word_wrap=True, height=40)
+                ui.Label("Demonstration only. Outcome not verified.", height=32)
+            phase = ui.Label("Preparing the demonstration", height=24)
             with ui.HStack(height=30):
                 ui.Button("Pause / Resume", clicked_fn=toggle)
                 ui.Button("Replay", clicked_fn=replay)
@@ -76,7 +81,7 @@ def show(app, task, initial):
             elapsed = (elapsed + min(now - last, 0.1)) % DURATION
         last = now
         state = animation.update(elapsed)
-        phase.text = f"{task}   /   {state}    {elapsed:.1f} s"
+        phase.text = f"{state}    {elapsed:.1f} s"
         if timeline.is_playing():
             timeline.stop()
         app.update()
@@ -84,11 +89,12 @@ def show(app, task, initial):
 
 if __name__ == "__main__":
     task, initial = sys.argv[1:3]
+    english = "--english" in sys.argv[3:]
     sys.argv[:] = sys.argv[:1]
     from isaacsim import SimulationApp
 
     app = SimulationApp({"headless": False})
     try:
-        show(app, task, initial)
+        show(app, task, initial, english)
     finally:
         app.close()

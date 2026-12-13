@@ -177,6 +177,7 @@ def main():
         p.set_defaults(gui=False)
     guide = sub.add_parser("guide", help="Animated cursor and instrument in the Isaac Sim viewport")
     guide.add_argument("--task", choices=list(GOALS), default="T2")
+    guide.add_argument("--english", action="store_true", help="Use native English text instead of bundled Chinese labels")
     guide.add_argument("--overview", action="store_true")
     first = sub.add_parser("first-run")
     first.add_argument("--gui", action="store_true")
@@ -188,7 +189,8 @@ def main():
         subprocess.run([sys.executable, "unpack.py", asset], cwd=ROOT, check=True)
         print(args.task, GOALS[args.task][0], flush=True)
         return subprocess.call([isaac_python(), str(ROOT / "labtool/guide.py"),
-                                args.task, "Overview" if args.overview else "Detail"], cwd=ROOT)
+                                args.task, "Overview" if args.overview else "Detail",
+                                *(["--english"] if args.english else [])], cwd=ROOT)
     if args.cmd == "first-run":
         for program in ("unpack.py", "test.py"):
             subprocess.run([sys.executable, program], cwd=ROOT, check=True)
