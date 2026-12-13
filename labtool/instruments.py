@@ -11,13 +11,6 @@ GUIDES = {
         "将透射样片插入样品舱的光路卡座",
         "FTIR | Seat the slide in the beam holder",
     ),
-    "I2": (
-        "lab_hach_dr6000",
-        "lab_hach_dr6000",
-        "紫外可见分光光度计",
-        "从样品舱的方槽中垂直取出比色皿",
-        "UV-Vis | Lift the cuvette out of its socket",
-    ),
     "I3": (
         "lab_dry_block_heater",
         "lab_dry_block_heater",
@@ -39,8 +32,55 @@ GUIDES = {
         "将空孔板对准伸出的板托并放入定位槽",
         "Plate reader | Seat the plate in the extended carrier",
     ),
+    "I6": (
+        "guide_assets/I6",
+        "lab_hotplate_stirrer",
+        "磁力搅拌器",
+        "从台面上的窄颈瓶中取出搅拌子",
+        "Magnetic stirrer | Retrieve the bar through the neck",
+    ),
+    "I7": (
+        "guide_assets/I7",
+        "lab_rigaku_miniflex600",
+        "粉末 X 射线衍射仪",
+        "从样品架的凹槽中取出薄衬片",
+        "Powder XRD | Remove the recessed insert",
+    ),
+    "I8": (
+        "guide_assets/I8",
+        "lab_jasco_fp8350",
+        "荧光分光光度计",
+        "从样品舱的发射光路中抽出滤光片",
+        "Fluorometer | Withdraw the emission filter",
+    ),
+    "I9": (
+        "guide_assets/I9",
+        None,
+        "管式炉",
+        "从冷态炉管中央抽出空瓷舟",
+        "Tube furnace | Retrieve the empty boat from the cold tube",
+    ),
+    "I10": (
+        "guide_assets/I10",
+        None,
+        "旋涂仪",
+        "将晶圆对中放到静止的真空吸盘上",
+        "Spin coater | Center the wafer on the stopped chuck",
+    ),
+    "I11": (
+        "guide_assets/I11",
+        None,
+        "差示扫描量热仪",
+        "取出样品盘，保持参比盘不动",
+        "DSC | Lift the sample pan without disturbing the reference",
+    ),
 }
-ALIASES = {"H" + key[1:]: key for key in GUIDES}
+ALIASES = {"H" + key[1:]: key for key in GUIDES if key in ("I1", "I3", "I4", "I5")}
+
+
+def scene_path(name):
+    suffix = ".usdc" if name.startswith("guide_assets/") else ".usda"
+    return Path(__file__).resolve().parents[1] / (name + suffix)
 
 
 def labels(font_path):

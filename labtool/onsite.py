@@ -65,20 +65,6 @@ class Instrument:
             track(sample)
             self.tip = V(0.505, 0, 0.1952)
             self.delta = V(0, 0, 0.175)
-        elif key == "I2":
-            # DR6000 hinge at its authored open stop. Keep the original socket.
-            mover(device("lid_hinge_link"))(
-                turn(V(0.615, 0.105, 0.178), V(0, 1, 0), 90)
-            )
-            for p in device("base").GetChildren():
-                if p.GetName().startswith(
-                    ("Visual_cuvette_sample_", "Proxy_cuvette_sample_")
-                ):
-                    track(p)
-            if len(self.parts) != 5:
-                raise ValueError("Incomplete cuvette")
-            self.tip = V(0.505, 0.105, 0.136)
-            self.delta = V(0, 0, 0.159)
         elif key == "I3":
             lid = device("clear_lid")
             G.Imageable(lid).MakeVisible()
@@ -114,8 +100,18 @@ class Instrument:
                 raise ValueError("Incomplete plate")
             self.tip = V(0.32274, 0.105, 0.0812)
             self.delta = V(0, 0, 0.146)
+        elif key in ("I6", "I7", "I8", "I9", "I10", "I11"):
+            target = device("Interaction/Target")
+            track(target)
+            self.tip = V(target.GetAttribute("guide:tip").Get()) / 1000
+            self.delta = V(target.GetAttribute("guide:travel").Get()) / 1000
+            if key == "I8":
+                mover(device("sample_lid"))(turn(V(0.575, 0.26, 0.269), V(0, 1, 0), 90))
+            if key == "I7":
+                mover(device("door"))(turn(V(0.543, -0.275, 0.402), V(0, 0, 1), 90))
         else:
             raise ValueError(key)
+        self.outward = key in ("I3", "I6", "I7", "I8", "I9", "I11")
         self.moves = [mover(p) for p in self.parts]
         points = []
         for t in (0, 3, 7):
@@ -126,7 +122,18 @@ class Instrument:
         camera = fit(stage, key, points).GetLocalTransformation()
         self.eye = camera.ExtractTranslation()
         self.instrument_view = True
-        size = dict(I1=0.069, I2=0.060, I3=0.039, I4=0.042, I5=0.067)[key]
+        size = dict(
+            I1=0.069,
+            I3=0.039,
+            I4=0.042,
+            I5=0.067,
+            I6=0.043,
+            I7=0.071,
+            I8=0.071,
+            I9=0.053,
+            I10=0.044,
+            I11=0.033,
+        )[key]
         self.cursor = pointer(stage, size)
         self.orient = (
             Gf.Matrix4d().SetRotate(Gf.Rotation(V(1, 0, 0), -38))
@@ -143,7 +150,7 @@ class Instrument:
             # 75 mm slide, not the empty-stage stop.
             angle = -40 + 17.18 * smooth(t, 5.4, 6.4)
             self.clip(turn(V(0.502, 0.052, 0.1955), V(0, 0, 1), angle))
-        offset = self.delta * (u if self.key in ("I2", "I3") else 1 - u)
+        offset = self.delta * (u if self.outward else 1 - u)
         for move in self.moves:
             move(shift(offset))
         return self.tip + offset

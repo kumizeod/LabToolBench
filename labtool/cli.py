@@ -193,7 +193,9 @@ def main():
             assets=[GUIDES[args.task][1]]
         else:
             assets=[EXTRA[args.task] if args.task in EXTRA else TASKS[args.task][0]]
-        subprocess.run([sys.executable, "unpack.py", *assets], cwd=ROOT, check=True)
+        assets=[asset for asset in assets if asset]
+        if assets:
+            subprocess.run([sys.executable, "unpack.py", *assets], cwd=ROOT, check=True)
         print(args.task, "Instrument preview only", flush=True)
         return subprocess.call([isaac_python(), str(ROOT / "labtool/guide.py"),
                                 args.task, "Overview" if args.overview else "Instrument",
@@ -217,7 +219,7 @@ def main():
     if args.cmd == "doctor":
         return doctor()
     if args.cmd == "list":
-        print("主榜 0 项 | 机上动作演示 5 项，裸爪难度待验证")
+        print(f"主榜 0 项 | 机上动作演示 {len(GUIDES)} 项，裸爪难度待验证")
         for key, (_, _, name, action, _) in GUIDES.items():
             print(key, name, action)
         for task in (DEVELOPMENT + ARCHIVED + SYNTHETIC if args.all else ()):

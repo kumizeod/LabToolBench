@@ -18,7 +18,7 @@ def show(app, task, initial, english=False, once=False):
 
     from labtool.cards import CARDS
     from labtool.framing import PATH, legacy
-    from labtool.instruments import GUIDES
+    from labtool.instruments import GUIDES, scene_path
     from labtool.operations import EXTRA, GOALS
     from labtool.pointer import DURATION, AccessDemo, Illustration
 
@@ -33,7 +33,7 @@ def show(app, task, initial, english=False, once=False):
     context = omni.usd.get_context()
     timeline = omni.timeline.get_timeline_interface()
     timeline.stop()
-    if not context.open_stage(str(ROOT / (name + ".usda"))):
+    if not context.open_stage(str(scene_path(name))):
         raise RuntimeError("Cannot open " + name)
     for _ in range(1800):
         app.update()
