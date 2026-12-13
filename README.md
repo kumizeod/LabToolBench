@@ -10,6 +10,14 @@
 
 ![LabToolBench 仪器总览，含 6 项候选任务、6 套结构检查模型和 4 套储备模型](docs/overview.png)
 
+## T1–T6 人手操作示意
+
+![六项人手操作的方向与成功条件](docs/actions.png)
+
+运行 `python3 unpack.py` 后，在 Isaac Sim 中打开 [T1](guides/T1.usda)、[T2](guides/T2.usda)、[T3](guides/T3.usda)、[T4](guides/T4.usda)、[T5](guides/T5.usda) 或 [T6](guides/T6.usda)。保持暂停，选择 `/World/Guide/Detail` 看箭头，或用 `/World/Overview` 看 FR3 和仪器全景。隐藏 `/World/Guide` 即可关闭标注。
+
+图中青色标出目标零件，场景保留原材质。蓝色箭头表示动作，弧长不代表目标角。仅在示意层隐藏外盖，碰撞仍保留。托盘标记没有碰撞。图中阈值为候选标准，不能用这些示意场景评分或推断裸爪能力。图和示意层基于 [Rigyd Inc. 的 CC BY 4.0 模型](NOTICE.md) 制作。
+
 ## 六套跨学科仪器
 
 [设备清单、模型限制和使用说明](docs/chemlab.md) · [CC BY-NC 4.0 非商业许可](NOTICE.md)
