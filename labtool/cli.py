@@ -174,7 +174,7 @@ def main():
         mode.add_argument("--gui", action="store_true")
         mode.add_argument("--headless", dest="gui", action="store_false")
         p.set_defaults(gui=False)
-    guide = sub.add_parser("guide", help="Static Isaac Sim viewport with task arrows")
+    guide = sub.add_parser("guide", help="Animated cursor and instrument in the Isaac Sim viewport")
     guide.add_argument("--task", choices=DEVELOPMENT[1:], default="T2")
     guide.add_argument("--overview", action="store_true")
     first = sub.add_parser("first-run")

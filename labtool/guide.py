@@ -1,7 +1,8 @@
-"""Static Kit viewer. No robot controller, stepping or evaluation."""
+"""Animated Kit viewer. No robot controller, stepping or evaluation."""
 import json
 from pathlib import Path
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTIONS = {
@@ -15,6 +16,8 @@ ACTIONS = {
 
 
 def show(app, task, initial):
+    sys.path.insert(0, str(ROOT))
+    from labtool.pointer import Illustration, DURATION
     import omni.timeline
     import omni.usd
     import omni.ui as ui
@@ -39,24 +42,46 @@ def show(app, task, initial):
             raise RuntimeError("Missing " + path)
     stage.SetEditTarget(stage.GetSessionLayer())
 
+    animation = Illustration(stage, task, target)
+    elapsed = 0.0
+    playing = True
+
+    def replay():
+        nonlocal elapsed, playing
+        elapsed, playing = 0.0, True
+
+    def toggle():
+        nonlocal playing
+        playing = not playing
+
     def camera(detail):
         view.camera_path = "/World/Guide/Detail" if detail else "/World/Overview"
 
     camera(initial == "Detail")
-    criterion = ("Within 3 degrees of the task angle." if kind == "rotate"
+    criterion = ("Example: %+.0f deg (tolerance 3 deg)." % animation.angle if kind == "rotate"
                  else "Released and supported inside the tray.")
-    panel = ui.Window("LabToolBench | " + task, width=365, height=192)
+    panel = ui.Window("LabToolBench | " + task, width=365, height=254)
     with panel.frame:
         with ui.VStack(spacing=5):
-            ui.Label("STATIC GUIDE    /    " + task, height=20)
+            phase = ui.Label(task, height=20)
             ui.Label(ACTIONS[task], word_wrap=True, height=42)
             ui.Label(criterion, height=20)
             ui.Label("Withdraw and hold the result for 2 s.", height=20)
             ui.Label("Illustration only. No live scoring.", height=20)
             with ui.HStack(height=30):
+                ui.Button("Pause / Resume", clicked_fn=toggle)
+                ui.Button("Replay", clicked_fn=replay)
+            with ui.HStack(height=30):
                 ui.Button("Detail", clicked_fn=lambda: camera(True))
                 ui.Button("FR3 overview", clicked_fn=lambda: camera(False))
+    last = time.monotonic()
     while app.is_running():
+        now = time.monotonic()
+        if playing:
+            elapsed = (elapsed + min(now - last, 0.1)) % DURATION
+        last = now
+        state = animation.update(elapsed)
+        phase.text = f"{task}   /   {state}    {elapsed:.1f} s"
         if timeline.is_playing():
             timeline.stop()
         app.update()
