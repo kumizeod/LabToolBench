@@ -9,7 +9,8 @@ from pxr import UsdPhysics as P
 
 from build_probes import geometry
 from labtool.accessory import Motion
-from labtool.ftir import ROOT, Exchange
+from labtool.framing import PATH, corners
+from labtool.ftir import DURATION, ROOT, Exchange
 from labtool.hard import HOUSING, IDS, PARTS, outcome
 from score import operation_result
 
@@ -99,15 +100,25 @@ def guide(task):
     wrist = G.Xformable(get("/World/FR3/fr3_link7"))
     rest = wrist.ComputeLocalToWorldTransform(0)
     demo = Exchange(stage) if key == "H1" else Motion(stage, key)
-    camera = G.Camera(get("/World/Guide/Detail")).GetCamera(0).frustum
+    camera = G.Camera(get(PATH)).GetCamera(0).frustum
     camera.SetPerspective(camera.GetFOV(False), False, 16 / 9, 0.001, 20)
     proj = camera.ComputeViewMatrix() * camera.ComputeProjectionMatrix()
+    for path in ("/World/Stand", "/World/Exchange" if key == "H1" else "/World/Bench"):
+        for corner in corners(stage, path):
+            x, y, z = proj.Transform(corner)
+            assert max(abs(x), abs(y)) < 0.9 and abs(z) < 1, (task, path, x, y)
     cursor = G.Mesh(get("/World/Guide/Pointer/Arrow"))
     vertices = cursor.GetPointsAttr().Get()
-    for i in range((16 if key == "H1" else 8) * 30):
+    for i in range(int((DURATION if key == "H1" else 8) * 30)):
         demo.update(i / 30)
         assert wrist.ComputeLocalToWorldTransform(0) == rest
-        matrix = cursor.ComputeLocalToWorldTransform(0) * proj
+        world = cursor.ComputeLocalToWorldTransform(0)
+        assert min(world.Transform(v)[2] for v in vertices) > 0, (
+            task,
+            i,
+            "cursor through table",
+        )
+        matrix = world * proj
         for v in vertices:
             x, y, z = matrix.Transform(v)
             assert max(abs(x), abs(y)) < 1 and abs(z) < 1, (task, i, x, y, z)

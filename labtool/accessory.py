@@ -21,16 +21,22 @@ class Motion:
         for name in ("YMinus", "XPlus", "XMinus", "YPlus"):
             p = self.get("/World/Bench/Sleeve/" + name)
             if p and p.IsActive():
-                if name in (("YPlus", "XPlus") if key == "H5" else ("YMinus", "XPlus")):
+                if name in (
+                    ("YPlus", "XMinus") if key == "H5" else ("YMinus", "XMinus")
+                ):
                     G.Imageable(p).MakeInvisible()
                 else:
                     G.Cube(p).CreateDisplayOpacityAttr().Set([0.12])
-        camera = G.Camera(self.get("/World/Guide/Detail")).GetLocalTransformation()
-        self.size = {"H2": 0.014, "H3": 0.009, "H4": 0.009, "H5": 0.008}[key]
+        camera = G.Camera(self.get("/World/Guide/Instrument")).GetLocalTransformation()
+        self.size = {"H2": 0.066, "H3": 0.078, "H4": 0.056, "H5": 0.035}[key]
         self.cursor = pointer(stage, self.size)
         self.orient = (
             Gf.Matrix4d().SetRotate(Gf.Rotation(V(1, 0, 0), -30))
-            * Gf.Matrix4d().SetRotate(Gf.Rotation(V(0, 0, 1), -34))
+            * Gf.Matrix4d().SetRotate(
+                Gf.Rotation(
+                    V(0, 0, 1), {"H2": 120, "H3": -175, "H4": -105, "H5": 90}[key]
+                )
+            )
             * Gf.Matrix4d(camera.ExtractRotationMatrix(), V(0))
         )
         self.update(0)
@@ -51,8 +57,6 @@ class Motion:
                 )
                 continue
             value = u * goal
-            if k == "H2":
-                value = goal * smooth(t, 1.3 + 2.1 * i, 2.7 + 2.1 * i)
             q.append(value)
             xyz["XYZ".index(axis)] += value
             if k == "H4" and i == 1:
@@ -62,15 +66,21 @@ class Motion:
             tips.append(xyz + local[k])
         gap = 1 - smooth(t, 0, 1.15) + smooth(t, 5.1, 5.9)
         tip = tips[-1]
-        if k == "H2":
-            blend = smooth(t, 2.75, 3.35)
-            tip = tips[0] * (1 - blend) + tips[1] * blend
-            gap += smooth(t, 2.70, 2.95) - smooth(t, 3.15, 3.40)
-        point = self.base.Transform(tip / 1000 + V(0, 0, self.size * 0.85 * gap))
-        self.cursor.Set(self.orient * shift(point))
+        lead = {
+            "H2": V(0.75, 0, 0.45),
+            "H3": V(0, 0, 0.85),
+            "H4": V(-0.5, 0.4, 0.7),
+            "H5": V(0, 0, 0.85),
+        }[k]
+        point = self.base.Transform(tip / 1000 + lead * (self.size * gap))
+        # Follow the rotation with the arrow itself, keeping its tip on the post.
+        spin = Gf.Matrix4d().SetRotate(
+            Gf.Rotation(V(0, 0, 1), u * 60 if k == "H3" else 0)
+        )
+        self.cursor.Set(spin * self.orient * shift(point))
         # Live readouts are guide geometry only. Never call the scorer here.
         if k == "H2":
-            left, right = q[0] - 5, q[1] + 5
+            left, right = 0, q[0] + 5
             self.readout = (
                 f"Gap {right - left:.2f} mm | Center {(right + left) / 2:+.2f} mm"
             )
@@ -80,13 +90,9 @@ class Motion:
             self.readout = f"Offset X {q[0] - 1.8:+.2f} mm | Y {q[1] + 1.5:+.2f} mm"
         else:
             self.readout = f"Distance to seat {10 + q[0]:.2f} mm"
-        if t < 1.3:
-            return "Approach"
-        if t < 4.9:
-            return {
-                "H2": "Left edge" if t < 3 else "Right edge",
-                "H3": "Orient analyzer",
-                "H4": "Center stop",
-                "H5": "Seat disk",
-            }[k]
-        return "Withdraw" if t < 5.9 else "Observe"
+        return {
+            "H2": "Set slit width",
+            "H3": "Orient analyzer",
+            "H4": "Center stop",
+            "H5": "Seat disk",
+        }[k]

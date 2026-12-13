@@ -2,7 +2,7 @@
 (
     customLayerData = {
         dictionary cameraSettings = {
-            string boundCamera = "/World/Guide/Detail"
+            string boundCamera = "/World/Guide/Instrument"
         }
     }
     defaultPrim = "World"
@@ -80,50 +80,18 @@ def Xform "World"
             }
         }
 
-        def Xform "Left" (
-            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
-        )
+        def "Fixed"
         {
-            float physics:mass = 0.008
-            double3 xformOp:translate = (-0.01, 0, 0.012)
-            uniform token[] xformOpOrder = ["xformOp:translate"]
-
             def Cube "Blade" (
                 prepend apiSchemas = ["PhysicsCollisionAPI"]
             )
             {
-                color3f[] primvars:displayColor = [(0.015, 0.58, 0.48)]
+                color3f[] primvars:displayColor = [(0.065, 0.15, 0.25)]
                 double size = 1
                 float3 xformOp:scale = (0.01, 0.0018, 0.012)
-                double3 xformOp:translate = (0, 0, 0)
+                double3 xformOp:translate = (-0.005, 0, 0.012)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
-
-            def Cube "Lug" (
-                prepend apiSchemas = ["PhysicsCollisionAPI"]
-            )
-            {
-                color3f[] primvars:displayColor = [(0.96, 0.45, 0.04)]
-                double size = 1
-                float3 xformOp:scale = (0.003, 0.002, 0.003)
-                double3 xformOp:translate = (0, 0, 0.0075)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            }
-        }
-
-        def PhysicsPrismaticJoint "JointLeft" (
-            prepend apiSchemas = ["PhysicsDriveAPI:linear"]
-        )
-        {
-            float drive:linear:physics:damping = 0.16
-            float drive:linear:physics:stiffness = 0
-            float drive:linear:physics:targetVelocity = 0
-            uniform token physics:axis = "X"
-            rel physics:body1 = </World/Bench/Left>
-            point3f physics:localPos0 = (0.44, -0.34, 0.012)
-            point3f physics:localPos1 = (0, 0, 0)
-            float physics:lowerLimit = 0
-            float physics:upperLimit = 0.006
         }
 
         def Xform "Right" (
@@ -187,11 +155,13 @@ def Xform "World"
 
     def "Guide"
     {
-        def Camera "Detail"
+        def Camera "Instrument"
         {
-            float2 clippingRange = (0.001, 20)
-            float focalLength = 29
-            matrix4d xformOp:transform = ( (0.9397934234884368, 0.3417430630867047, -1.387778780781445e-17, 0), (-0.32287729924700387, 0.8879125729292595, 0.3276606666432553, -0), (0.11197575987169775, -0.30793333964716846, 0.944795473917449, 0), (0.46599999999999997, -0.38400000000000006, 0.15200000000000002, 1) )
+            float2 clippingRange = (0.001, 30)
+            float focalLength = 24.540285
+            float horizontalAperture = 21.333334
+            float verticalAperture = 12
+            matrix4d xformOp:transform = ( (0.7432941462471663, -0.6689647316224496, -2.7755575615628914e-17, 0), (0.3912348690566434, 0.4347054100629371, 0.8111513321792949, 0), (-0.5426316332365146, -0.6029240369294607, 0.5848363158215769, 0), (-0.24563726717557663, -0.8935467475878865, 0.9135775260406882, 1) )
             uniform token[] xformOpOrder = ["xformOp:transform"]
         }
     }

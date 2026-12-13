@@ -8,7 +8,7 @@ from pxr import Gf, Usd
 from pxr import UsdGeom as G
 from pxr import UsdPhysics as P
 
-from labtool.ftir import SLOT, SOURCE
+from labtool.ftir import SOURCE
 from labtool.hard import HOUSING, NAMES, PARTS
 
 ROOT = Path(__file__).resolve().parent
@@ -103,7 +103,7 @@ def certificate(stage, k):
                 108,
                 ["/World/Exchange/" + p],
             )
-            for n, c, p in (("Beam", SLOT, "A"), ("Supply", SOURCE, "B"))
+            for n, c, p in (("Supply", SOURCE, "B"),)
         ]
     else:
         w, d, h, _ = HOUSING[k]
@@ -200,7 +200,7 @@ def run():
         print(key, certificate(s, key))
         s.SetEditTarget(s.GetSessionLayer())
         missing = (
-            "/World/Exchange/Beam/FrontWindow"
+            "/World/Exchange/Supply/FrontWindow"
             if key == "H1"
             else "/World/Bench/Sleeve/YMinus"
         )

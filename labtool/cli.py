@@ -193,7 +193,7 @@ def main():
         subprocess.run([sys.executable, "unpack.py", asset], cwd=ROOT, check=True)
         print(args.task, NAMES[args.task.split("-")[0]][1] if args.task in IDS else GOALS[args.task][0], flush=True)
         return subprocess.call([isaac_python(), str(ROOT / "labtool/guide.py"),
-                                args.task, "Overview" if args.overview else "Detail",
+                                args.task, "Overview" if args.overview else "Instrument",
                                 *(["--english"] if args.english else [])], cwd=ROOT)
     if args.cmd == "first-run":
         for program in ("unpack.py", "test.py"):

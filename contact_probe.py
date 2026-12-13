@@ -15,7 +15,7 @@ from pxr import UsdGeom as G
 from pxr import UsdPhysics as P
 
 from labtool.exchange_score import beam_clear, pose_ok
-from labtool.ftir import PARK, SLOT
+from labtool.ftir import SLOT
 from labtool.hard import NAMES, PARTS, outcome
 from labtool.probe_path import path
 
@@ -36,7 +36,7 @@ def model(k):
         else Gf.Matrix4d(1)
     )
     gravity = "0 -9.81 0" if k == "H5" else "0 0 -9.81"
-    bodies = ["A", "B"] if k == "H1" else [p[0] for p in PARTS[k]]
+    bodies = ["B"] if k == "H1" else [p[0] for p in PARTS[k]]
 
     def geom(p, xf):
         m = G.Xformable(p).ComputeLocalToWorldTransform(0) * xf.GetInverse()
@@ -152,9 +152,9 @@ def run(k):
             obj = d.body(name)
             return (obj.xpos * 1000, obj.xmat.reshape(3, 3).T)
 
-        a, b = pose("A"), pose("B")
-        success = pose_ok(a, PARK) and pose_ok(b, SLOT) and beam_clear(b)
-        values = [*a[0], *b[0]]
+        b = pose("B")
+        success = pose_ok(b, SLOT) and beam_clear(b)
+        values = b[0]
     else:
         values = d.qpos[:-7] * (180 / math.pi if k == "H3" else 1000)
         success = outcome(k, values)

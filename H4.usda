@@ -2,7 +2,7 @@
 (
     customLayerData = {
         dictionary cameraSettings = {
-            string boundCamera = "/World/Guide/Detail"
+            string boundCamera = "/World/Guide/Instrument"
         }
     }
     defaultPrim = "World"
@@ -220,11 +220,13 @@ def Xform "World"
 
     def "Guide"
     {
-        def Camera "Detail"
+        def Camera "Instrument"
         {
-            float2 clippingRange = (0.001, 20)
-            float focalLength = 42
-            matrix4d xformOp:transform = ( (0.9397934234884368, 0.3417430630867047, -1.387778780781445e-17, 0), (-0.32287729924700387, 0.8879125729292595, 0.3276606666432553, -0), (0.11197575987169775, -0.30793333964716846, 0.944795473917449, 0), (0.451, -0.2839999999999999, 0.15200000000000002, 1) )
+            float2 clippingRange = (0.001, 30)
+            float focalLength = 24.37965
+            float horizontalAperture = 21.333334
+            float verticalAperture = 12
+            matrix4d xformOp:transform = ( (0.7507135169227552, -0.6606278948920247, 0, 0), (0.3003670183216659, 0.34132615718371123, 0.8906604901570252, 0), (-0.5883951646759344, -0.6686308689499255, 0.4546689908859494, 0), (-0.3351072185097588, -0.9133792282276642, 0.786379255987764, 1) )
             uniform token[] xformOpOrder = ["xformOp:transform"]
         }
     }

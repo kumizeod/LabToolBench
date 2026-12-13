@@ -58,6 +58,8 @@ def build(k):
         box("Sleeve/X" + a, (sign * (w + 4) / 2, 0, (h + 4) / 2), (4, d + 8, h - 4))
         box("Sleeve/Y" + a, (0, sign * (d + 4) / 2, (h + 4) / 2), (w, 4, h - 4))
 
+    if k == "H2":
+        box("Fixed/Blade", (-5, 0, 12), (10, 1.8, 12), BLUE)
     for name, pos, axis, lo, hi, goal in PARTS[k]:
         body = G.Xform.Define(s, BODY + name)
         body.AddTranslateOp().Set(V(*pos) / 1000)
@@ -122,20 +124,9 @@ def build(k):
             mark("Index" + str(i), (sign * 3.53, sign * 6.11, 4.05), (0.45, 0.45, 0.08))
     if k == "H4":
         mark("Field", (0, 0, 4.05), (3.6, 3.6, 0.08))
-    camera = G.Camera.Define(s, "/World/Guide/Detail")
-    at = V(*origin) / 1000 + V(0, 0, 0.017)
-    eye = at + V(0.016, -0.044, 0.135)
-    if k == "H5":
-        at = V(*origin) / 1000 + V(0, -0.026, 0)
-        eye = at + V(0.035, -0.154, 0.029)
-    camera.AddTransformOp().Set(
-        Gf.Matrix4d().SetLookAt(eye, at, V(0, 0, 1)).GetInverse()
-    )
-    camera.CreateClippingRangeAttr((0.001, 20))
-    camera.CreateFocalLengthAttr(29 if k == "H2" else 42)
-    s.GetRootLayer().customLayerData = {
-        "cameraSettings": {"boundCamera": "/World/Guide/Detail"}
-    }
+    from labtool.framing import author
+
+    author(s, k, ROOT / (NAMES[k][0] + ".usda"))
     layer = Sdf.Layer.CreateAnonymous()
     layer.TransferContent(s.GetRootLayer())
     layer.subLayerPaths = ["./" + NAMES[k][0] + ".usda"]

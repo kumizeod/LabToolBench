@@ -3,11 +3,15 @@
 import math
 
 NAMES = {
-    "H1": ("lab_jasco_ftir4700", "FTIR reference exchange", "透射样片换装"),
-    "H2": ("lab_hach_dr6000", "UV-Vis | Slit alignment", "光谱狭缝宽度与中心调节"),
-    "H3": ("lab_jasco_fp8350", "Fluorescence | Polarizer", "检偏器定向"),
-    "H4": ("lab_compound_microscope", "Microscope | Field stop", "显微照明光阑对中"),
-    "H5": ("lab_gamry_ref620", "Electrochemistry | Disk", "可换电极圆片退装"),
+    "H1": ("lab_jasco_ftir4700", "FTIR | Load reference slide", "透射样片装入光路"),
+    "H2": ("lab_hach_dr6000", "UV-Vis | Set slit width", "光谱狭缝调宽"),
+    "H3": ("lab_jasco_fp8350", "Fluorescence | Rotate analyzer", "检偏器定向"),
+    "H4": (
+        "lab_compound_microscope",
+        "Microscope | Center field stop",
+        "显微照明光阑对中",
+    ),
+    "H5": ("lab_gamry_ref620", "Electrochemistry | Seat disk", "可换电极圆片退装"),
 }
 IDS = tuple(k + s for k in NAMES for s in ("", "-open"))
 # Housing interior width, depth across, ceiling, world origin. The H5 work axis
@@ -20,10 +24,7 @@ HOUSING = {
 }
 # Body name, rest origin, axis, min, max, illustrated setpoint.
 PARTS = {
-    "H2": (
-        ("Left", (-10, 0, 12), "X", 0, 6, 5),
-        ("Right", (10, 0, 12), "X", -6, 0, -3),
-    ),
+    "H2": (("Right", (10, 0, 12), "X", -6, 0, -3),),
     "H3": (("Analyzer", (0, 0, 9), "Z", 0, 90, 60),),
     "H4": (
         ("Carriage", (-1.8, 0, 7), "X", 0, 3.6, 1.8),
@@ -33,7 +34,7 @@ PARTS = {
 }
 INFO = {
     "H2": (
-        "Center and resize the two-blade slit.",
+        "Set the slit width with the moving blade.",
         "2.0 mm gap centered at +1.0 mm",
         "No contact with the optical edges",
     ),
@@ -57,7 +58,7 @@ INFO = {
 
 def outcome(task, q):
     if task == "H2":
-        l, r = -5 + q[0], 5 + q[1]
+        l, r = 0, 5 + q[0]
         return abs((l + r) / 2 - 1) <= 0.15 and abs(r - l - 2) <= 0.15
     if task == "H3":
         return abs(math.cos(math.radians(q[0])) ** 2 - 0.25) <= 0.015
