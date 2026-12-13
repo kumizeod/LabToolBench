@@ -197,7 +197,7 @@ def xrd():
     a = Model("I7")
     # Use the unobstructed front subarea of the original pocket, clear of the
     # rotary hub starting at X=690. Not a manufacturer insert specification.
-    a.box("Target/Blank", (681, 0, 453), (13, 36, 4), TEAL)
+    a.box("Target/Blank", (681, 0, 453), (16, 40, 4), TEAL)
     a.save((681, 0, 455), (0, 0, 94))
 
 
@@ -210,9 +210,9 @@ def fluorescence():
         a.box(f"Side{i}", (460 + s * 15.5, 212, 139), (2, 10, 38), BLUE)
         for j, t in enumerate((-1, 1)):
             a.box(
-                f"Lip{i}{j}", (460 + 12 * s, 212 + t * 4.25, 139), (5, 3.5, 38), METAL
+                f"Lip{i}{j}", (460 + 12 * s, 212 + t * 3.25, 139), (5, 3.5, 38), METAL
             )
-    a.box("Target/Filter", (460, 212, 136), (25, 2, 32), TEAL)
+    a.box("Target/Filter", (460, 212, 136), (28, 2, 32), TEAL)
     a.save((460, 212, 152), (0, 0, 165))
 
 
@@ -233,30 +233,29 @@ def furnace():
         )
     a.disk("Hinge", (610, 0, 188), 14, 366, METAL, "Y")
     a.collar(
-        "LowerLiner", (520, 0, 214), 18.5, 26, 356, IVORY, horizontal=True, half=True
+        "LowerLiner", (520, 0, 214), 10, 26, 356, IVORY, horizontal=True, half=True
     )
     for i, y in enumerate((-203, 203)):
         a.box("Saddle" + str(i), (520, y, 157), (45, 14, 70), NAVY)
         a.collar(
-            "TubeSeal" + str(i), (520, y, 214), 18.5, 22, 14, METAL, horizontal=True
+            "TubeSeal" + str(i), (520, y, 214), 9.5, 22, 14, METAL, horizontal=True
         )
     a.collar(
         "Quartz",
         (520, 0, 214),
-        16,
-        18,
+        7,
+        9,
         516,
         (0.28, 0.66, 0.8),
         alpha=0.2,
         horizontal=True,
     )
-    # Flat bed supports the boat throughout loading. No hook or undercut.
-    a.box("Bed", (520, 0, 203), (20, 516, 2), IVORY)
-    a.box("Target/Keel", (520, 0, 205), (16, 48, 2), TEAL)
+    # 10 x 48 mm boat rests on the lower bore. Angular seam at 5 degrees.
+    a.box("Target/Keel", (520, 0, 209.64), (10, 48, 1), TEAL)
     for i, s in enumerate((-1, 1)):
-        a.box("Target/Edge" + str(i), (520 + 7 * s, 0, 210), (2, 48, 8), TEAL)
-        a.box("Target/End" + str(i), (520, 23 * s, 210), (12, 2, 8), TEAL)
-    a.save((520, -24, 214), (0, -186, 0))
+        a.box("Target/Edge" + str(i), (520 + 4.5 * s, 0, 212.64), (1, 48, 5), TEAL)
+        a.box("Target/End" + str(i), (520, 23.5 * s, 212.64), (8, 1, 5), TEAL)
+    a.save((520, -24, 215.14), (0, -298, 0))
 
 
 def spinner():

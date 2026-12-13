@@ -7,7 +7,6 @@ from pxr import Gf
 from pxr import UsdGeom as G
 from pxr import UsdShade as S
 
-from labtool import assist
 from labtool.framing import corners, fit
 from labtool.instruments import GUIDES
 from labtool.pointer import V, finish, pointer, shift, smooth
@@ -94,7 +93,6 @@ class Instrument:
             # plate + wells relative to the carrier, including collision proxies.
             tray = device("plate_carrier")
             mover(tray)(shift(V(-0.185, 0, 0)))
-            assist.carrier(stage, tray)
             for p in tray.GetChildren():
                 if p.GetName().startswith(("Visual_microplate_", "Proxy_microplate_")):
                     track(p)
@@ -113,15 +111,12 @@ class Instrument:
                 mover(device("door"))(turn(V(0.543, -0.275, 0.402), V(0, 0, 1), 90))
         else:
             raise ValueError(key)
-        self.outward = key in ("I3", "I6")
-        self.tools = assist.tool(stage, key)
+        self.outward = key in ("I3", "I6", "I7", "I8", "I9", "I11")
         self.moves = [mover(p) for p in self.parts]
         points = []
-        for t in (0, 3, 5.4, 6, 7.5):
+        for t in (0, 3, 7):
             self.position(t)
             points.extend(corners(stage, "/World/Stand"))
-            if self.tools:
-                points.extend(corners(stage, assist.ROOT))
             if key == "I1":
                 points.extend(corners(stage, "/World/Exchange"))
         camera = fit(stage, key, points).GetLocalTransformation()
@@ -158,8 +153,6 @@ class Instrument:
         offset = self.delta * (u if self.outward else 1 - u)
         for move in self.moves:
             move(shift(offset))
-        for side, attr in self.tools.items():
-            attr.Set(offset + assist.release(self.key, side, t) / 1000)
         return self.tip + offset
 
     def update(self, t):

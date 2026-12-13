@@ -12,7 +12,7 @@ import time
 from .motion import HZ
 from .records import replay
 from .compat import select
-from labtool.instruments import GUIDES, ALIASES, CORE
+from labtool.instruments import GUIDES, ALIASES
 from labtool.operations import GOALS, EXTRA
 from selection import ARCHIVED, DEVELOPMENT, SYNTHETIC, INSPECTION
 
@@ -177,7 +177,7 @@ def main():
         mode.add_argument("--headless", dest="gui", action="store_false")
         p.set_defaults(gui=False)
     guide = sub.add_parser("guide", help="Animated cursor and instrument in the Isaac Sim viewport")
-    guide.add_argument("--task", choices=["core", "all", *GUIDES, *ALIASES, *GOALS], default="core")
+    guide.add_argument("--task", choices=["all", *GUIDES, *ALIASES, *GOALS], default="all")
     guide.add_argument("--english", action="store_true", help="Use native English text instead of bundled Chinese labels")
     guide.add_argument("--overview", action="store_true")
     first = sub.add_parser("first-run")
@@ -187,8 +187,8 @@ def main():
     args = parser.parse_args()
     if args.cmd == "guide":
         args.task=ALIASES.get(args.task,args.task)
-        if args.task in ("core", "all"):
-            assets=[GUIDES[k][1] for k in (CORE if args.task=="core" else GUIDES)]
+        if args.task=="all":
+            assets=[item[1] for item in GUIDES.values()]
         elif args.task in GUIDES:
             assets=[GUIDES[args.task][1]]
         else:

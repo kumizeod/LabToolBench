@@ -194,10 +194,10 @@ if __name__ == "__main__":
     app = SimulationApp({"headless": False})
     try:
         sys.path.insert(0, str(ROOT))
-        from labtool.instruments import ALIASES, CORE, GUIDES
+        from labtool.instruments import ALIASES, GUIDES
 
-        if task in ("core", "all"):
-            for key in (CORE if task == "core" else GUIDES):
+        if task == "all":
+            for key in GUIDES:
                 if not app.is_running():
                     break
                 show(app, key, initial, english, once=True)
