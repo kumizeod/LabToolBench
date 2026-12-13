@@ -13,6 +13,10 @@ DURATION = 16.0
 ASSET = "lab_jasco_ftir4700"
 
 
+def export_layer(layer, path):
+    path.write_text(layer.ExportToString().rstrip()+"\n",encoding="utf-8")
+
+
 def build():
     from pxr import Usd, UsdGeom as G, UsdPhysics as P, Gf
     scene = ROOT / "H1.usda"
@@ -33,6 +37,8 @@ def build():
         cube.AddScaleOp().Set(Gf.Vec3f(*size)/1000)
         cube.CreateDisplayColorAttr([color])
         P.CollisionAPI.Apply(cube.GetPrim())
+        if path.endswith("Window"):
+            cube.CreateDisplayOpacityAttr([.10])
 
     for name, (x,y,z), color in zip(("Beam","Return","Supply"),(SLOT,PARK,SOURCE),
                                     ((.24,.32,.48),*colors)):
@@ -40,15 +46,16 @@ def build():
             block(name+"/"+part,(x+u,y+v,z+w),(a,b,c),color)
         wall("Floor",0,0,-40.1,66,34,4)
         for sign,side in ((-1,"L"),(1,"R")):
-            wall(side,sign*29.5,0,2.95,7,14,82.1)
+            wall(side,sign*29.5,0,34.95,7,14,146.1)
             # Narrow side rails guide the frame edges. Each face has a central
             # beam opening, leaving the optical area accessible to the observer.
             for f,face in ((-1,"Front"),(1,"Rear")):
                 wall(side+face+"Rail",sign*23,f*3.4,3,6,3.2,82)
-                wall(side+face,sign*19.5,f*6,3,13,2,82)
+                wall(side+face,sign*19.5,f*6,34.95,13,2,146.1)
         for f,face in ((-1,"Front"),(1,"Rear")):
-            wall(face+"Bottom",0,f*6,-22,26,2,32)
-            wall(face+"Top",0,f*6,25,26,2,38)
+            wall(face+"Bottom",0,f*6,-22.05,26,2,32.1)
+            wall(face+"Top",0,f*6,57,26,2,102)
+            wall(face+"Window",0,f*6,0,26,2,12)
     for key,pos,color in zip(("A","B"),START,colors):
         card = G.Xform.Define(s,base+key)
         card.AddTranslateOp().Set(Gf.Vec3d(*pos)/1000)
@@ -75,7 +82,7 @@ def build():
     target.TransferContent(layer)
     # Compose relative to the final file location.
     target.subLayerPaths=["./"+ASSET+".usda"]
-    target.Export(str(scene))
+    export_layer(target,scene)
 
     # Matched control: only shorten the three upper guides. Keep film, bases,
     # optical opening, start poses, hand and success test unchanged.
@@ -94,12 +101,13 @@ def build():
                 for key in ("xformOp:scale","xformOp:translate"):
                     prop = original.GetAttribute(key)
                     value = prop.Get()
-                    value[2] -= .036 if key=="xformOp:scale" else .018
+                    delta = .036 if suffix.endswith("Rail") else .100
+                    value[2] -= delta if key=="xformOp:scale" else delta/2
                     changed.CreateAttribute(key,prop.GetTypeName(),custom=False).Set(value)
     copy = Sdf.Layer.CreateAnonymous()
     copy.TransferContent(control.GetRootLayer())
     copy.subLayerPaths=["./H1.usda"]
-    copy.Export(str(ROOT/"H1-open.usda"))
+    export_layer(copy,ROOT/"H1-open.usda")
 
 
 class Exchange:
@@ -107,6 +115,12 @@ class Exchange:
         from pxr import Gf, UsdGeom as G
         from labtool.pointer import pointer
         stage.SetEditTarget(stage.GetSessionLayer())
+        # Visual cutaway only. The collision geometry remains present.
+        for holder in ("Beam", "Supply", "Return"):
+            for part in ("FrontTop","FrontBottom","LFront","RFront","L"):
+                prim=stage.GetPrimAtPath("/World/Exchange/"+holder+"/"+part)
+                if prim and prim.IsActive():
+                    G.Imageable(prim).MakeInvisible()
         self.moves = [stage.GetPrimAtPath("/World/Exchange/"+k).GetAttribute("xformOp:translate")
                       for k in ("A","B")]
         self.cursor = pointer(stage,.075)

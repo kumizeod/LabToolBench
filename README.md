@@ -6,18 +6,27 @@
 
 [评测协议](docs/benchmark.md) · [任务设计](docs/suites.md) · [模型包](packages/) · [资产索引](catalog.json) · [来源与许可](NOTICE.md)
 
-> **主榜 0 项。** 原有 16 套指针动画仅展示资产和局部动作。T1–T6 已从试验计划撤出。D0 仅校准。原版总览图中的候选数量已过期。
+> **五项受限接触任务，主榜 0 项。** 已完成当前 FR3 裸指的几何排除、工作位姿检查和独立部件接触测试。Isaac Sim 整机抓取与通用工具对照尚未实测。原 16 套动画仅展示资产。T1–T6 已撤出试验，D0 仅校准。
 
-## 优先验证的任务
+## [五项任务、参考工具和复核方法](docs/five.md)
 
-[H1 透射样片换装与光路对准](docs/hard.md) 用同一台 FTIR 和两种合成卡座，检查狭窄入口对裸爪、通用工具、专用工具的影响。尚未通过物理准入。已配置 Isaac Sim Python 时执行
+| 任务 | 功能判据 |
+|---|---|
+| H1 FTIR 透射样片换装 | 两片各自归位，光束穿过指定窗口 |
+| H2 紫外可见光谱狭缝 | 缝宽与中心同时达标 |
+| H3 荧光光谱检偏器 | 理想透过率达到 25% ± 1.5 个百分点 |
+| H4 显微照明光阑 | 标定视场四角完整可见 |
+| H5 电化学可换圆片 | 边缘施力，圆片进入接收座且端面齐平 |
+
+限制来自自建夹具。H1 位于仪器附件区，H2–H5 在仪器旁单独演示。配置 Isaac Sim Python 后，将 H3 换成任一编号，关闭首个窗口后查看开放对照。
 
 ```bash
-python3 -m labtool guide --task H1
-python3 -m labtool guide --task H1-open
+python3 -m labtool list
+python3 -m labtool guide --task H3
+python3 -m labtool guide --task H3-open
 ```
 
-第一条展示受限卡座，关闭窗口后运行第二条查看开放对照。两者均为指针预览，FR3 静止。查看 [16 套历史模型总览](docs/overview.png)。
+指针预览时 FR3 静止，局部剖视保留碰撞。查看 [16 套历史模型总览](docs/overview.png)。图中的旧候选数量已过期。
 
 ## 16 套仪器与器具的指针操作动画
 

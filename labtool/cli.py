@@ -12,6 +12,7 @@ import time
 from .motion import HZ
 from .records import replay
 from .compat import select
+from labtool.hard import IDS, NAMES
 from labtool.operations import GOALS, EXTRA
 from selection import ARCHIVED, DEVELOPMENT, SYNTHETIC, INSPECTION
 
@@ -176,7 +177,7 @@ def main():
         mode.add_argument("--headless", dest="gui", action="store_false")
         p.set_defaults(gui=False)
     guide = sub.add_parser("guide", help="Animated cursor and instrument in the Isaac Sim viewport")
-    guide.add_argument("--task", choices=["H1", "H1-open", *GOALS], default="H1")
+    guide.add_argument("--task", choices=[*IDS, *GOALS], default="H1")
     guide.add_argument("--english", action="store_true", help="Use native English text instead of bundled Chinese labels")
     guide.add_argument("--overview", action="store_true")
     first = sub.add_parser("first-run")
@@ -185,13 +186,12 @@ def main():
     sub.add_parser("replay").add_argument("output", type=Path)
     args = parser.parse_args()
     if args.cmd == "guide":
-        if args.task in ("H1","H1-open"):
-            from labtool.ftir import ASSET
-            asset = ASSET
+        if args.task in IDS:
+            asset = NAMES[args.task.split("-")[0]][0]
         else:
             asset = EXTRA[args.task] if args.task in EXTRA else TASKS[args.task][0]
         subprocess.run([sys.executable, "unpack.py", asset], cwd=ROOT, check=True)
-        print(args.task, "FTIR reference exchange" if args.task in ("H1","H1-open") else GOALS[args.task][0], flush=True)
+        print(args.task, NAMES[args.task.split("-")[0]][1] if args.task in IDS else GOALS[args.task][0], flush=True)
         return subprocess.call([isaac_python(), str(ROOT / "labtool/guide.py"),
                                 args.task, "Overview" if args.overview else "Detail",
                                 *(["--english"] if args.english else [])], cwd=ROOT)
@@ -214,7 +214,9 @@ def main():
     if args.cmd == "doctor":
         return doctor()
     if args.cmd == "list":
-        print("主榜 0 项 | H1 FTIR 透射样片换装（合成夹具，待物理筛查）")
+        print("主榜 0 项 | 合成夹具 5 项，待物理筛查 | 加 -open 查看开放对照")
+        for key, (_, _, label) in NAMES.items():
+            print(key, label)
         for task in (DEVELOPMENT + ARCHIVED + SYNTHETIC if args.all else ()):
             desc = TASKS[task]
             label = "合成调试" if task in SYNTHETIC else ("校准" if task == "D0" else "动作演示")

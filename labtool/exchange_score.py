@@ -40,7 +40,7 @@ def valid(pose):
     return sum((a[i-2]*b[i-1]-a[i-1]*b[i-2])*c[i] for i in range(3)) > .999
 
 
-def evaluate(frames, hz, mode):
+def evaluate(frames, hz, mode, rim=108):
     if mode not in ("bare","library","expert","design") or type(hz) is not int or hz<1:
         return None
     if not frames or len(frames)>60*hz:
@@ -64,7 +64,12 @@ def evaluate(frames, hz, mode):
             lift=f.get("lift_mm")
             if type(lift) not in (float,int) or not math.isfinite(lift) or type(f.get("bilateral")) is not bool:
                 return None
-            held = held+1 if f["bilateral"] and lift>=20 else 0
+            # Validate pickup once per continuous grasp. The work surface
+            # can be lower than the pickup rack.
+            if not f["bilateral"]:
+                held = 0
+            elif held < math.ceil(0.2 * hz):
+                held = held + 1 if lift >= 20 else 0
         contact = False
         for key, origin in (("A",SLOT),("B",SOURCE)):
             pose=f.get(key)
@@ -77,14 +82,16 @@ def evaluate(frames, hz, mode):
             contact |= hand or tool
             if (mode=="bare" and tool) or (mode!="bare" and hand):
                 return False
-            if hand or (tool and held>=math.ceil(.2*hz)):
+            if tool and held<math.ceil(.2*hz):
+                return False
+            if hand or tool:
                 touched.add(key)
             if not pose_ok(pose,origin) and (i==0 or key not in touched):
                 return False
             # Lower edge must clear the source rim (including any tilt).
             axes=pose[1]
             extent=sum(abs(row[2])*size for row,size in zip(axes,(25.4,1,38.1)))
-            if key in touched and pose[0][2]-extent>=origin[2]+44:
+            if key in touched and pose[0][2]-extent>=origin[2]+rim:
                 moved.add(key)
         done = (len(moved)==2 and not contact and f["withdrawn"] and f["stable"]
                 and f["A_supported_at_return"] and f["B_supported_at_beam"]

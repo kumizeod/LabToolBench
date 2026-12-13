@@ -66,6 +66,12 @@ def check(name):
     for f in rows:
         f["source"]="physics"
     assert verdict(rows) is True
+    expert=[dict(f,tool_contact_A=f["hand_contact_A"],tool_contact_B=f["hand_contact_B"],
+                 hand_contact_A=False,hand_contact_B=False,bilateral=True,
+                 lift_mm=30 if i<20 else 0) for i,f in enumerate(rows)]
+    assert operation_result(name[:-5],expert,hz,"expert")
+    expert[40]["bilateral"]=False
+    assert not operation_result(name[:-5],expert,hz,"expert")
     assert not verdict(rows[:-1])
     for field in ("A_supported_at_return","B_supported_at_beam","withdrawn","stable","film_contact"):
         assert not verdict(rows[:-1]+[dict(rows[-1],**{field:not rows[-1][field]})])

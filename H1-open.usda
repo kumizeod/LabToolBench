@@ -34,14 +34,14 @@ def Xform "World"
 
             over "LFront"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.4855, -0.006, 0.1421)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.4855, -0.006, 0.14205)
             }
 
             over "LRear"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.4855, 0.006, 0.1421)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.4855, 0.006, 0.14205)
             }
 
             over "LFrontRail"
@@ -64,14 +64,14 @@ def Xform "World"
 
             over "RFront"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.5245, -0.006, 0.1421)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.5245, -0.006, 0.14205)
             }
 
             over "RRear"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.5245, 0.006, 0.1421)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.5245, 0.006, 0.14205)
             }
 
             over "RFrontRail"
@@ -104,19 +104,19 @@ def Xform "World"
             over "L"
             {
                 float3 xformOp:scale = (0.007, 0.014, 0.046099998)
-                double3 xformOp:translate = (0.4825, -0.324, 0.027050000000000008)
+                double3 xformOp:translate = (0.4825, -0.324, 0.027050000000000005)
             }
 
             over "LFront"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.4925, -0.33, 0.027100000000000003)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.4925, -0.33, 0.027050000000000005)
             }
 
             over "LRear"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.4925, -0.318, 0.027100000000000003)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.4925, -0.318, 0.027050000000000005)
             }
 
             over "LFrontRail"
@@ -134,19 +134,19 @@ def Xform "World"
             over "R"
             {
                 float3 xformOp:scale = (0.007, 0.014, 0.046099998)
-                double3 xformOp:translate = (0.5415, -0.324, 0.027050000000000008)
+                double3 xformOp:translate = (0.5415, -0.324, 0.027050000000000005)
             }
 
             over "RFront"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.5315, -0.33, 0.027100000000000003)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.5315, -0.33, 0.027050000000000005)
             }
 
             over "RRear"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.5315, -0.318, 0.027100000000000003)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.5315, -0.318, 0.027050000000000005)
             }
 
             over "RFrontRail"
@@ -179,19 +179,19 @@ def Xform "World"
             over "L"
             {
                 float3 xformOp:scale = (0.007, 0.014, 0.046099998)
-                double3 xformOp:translate = (0.3355, -0.324, 0.027050000000000008)
+                double3 xformOp:translate = (0.3355, -0.324, 0.027050000000000005)
             }
 
             over "LFront"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.34550000000000003, -0.33, 0.027100000000000003)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.34550000000000003, -0.33, 0.027050000000000005)
             }
 
             over "LRear"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.34550000000000003, -0.318, 0.027100000000000003)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.34550000000000003, -0.318, 0.027050000000000005)
             }
 
             over "LFrontRail"
@@ -209,19 +209,19 @@ def Xform "World"
             over "R"
             {
                 float3 xformOp:scale = (0.007, 0.014, 0.046099998)
-                double3 xformOp:translate = (0.3945, -0.324, 0.027050000000000008)
+                double3 xformOp:translate = (0.3945, -0.324, 0.027050000000000005)
             }
 
             over "RFront"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.3845, -0.33, 0.027100000000000003)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.3845, -0.33, 0.027050000000000005)
             }
 
             over "RRear"
             {
-                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
-                double3 xformOp:translate = (0.3845, -0.318, 0.027100000000000003)
+                float3 xformOp:scale = (0.013, 0.002, 0.046099998)
+                double3 xformOp:translate = (0.3845, -0.318, 0.027050000000000005)
             }
 
             over "RFrontRail"

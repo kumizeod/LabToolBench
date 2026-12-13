@@ -48,8 +48,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.007, 0.014, 0.0821)
-                double3 xformOp:translate = (0.47550000000000003, 0, 0.16005)
+                float3 xformOp:scale = (0.007, 0.014, 0.1461)
+                double3 xformOp:translate = (0.47550000000000003, 0, 0.19205000000000003)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -70,8 +70,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.4855, -0.006, 0.1601)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.4855, -0.006, 0.19205000000000003)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -92,8 +92,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.4855, 0.006, 0.1601)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.4855, 0.006, 0.19205000000000003)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -103,8 +103,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.007, 0.014, 0.0821)
-                double3 xformOp:translate = (0.5345, 0, 0.16005)
+                float3 xformOp:scale = (0.007, 0.014, 0.1461)
+                double3 xformOp:translate = (0.5345, 0, 0.19205000000000003)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -125,8 +125,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.5245, -0.006, 0.1601)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.5245, -0.006, 0.19205000000000003)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -147,8 +147,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.5245, 0.006, 0.1601)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.5245, 0.006, 0.19205000000000003)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -158,8 +158,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.032)
-                double3 xformOp:translate = (0.505, -0.006, 0.1351)
+                float3 xformOp:scale = (0.026, 0.002, 0.0321)
+                double3 xformOp:translate = (0.505, -0.006, 0.13504999999999998)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -169,8 +169,20 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.038)
-                double3 xformOp:translate = (0.505, -0.006, 0.1821)
+                float3 xformOp:scale = (0.026, 0.002, 0.102)
+                double3 xformOp:translate = (0.505, -0.006, 0.2141)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "FrontWindow" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
+                float[] primvars:displayOpacity = [0.1]
+                double size = 1
+                float3 xformOp:scale = (0.026, 0.002, 0.012)
+                double3 xformOp:translate = (0.505, -0.006, 0.1571)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -180,8 +192,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.032)
-                double3 xformOp:translate = (0.505, 0.006, 0.1351)
+                float3 xformOp:scale = (0.026, 0.002, 0.0321)
+                double3 xformOp:translate = (0.505, 0.006, 0.13504999999999998)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -191,8 +203,20 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.038)
-                double3 xformOp:translate = (0.505, 0.006, 0.1821)
+                float3 xformOp:scale = (0.026, 0.002, 0.102)
+                double3 xformOp:translate = (0.505, 0.006, 0.2141)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RearWindow" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.24, 0.32, 0.48)]
+                float[] primvars:displayOpacity = [0.1]
+                double size = 1
+                float3 xformOp:scale = (0.026, 0.002, 0.012)
+                double3 xformOp:translate = (0.505, 0.006, 0.1571)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -216,8 +240,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.007, 0.014, 0.0821)
-                double3 xformOp:translate = (0.3355, -0.324, 0.04505000000000001)
+                float3 xformOp:scale = (0.007, 0.014, 0.1461)
+                double3 xformOp:translate = (0.3355, -0.324, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -238,8 +262,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.34550000000000003, -0.33, 0.0451)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.34550000000000003, -0.33, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -260,8 +284,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.34550000000000003, -0.318, 0.0451)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.34550000000000003, -0.318, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -271,8 +295,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.007, 0.014, 0.0821)
-                double3 xformOp:translate = (0.3945, -0.324, 0.04505000000000001)
+                float3 xformOp:scale = (0.007, 0.014, 0.1461)
+                double3 xformOp:translate = (0.3945, -0.324, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -293,8 +317,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.3845, -0.33, 0.0451)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.3845, -0.33, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -315,8 +339,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.3845, -0.318, 0.0451)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.3845, -0.318, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -326,8 +350,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.032)
-                double3 xformOp:translate = (0.365, -0.33, 0.020100000000000003)
+                float3 xformOp:scale = (0.026, 0.002, 0.0321)
+                double3 xformOp:translate = (0.365, -0.33, 0.020050000000000002)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -337,8 +361,20 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.038)
-                double3 xformOp:translate = (0.365, -0.33, 0.06709999999999999)
+                float3 xformOp:scale = (0.026, 0.002, 0.102)
+                double3 xformOp:translate = (0.365, -0.33, 0.0991)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "FrontWindow" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
+                float[] primvars:displayOpacity = [0.1]
+                double size = 1
+                float3 xformOp:scale = (0.026, 0.002, 0.012)
+                double3 xformOp:translate = (0.365, -0.33, 0.042100000000000005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -348,8 +384,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.032)
-                double3 xformOp:translate = (0.365, -0.318, 0.020100000000000003)
+                float3 xformOp:scale = (0.026, 0.002, 0.0321)
+                double3 xformOp:translate = (0.365, -0.318, 0.020050000000000002)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -359,8 +395,20 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.038)
-                double3 xformOp:translate = (0.365, -0.318, 0.06709999999999999)
+                float3 xformOp:scale = (0.026, 0.002, 0.102)
+                double3 xformOp:translate = (0.365, -0.318, 0.0991)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RearWindow" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.91, 0.42, 0.07)]
+                float[] primvars:displayOpacity = [0.1]
+                double size = 1
+                float3 xformOp:scale = (0.026, 0.002, 0.012)
+                double3 xformOp:translate = (0.365, -0.318, 0.042100000000000005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -384,8 +432,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.007, 0.014, 0.0821)
-                double3 xformOp:translate = (0.4825, -0.324, 0.04505000000000001)
+                float3 xformOp:scale = (0.007, 0.014, 0.1461)
+                double3 xformOp:translate = (0.4825, -0.324, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -406,8 +454,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.4925, -0.33, 0.0451)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.4925, -0.33, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -428,8 +476,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.4925, -0.318, 0.0451)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.4925, -0.318, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -439,8 +487,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.007, 0.014, 0.0821)
-                double3 xformOp:translate = (0.5415, -0.324, 0.04505000000000001)
+                float3 xformOp:scale = (0.007, 0.014, 0.1461)
+                double3 xformOp:translate = (0.5415, -0.324, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -461,8 +509,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.5315, -0.33, 0.0451)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.5315, -0.33, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -483,8 +531,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.013, 0.002, 0.082)
-                double3 xformOp:translate = (0.5315, -0.318, 0.0451)
+                float3 xformOp:scale = (0.013, 0.002, 0.1461)
+                double3 xformOp:translate = (0.5315, -0.318, 0.07705000000000001)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -494,8 +542,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.032)
-                double3 xformOp:translate = (0.512, -0.33, 0.020100000000000003)
+                float3 xformOp:scale = (0.026, 0.002, 0.0321)
+                double3 xformOp:translate = (0.512, -0.33, 0.020050000000000002)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -505,8 +553,20 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.038)
-                double3 xformOp:translate = (0.512, -0.33, 0.06709999999999999)
+                float3 xformOp:scale = (0.026, 0.002, 0.102)
+                double3 xformOp:translate = (0.512, -0.33, 0.0991)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "FrontWindow" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
+                float[] primvars:displayOpacity = [0.1]
+                double size = 1
+                float3 xformOp:scale = (0.026, 0.002, 0.012)
+                double3 xformOp:translate = (0.512, -0.33, 0.042100000000000005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -516,8 +576,8 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.032)
-                double3 xformOp:translate = (0.512, -0.318, 0.020100000000000003)
+                float3 xformOp:scale = (0.026, 0.002, 0.0321)
+                double3 xformOp:translate = (0.512, -0.318, 0.020050000000000002)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -527,8 +587,20 @@ def Xform "World"
             {
                 color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
                 double size = 1
-                float3 xformOp:scale = (0.026, 0.002, 0.038)
-                double3 xformOp:translate = (0.512, -0.318, 0.06709999999999999)
+                float3 xformOp:scale = (0.026, 0.002, 0.102)
+                double3 xformOp:translate = (0.512, -0.318, 0.0991)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "RearWindow" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.02, 0.65, 0.56)]
+                float[] primvars:displayOpacity = [0.1]
+                double size = 1
+                float3 xformOp:scale = (0.026, 0.002, 0.012)
+                double3 xformOp:translate = (0.512, -0.318, 0.042100000000000005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }

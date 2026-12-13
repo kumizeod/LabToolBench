@@ -11,6 +11,7 @@ def show(app, task, initial, english=False):
     sys.path.insert(0, str(ROOT))
     from labtool.cards import CARDS
     from labtool.pointer import Illustration, DURATION, AccessDemo
+    from labtool.hard import IDS, NAMES, INFO
     from labtool.operations import EXTRA, GOALS
     import omni.timeline
     import omni.usd
@@ -18,7 +19,7 @@ def show(app, task, initial, english=False):
     from omni.kit.viewport.utility import get_active_viewport
 
     tasks = json.loads((ROOT / "tasks.json").read_text())
-    name = task if task in ("H1","H1-open") else EXTRA[task] if task in EXTRA else tasks[task][0]
+    name = task if task in IDS else EXTRA[task] if task in EXTRA else tasks[task][0]
     context = omni.usd.get_context()
     timeline = omni.timeline.get_timeline_interface()
     timeline.stop()
@@ -37,7 +38,11 @@ def show(app, task, initial, english=False):
             raise RuntimeError("Missing " + path)
     stage.SetEditTarget(stage.GetSessionLayer())
 
-    if task in ("H1","H1-open"):
+    base = task.split("-")[0]
+    if base in INFO:
+        from labtool.accessory import Motion
+        animation = Motion(stage,base)
+    elif task in ("H1","H1-open"):
         from labtool.ftir import Exchange, DURATION
         animation = Exchange(stage)
     else:
@@ -57,7 +62,10 @@ def show(app, task, initial, english=False):
         view.camera_path = "/World/Guide/Detail" if detail else "/World/Overview"
 
     camera(initial == "Detail")
-    if task in ("H1","H1-open"):
+    if base in INFO:
+        title = NAMES[base][1] + (" | Open" if task.endswith("-open") else "")
+        action, result, invariant = INFO[base]
+    elif task in ("H1","H1-open"):
         title = "FTIR | Reference exchange" if task == "H1" else "FTIR | Open control"
         action = "Park amber A, then seat teal B in the beam path."
         result = "Both supported, reference B aligned"
@@ -77,6 +85,8 @@ def show(app, task, initial, english=False):
                 ui.Label("Required: " + result.replace("_", " "), word_wrap=True, height=40)
                 ui.Label("Maintain: " + invariant.replace("_", " "), word_wrap=True, height=40)
                 ui.Label("Demonstration only. Outcome not verified.", height=32)
+            if base in INFO:
+                readout = ui.Label(animation.readout, height=21)
             phase = ui.Label("Preparing the demonstration", height=24)
             with ui.HStack(height=30):
                 ui.Button("Pause / Resume", clicked_fn=toggle)
@@ -91,6 +101,8 @@ def show(app, task, initial, english=False):
             elapsed = (elapsed + min(now - last, 0.1)) % DURATION
         last = now
         state = animation.update(elapsed)
+        if base in INFO:
+            readout.text = animation.readout
         phase.text = f"{state}    {elapsed:.1f} s"
         if timeline.is_playing():
             timeline.stop()
