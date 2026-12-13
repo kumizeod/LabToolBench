@@ -43,6 +43,16 @@ def run(app, meta, out):
     else:
         raise RuntimeError("asset loading timed out")
     stage.SetEditTarget(stage.GetSessionLayer())
+    if stage.GetPrimAtPath("/World/Guide"):
+        marks = ROOT / "guides" / "marks" / (meta["task"] + ".usda")
+        stage.MuteLayer(str(marks.resolve()))
+        if stage.GetPrimAtPath("/World/Guide"):
+            raise RuntimeError("guide still active in physics scene")
+        if meta["gui"]:
+            import omni.kit.viewport.utility as viewport
+            view = viewport.get_active_viewport()
+            if view is not None:
+                view.camera_path = "/World/Overview"
     arm = stage.GetPrimAtPath("/World/FR3")
     if not arm or not arm.HasAPI(UsdPhysics.ArticulationRootAPI):
         raise RuntimeError("missing FR3 articulation")

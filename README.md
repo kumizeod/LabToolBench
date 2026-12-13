@@ -14,9 +14,11 @@
 
 ![六项人手操作的方向与成功条件](docs/actions.png)
 
-运行 `python3 unpack.py` 后，在 Isaac Sim 中打开 [T1](guides/T1.usda)、[T2](guides/T2.usda)、[T3](guides/T3.usda)、[T4](guides/T4.usda)、[T5](guides/T5.usda) 或 [T6](guides/T6.usda)。保持暂停，选择 `/World/Guide/Detail` 看箭头，或用 `/World/Overview` 看 FR3 和仪器全景。隐藏 `/World/Guide` 即可关闭标注。
+在配置好 `LABTOOL_PYTHON` 的桌面工作站运行 `python3 -m labtool guide --task T2`。命令自动解包所选仪器，打开 Isaac Sim 并保持时间线停止。面板显示操作和候选成功条件。点 Detail 看局部，点 FR3 overview 看全景。启动时加 `--overview` 可先看全景。
 
-图中青色标出目标零件，场景保留原材质。蓝色箭头表示动作，弧长不代表目标角。仅在示意层隐藏外盖，碰撞仍保留。托盘标记没有碰撞。图中阈值为候选标准，不能用这些示意场景评分或推断裸爪能力。图和示意层基于 [Rigyd Inc. 的 CC BY 4.0 模型](NOTICE.md) 制作。
+T1 恒温器、T2 显微镜、T3 搅拌器、T4 离心机、T5 pH 计、T6 清洗槽的根目录 USD 场景默认加载三维箭头。直接打开时保持暂停，可选择 `/World/Guide/Detail` 相机。青色表示目标部件和放置区，蓝色箭头表示动作，弧长不代表目标角。标注层仅隐藏外盖的显示，不改变碰撞。托盘为视觉标记。查看模式不评分，不控制 FR3。
+
+使用自定义仿真程序时，在开始物理仿真前静音对应的 `guides/marks/T*.usda` 图层，恢复原始外盖和材质。仓库的物理运行器自动执行此步骤。可在有 OpenUSD 的环境下运行 `python3 check_guides.py` 检查。模型来源见 [Rigyd Inc. CC BY 4.0](NOTICE.md)。
 
 ## 六套跨学科仪器
 

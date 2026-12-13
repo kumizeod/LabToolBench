@@ -77,6 +77,16 @@ def _make(target,spec):
     cube(s,f'/World/Tool/Tip{i}',(x,0,h/2),(t,t,h),orange)
    dynamic(tool.GetPrim(),((a+t)*24*10+36*24*40+2*t*t*h)*1.2e-6)
  file=root/(target+'.usda')
+ # Viewer-only layer. The simulator mutes this layer before any physics step.
+ tasks=json.loads((root/'tasks.json').read_text())
+ for key in ('T1','T2','T3','T4','T5','T6'):
+  if tasks[key][0]==target:
+   layer=s.GetRootLayer()
+   layer.subLayerPaths=['./guides/marks/'+key+'.usda']
+   data=layer.customLayerData
+   data['cameraSettings']['boundCamera']='/World/Guide/Detail'
+   layer.customLayerData=data
+   break
  s.GetRootLayer().Export(str(file))
  test=Usd.Stage.Open(str(file))
  assert test.GetPrimAtPath('/World/Table')

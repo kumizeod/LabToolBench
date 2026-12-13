@@ -1,0 +1,158 @@
+#usda 1.0
+(
+    customLayerData = {
+    }
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "World"
+{
+    def Xform "Guide" (
+        doc = "把脱开状态的内盖仿件放到托盘。仅供静态示意，请勿播放。"
+    )
+    {
+        def Cylinder "Lift" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.144
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.005
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.511, 0, 0.283)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cone "Up" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.033999999999999975
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.016
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.511, 0, 0.28300000000000003)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Transfer" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.28
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.005
+            quatd xformOp:orient = (0.7071067811865476, 0.7071067811865475, 0, -0)
+            double3 xformOp:translate = (0.511, -0.14, 0.355)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Lower" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.294
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.005
+            quatd xformOp:orient = (6.123233995736766e-17, 0, 1, 0)
+            double3 xformOp:translate = (0.511, -0.28, 0.208)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cone "Down" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.036
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.016
+            quatd xformOp:orient = (6.123233995736766e-17, 0, 1, 0)
+            double3 xformOp:translate = (0.511, -0.28, 0.043)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cube "TrayMarker" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Guide/GoalTeal> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.02, 0.55, 0.49)]
+            double size = 1
+            float3 xformOp:scale = (0.2, 0.2, 0.01)
+            double3 xformOp:translate = (0.511, -0.28, 0.005)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Camera "Detail"
+        {
+            float2 clippingRange = (0.001, 20)
+            float focalLength = 19
+            matrix4d xformOp:transform = ( (0.7171351333107925, -0.6969341436400658, 0, 0), (0.44455113134170926, 0.4574366713805994, 0.7701467284219572, 0), (-0.5367415506499551, -0.552299276755751, 0.637866770337628, 0), (-0.20999999999999994, -0.84, 0.96, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Material "ArrowBlue"
+        {
+            token outputs:surface.connect = </World/Guide/ArrowBlue/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.004, 0.12, 0.92)
+                color3f inputs:emissiveColor = (0.005, 0.15, 0.86)
+                token outputs:surface
+            }
+        }
+
+        def Material "GoalTeal"
+        {
+            token outputs:surface.connect = </World/Guide/GoalTeal/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.008, 0.55, 0.43)
+                color3f inputs:emissiveColor = (0.002, 0.19, 0.13)
+                token outputs:surface
+            }
+        }
+    }
+
+    over "Stand"
+    {
+        over "Device"
+        {
+            over "main_lid"
+            {
+                custom token visibility = "invisible"
+            }
+
+            over "rotor_lid" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Guide/GoalTeal> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+        }
+    }
+}

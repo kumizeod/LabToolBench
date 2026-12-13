@@ -1,0 +1,394 @@
+#usda 1.0
+(
+    customLayerData = {
+    }
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "World"
+{
+    def Xform "Guide" (
+        doc = "在支架约束下使翼形螺钉达到目标角。仅供静态示意，请勿播放。"
+    )
+    {
+        def Cylinder "Arc00" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.00490085701647802
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.9415440651830225, 0.2856820243131249, 0.17855126519569545, -0)
+            double3 xformOp:translate = (0.5591930482207893, -0.007508877153262694, 0.39271653732242306)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc01" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478034
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.970031253194544, 0.206046780464819, 0.12877923779051173, -0)
+            double3 xformOp:translate = (0.5606291648260853, -0.009806663721736388, 0.3967718291826913)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc02" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478065
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.9891765099647806, 0.12442719348400796, 0.07776699592751173, -0)
+            double3 xformOp:translate = (0.5616183791488257, -0.011389406638120986, 0.40127782807023477)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc03" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.0049008570164779984
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.9987954562051725, 0.04160930461112442, 0.0260058153819482, -0)
+            double3 xformOp:translate = (0.5621226762373452, -0.012196281979752277, 0.4060613709747984)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc04" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478054
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.9987954562051725, -0.04160930461112394, -0.0260058153819479, 0)
+            double3 xformOp:translate = (0.5621226762373452, -0.012196281979752277, 0.4109386290252016)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc05" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478012
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.9891765099647803, -0.12442719348400905, -0.07776699592751242, 0)
+            double3 xformOp:translate = (0.5616183791488257, -0.011389406638120986, 0.41572217192976524)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc06" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478033
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.970031253194544, -0.20604678046481892, -0.1287792377905119, 0)
+            double3 xformOp:translate = (0.5606291648260853, -0.00980666372173639, 0.4202281708173086)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc07" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478061
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.9415440651830207, -0.2856820243131238, -0.17855126519570627, 0)
+            double3 xformOp:translate = (0.5591930482207892, -0.007508877153262694, 0.4242834626775769)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc08" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.00490085701647797
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.9039892931234432, -0.3625659940976206, -0.2266037463110036, 0)
+            double3 xformOp:translate = (0.5573652184886956, -0.004584349581912791, 0.42773220491861363)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc09" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478075
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.8577286100002723, -0.4359582551602094, -0.27247390947513955, 0)
+            double3 xformOp:translate = (0.5552159181013498, -0.001145468962159702, 0.43044186431017284)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478029
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.803207531480646, -0.5051519999065934, -0.31571999994161926, 0)
+            double3 xformOp:translate = (0.5528277434672962, 0.0026756104523259355, 0.43230831016143145)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478013
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.7409511253549591, -0.569480854749703, -0.35592553421856005, 0)
+            double3 xformOp:translate = (0.5502924707984179, 0.0067320467225314585, 0.4332598160050404)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc12" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478013
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.6715589548470182, -0.628325297651669, -0.3927033110322883, 0)
+            double3 xformOp:translate = (0.5477075292015822, 0.01086795327746854, 0.4332598160050404)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc13" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478027
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.5956993044924317, -0.6811186244597023, -0.4256991402873118, 0)
+            double3 xformOp:translate = (0.5451722565327038, 0.014924389547674062, 0.43230831016143145)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc14" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478076
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.5141027441932212, -0.7273524065768662, -0.45459525411055546, 0)
+            double3 xformOp:translate = (0.5427840818986502, 0.0187454689621597, 0.43044186431017284)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc15" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.0049008570164779715
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.42755509343028236, -0.7665813874074472, -0.47911336712963465, 0)
+            double3 xformOp:translate = (0.5406347815113045, 0.022184349581912788, 0.42773220491861363)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc16" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.00490085701647806
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.33688985339222005, -0.7984277704212526, -0.49901735651329415, 0)
+            double3 xformOp:translate = (0.5388069517792109, 0.02510887715326269, 0.4242834626775769)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc17" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478033
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.2429801799032638, -0.8225848575409033, -0.5141155359630649, 0)
+            double3 xformOp:translate = (0.5373708351739148, 0.027406663721736384, 0.4202281708173086)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc18" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.0049008570164780114
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.1467304744553657, -0.8388200028117846, -0.5242625017574124, 0)
+            double3 xformOp:translate = (0.5363816208511744, 0.028989406638120982, 0.41572217192976524)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc19" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.004900857016478054
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.049067674327415024, -0.8469768529100182, -0.5293605330686639, 0)
+            double3 xformOp:translate = (0.5358773237626548, 0.029796281979752273, 0.4109386290252016)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cylinder "Arc20" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.0049008570164779984
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.001875
+            quatd xformOp:orient = (0.04906767432741547, 0.8469768529100182, 0.5293605330686639, -0)
+            double3 xformOp:translate = (0.5358773237626548, 0.029796281979752273, 0.4060613709747984)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cone "Turn" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.014514233862723162
+            rel material:binding = </World/Guide/ArrowBlue> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            color3f[] primvars:displayColor = [(0.007, 0.11, 0.97)]
+            double radius = 0.006125
+            quatd xformOp:orient = (0.24298017990326298, 0.822584857540904, 0.5141155359630643, -0)
+            double3 xformOp:translate = (0.5378177374564704, 0.026691620069647287, 0.3972225362099665)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Camera "Detail"
+        {
+            float2 clippingRange = (0.001, 20)
+            float focalLength = 23
+            matrix4d xformOp:transform = ( (-0.52999894000318, 0.847998304005088, 0, 0), (-0.15483787070324254, -0.09677366918952661, 0.9831887360764882, 0), (0.8337423807097681, 0.521088987943605, 0.18259219384277628, -0), (0.6973997032008905, 0.10154981450055647, 0.44100000000000006, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Material "ArrowBlue"
+        {
+            token outputs:surface.connect = </World/Guide/ArrowBlue/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.004, 0.12, 0.92)
+                color3f inputs:emissiveColor = (0.005, 0.15, 0.86)
+                token outputs:surface
+            }
+        }
+
+        def Material "GoalTeal"
+        {
+            token outputs:surface.connect = </World/Guide/GoalTeal/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.008, 0.55, 0.43)
+                color3f inputs:emissiveColor = (0.002, 0.19, 0.13)
+                token outputs:surface
+            }
+        }
+    }
+
+    over "Stand"
+    {
+        over "Device"
+        {
+            over "flask_clamp_wing_screw" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Guide/GoalTeal> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+        }
+    }
+}

@@ -174,11 +174,20 @@ def main():
         mode.add_argument("--gui", action="store_true")
         mode.add_argument("--headless", dest="gui", action="store_false")
         p.set_defaults(gui=False)
+    guide = sub.add_parser("guide", help="Static Isaac Sim viewport with task arrows")
+    guide.add_argument("--task", choices=DEVELOPMENT[1:], default="T2")
+    guide.add_argument("--overview", action="store_true")
     first = sub.add_parser("first-run")
     first.add_argument("--gui", action="store_true")
     first.add_argument("--output", type=Path)
     sub.add_parser("replay").add_argument("output", type=Path)
     args = parser.parse_args()
+    if args.cmd == "guide":
+        asset = TASKS[args.task][0]
+        subprocess.run([sys.executable, "unpack.py", asset], cwd=ROOT, check=True)
+        print(args.task, TASKS[args.task][3], flush=True)
+        return subprocess.call([isaac_python(), str(ROOT / "labtool/guide.py"),
+                                args.task, "Overview" if args.overview else "Detail"], cwd=ROOT)
     if args.cmd == "first-run":
         for program in ("unpack.py", "test.py"):
             subprocess.run([sys.executable, program], cwd=ROOT, check=True)
