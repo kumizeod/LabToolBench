@@ -1,12 +1,13 @@
 """Offline example. Inputs MUST come from a trusted simulator-side recorder."""
 
 from pathlib import Path
+from labtool.operations import GOALS, EXTRA
 import sys, json, math
 
 TASKS = json.loads(Path(__file__).with_name("tasks.json").read_text())
 
 
-def score(task, frames, hz=120, mode="design"):
+def score_motion(task, frames, hz=120, mode="design"):
     kind = TASKS[task][2]
     assert mode in ("design", "library", "bare", "expert")
     if not frames or len(frames) > 60 * hz:
@@ -72,6 +73,65 @@ def score(task, frames, hz=120, mode="design"):
     )
 
 
+def operation_result(task, frames, hz=120, mode="design"):
+    """Only trusted, instrument-side observations may populate observation.
+
+    None = not assessable, False = observed failure. No guide is a recorder.
+    """
+    if task not in GOALS:
+        return score_motion(task, frames, hz, mode)
+    if not frames or hz <= 0 or not math.isfinite(hz) or len(frames) > hz * 60:
+        return False
+    if task in EXTRA:
+        # Access/cover previews are not functional instrument trials.
+        return None
+    if mode not in ("bare", "expert", "design", "library"):
+        raise ValueError("unknown evaluation mode")
+    _, event, outcome, guard = GOALS[task]
+    seen_contact = observed_event = False
+    held = stable = 0
+    for i, f in enumerate(frames):
+        if f.get("invalid") is True or f.get("step") != i:
+            return False
+        obs = f.get("observation")
+        if not isinstance(obs, dict) or f.get("source") != "instrument_observer":
+            return None
+        if any(type(obs.get(k)) is not bool for k in ("ready_at_start", event, outcome, guard)):
+            return None
+        if not obs[guard] or (i == 0 and (not obs["ready_at_start"] or obs[event] or obs[outcome])):
+            return False
+        if f.get("invalid") is not False:
+            return None
+        if mode == "bare":
+            contact = f.get("hand_target_contact") is True
+        else:
+            if mode == "design" and f.get("new_valid_design") is not True:
+                return False
+            lift = f.get("lift_mm")
+            grip = (f.get("bilateral") is True and type(lift) in (float,int)
+                    and math.isfinite(lift) and lift >= 20)
+            held = held+1 if grip else 0
+            contact = held >= math.ceil(.2*hz) and f.get("tool_target_contact") is True
+        seen_contact |= contact
+        if obs[event] and not seen_contact:
+            return False
+        observed_event |= obs[event] and contact
+        if obs[outcome] and not observed_event:
+            return False
+        released = f.get("released") is True and f.get("withdrawn") is True
+        quiet = (f.get("stable") is True and f.get("hand_target_contact") is False
+                 and (mode == "bare" or f.get("tool_target_contact") is False))
+        good = observed_event and obs[outcome] and released and quiet
+        stable = stable+1 if good else 0
+    return stable >= math.ceil(2*hz)
+
+
+def score(task, frames, hz=120, mode="design"):
+    # Fail closed in legacy boolean callers. CLI preserves the unverified state.
+    return operation_result(task, frames, hz, mode) is True
+
+
 if __name__ == "__main__":
     d = json.load(open(sys.argv[1]))
-    print(json.dumps({"success": score(d["task"], d["frames"], d["hz"], d["mode"])}))
+    result = operation_result(d["task"], d["frames"], d["hz"], d["mode"])
+    print(json.dumps({"success": result, "assessable": result is not None}))

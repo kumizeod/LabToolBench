@@ -10,11 +10,13 @@
 
 ![LabToolBench 仪器总览，含 6 项候选任务、6 套结构检查模型和 4 套储备模型](docs/overview.png)
 
-## T1–T6 指针操作动画
+## 16 套仪器与器具的指针操作动画
 
-![六项人手操作的方向与成功条件](docs/actions.png)
+[16 套模型的编号、演示动作和正确操作判据](docs/operations.md)
 
-在配置好 `LABTOOL_PYTHON` 的桌面工作站运行 `python3 -m labtool guide --task T2`。命令自动解包所选仪器，打开 Isaac Sim 并保持时间线停止。灰白色立体指针自动靠近青色零件，带动零件转动或取放，撤离后保持两秒再循环。使用 Pause / Resume 暂停或继续，Replay 从头播放。无需点击 Isaac Sim 的 Play。面板显示操作和候选成功条件。点 Detail 看局部，点 FR3 overview 看全景。启动时加 `--overview` 可先看全景。
+动画只展示动作。未验证操作结果时不判成功。新增十套仅供演示，电化学工作站使用临时接口护盖。
+
+在配置好 `LABTOOL_PYTHON` 的桌面工作站运行 `python3 -m labtool guide --task T2`。命令自动解包所选仪器，打开 Isaac Sim 并保持时间线停止。灰白色立体指针自动靠近青色零件，带动零件转动或取放，撤离后保持两秒再循环。使用 Pause / Resume 暂停或继续，Replay 从头播放。无需点击 Isaac Sim 的 Play。面板显示当前动作与待验证的机械条件。点 Detail 看局部，点 FR3 overview 看全景。启动时加 `--overview` 可先看全景。
 
 T1 恒温器、T2 显微镜、T3 搅拌器、T4 离心机、T5 pH 计、T6 清洗槽的根目录 USD 场景默认加载三维箭头。直接打开 USD 仅有静态箭头，动态指针请使用上述 guide 命令。直接打开时保持暂停，可选择 `/World/Guide/Detail` 相机。青色表示目标部件和放置区，蓝色箭头表示动作，弧长不代表目标角。标注层仅隐藏外盖的显示，不改变碰撞。托盘为视觉标记。查看模式不评分，不控制 FR3。
 

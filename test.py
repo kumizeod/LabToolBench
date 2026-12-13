@@ -1,4 +1,4 @@
-from score import score, TASKS
+from score import score, score_motion, TASKS
 import json
 from pathlib import Path
 
@@ -56,7 +56,9 @@ r = [
     for i in range(250)
 ]
 for t in ("T7", "T1", "T2", "T8"):
-    assert score(t, r, mode="bare")
+    assert score_motion(t, r, mode="bare")
+    if t in ("T1", "T2"):
+        assert not score(t, r, mode="bare")
     assert not score(t, r[:130], mode="bare")
 assert score("T9", frames())
 for key, value in [("left_mm", 5), ("right_mm", 5), ("both_contacts", False)]:

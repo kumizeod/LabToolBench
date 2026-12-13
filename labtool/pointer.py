@@ -136,3 +136,92 @@ class Illustration:
                 "Turn" if t<4.95 and self.task in ROTATE else
                 "Lift" if t<2.55 else "Transfer" if t<3.85 else "Lower" if t<4.95
                 else "Release" if t<5.95 else "Hold")
+
+
+def closest_surface(mesh, hint):
+    """Project a world-space contact onto a visible triangle or its boundary."""
+    world = mesh.ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+    points = [world.Transform(V(x)) for x in mesh.GetPointsAttr().Get()]
+    indices = mesh.GetFaceVertexIndicesAttr().Get()
+    best = min(points, key=lambda x: (x-hint).GetLength())
+    start = 0
+    for count in mesh.GetFaceVertexCountsAttr().Get():
+        a = points[indices[start]]
+        for j in range(start+1, start+count-1):
+            b, c = points[indices[j]], points[indices[j+1]]
+            u, v, w = b-a, c-a, hint-a
+            det = (u*u)*(v*v)-(u*v)**2
+            if det > 1e-22:
+                x = ((w*u)*(v*v)-(w*v)*(u*v))/det
+                y = ((w*v)*(u*u)-(w*u)*(u*v))/det
+                if min(x, y, 1-x-y) >= 0:
+                    projected = a+x*u+y*v
+                    if (projected-hint).GetLength() < (best-hint).GetLength():
+                        best = projected
+                    continue
+            for origin, d in ((a,u),(a,v),(b,c-b)):
+                if d*d > 0:
+                    edge = origin + d*max(0., min(1., ((hint-origin)*d)/(d*d)))
+                    if (edge-hint).GetLength() < (best-hint).GetLength():
+                        best = edge
+        start += count
+    return best
+
+
+class AccessDemo:
+    """Show access and return. Kinematic only, no observation or scoring."""
+    def __init__(self, stage, task):
+        from labtool.operations import MOTION
+        target, hint, pivot, amount, look, offset = MOTION[task]
+        stage.SetEditTarget(stage.GetSessionLayer())
+        G.Xform.Define(stage, "/World/Guide")
+        now = Usd.TimeCode.Default()
+        if task == "CHEM-103":
+            # The upstream shell has no articulation. A removable accessory
+            # represents a port cover, not an electrical connection.
+            cover = G.Cube.Define(stage, "/World/Guide/PortCover")
+            cover.CreateSizeAttr(1)
+            self.body = cover.GetPrim()
+            self.start = Gf.Matrix4d().SetScale(V(.010,.052,.019))*shift(V(.337,0,.077))
+            self.touch = V(*hint)
+        else:
+            self.body = stage.GetPrimAtPath("/World/Stand/Device/"+target)
+            self.start = G.Xformable(self.body).ComputeLocalToWorldTransform(now)
+            points = []
+            for p in Usd.PrimRange(self.body):
+                if p.IsA(G.Mesh) and p.GetName().startswith("Visual"):
+                    mesh = G.Mesh(p)
+                    points.append(closest_surface(mesh,V(*hint)))
+            self.touch = min(points, key=lambda v: (v-V(*hint)).GetLength())
+        S.MaterialBindingAPI.Apply(self.body).Bind(
+            finish(stage,"GoalTeal",(.015,.52,.45),(0,.085,.08)), S.Tokens.strongerThanDescendants)
+        self.inv = G.Xformable(self.body.GetParent()).ComputeLocalToWorldTransform(now).GetInverse()
+        self.move = G.Xformable(self.body).MakeMatrixXform()
+        self.pivot = V(*pivot) if pivot else None
+        self.axis = V(0,0,1) if task == "CHEM-160" else V(0,1,0)
+        self.amount = amount
+        self.cam = Gf.Matrix4d().SetLookAt(V(*look)+V(*offset), V(*look), V(0,0,1)).GetInverse()
+        camera = G.Camera.Define(stage,"/World/Guide/Detail")
+        camera.AddTransformOp().Set(self.cam)
+        camera.CreateClippingRangeAttr((.001,20))
+        camera.CreateFocalLengthAttr(14 if task == "CHEM-067" else 16)
+        self.size = V(*offset).GetLength()*.085
+        self.cursor = pointer(stage,self.size)
+        self.orient = (Gf.Matrix4d().SetRotate(Gf.Rotation(V(1,0,0),-27)) *
+                       Gf.Matrix4d().SetRotate(Gf.Rotation(V(0,0,1),-34)) *
+                       Gf.Matrix4d(self.cam.ExtractRotationMatrix(),V(0)))
+        self.update(0)
+
+    def update(self, t):
+        u = smooth(t,1.45,2.95)-smooth(t,3.45,4.95)
+        if self.pivot is None:
+            change = shift(V(*self.amount)*u)
+        else:
+            rotation = Gf.Matrix4d().SetRotate(Gf.Rotation(self.axis,self.amount*u))
+            change = shift(-self.pivot)*rotation*shift(self.pivot)
+        gap = 1-smooth(t,.18,1.22)+smooth(t,5.15,5.95)
+        tip = change.Transform(self.touch) + self.cam.TransformDir(V(-.47,-.34,.69))*self.size*gap
+        self.move.Set(self.start*change*self.inv)
+        self.cursor.Set(self.orient*shift(tip))
+        return ("Approach" if t<1.22 else "Contact" if t<1.45 else "Open" if t<2.95
+                else "Access" if t<3.45 else "Reseat" if t<4.95 else "Release" if t<5.95 else "Hold")

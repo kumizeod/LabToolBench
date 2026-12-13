@@ -45,3 +45,33 @@ for i in range(1, 7):
     assert Gf.IsClose(world(demo.body), demo.start, 1e-6)
     assert not stage.GetRootLayer().dirty
     print(key, "OK")
+
+from labtool.pointer import AccessDemo
+from labtool.operations import EXTRA, GOALS
+from pxr import UsdPhysics
+
+assert len(GOALS) == 16
+for key, asset in EXTRA.items():
+    stage = Usd.Stage.Open(str(root / (asset + ".usda")))
+    get = stage.GetPrimAtPath
+    hand = get("/World/FR3/fr3_link7")
+    rest = world(hand)
+    demo = AccessDemo(stage, key)
+    local = demo.start.GetInverse().Transform(demo.touch)
+    pointer = get("/World/Guide/Pointer")
+    assert not stage.GetCompositionErrors()
+    for frame in range(int(60*DURATION)):
+        t = frame/60
+        demo.update(t)
+        pose = world(demo.body)
+        assert world(hand) == rest
+        gap = (pose.Transform(local) - world(pointer).ExtractTranslation()).GetLength()
+        if 1.22 <= t <= 5.15:
+            assert gap < 1e-6
+        if 3 <= t <= 3.4:
+            assert not Gf.IsClose(pose, demo.start, 1e-5)
+        if t >= 6:
+            assert gap > .002 and Gf.IsClose(pose, demo.start, 1e-6)
+    assert not stage.GetRootLayer().dirty
+    assert not get("/World/Guide/Pointer").HasAPI(UsdPhysics.CollisionAPI)
+    print(key, "OK")

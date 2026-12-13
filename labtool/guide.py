@@ -5,25 +5,19 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-ACTIONS = {
-    "T1": "Lift the first block into the tray. Leave the second in place.",
-    "T2": "Turn the outer fine-focus knob to the requested angle.",
-    "T3": "Turn the clamp wing screw without moving the stand.",
-    "T4": "Move the detached inner lid to the tray. Leave the rotor in place.",
-    "T5": "Turn the height lock screw without sliding the support.",
-    "T6": "Lift the empty basket into the tray. Leave the bath in place.",
-}
 
 
 def show(app, task, initial):
     sys.path.insert(0, str(ROOT))
-    from labtool.pointer import Illustration, DURATION
+    from labtool.pointer import Illustration, DURATION, AccessDemo
+    from labtool.operations import EXTRA, GOALS
     import omni.timeline
     import omni.usd
     import omni.ui as ui
     from omni.kit.viewport.utility import get_active_viewport
 
-    name, target, kind, *_ = json.loads((ROOT / "tasks.json").read_text())[task]
+    tasks = json.loads((ROOT / "tasks.json").read_text())
+    name = EXTRA[task] if task in EXTRA else tasks[task][0]
     context = omni.usd.get_context()
     timeline = omni.timeline.get_timeline_interface()
     timeline.stop()
@@ -37,12 +31,12 @@ def show(app, task, initial):
             break
     else:
         raise RuntimeError("Timed out waiting for USD stage and viewport")
-    for path in ("/World/FR3", "/World/Guide/Detail", "/World/Stand/Device/" + target):
+    for path in ("/World/FR3", "/World/Stand/Device/base"):
         if not stage.GetPrimAtPath(path):
             raise RuntimeError("Missing " + path)
     stage.SetEditTarget(stage.GetSessionLayer())
 
-    animation = Illustration(stage, task, target)
+    animation = (AccessDemo(stage, task) if task in EXTRA else Illustration(stage, task, tasks[task][1]))
     elapsed = 0.0
     playing = True
 
@@ -58,16 +52,17 @@ def show(app, task, initial):
         view.camera_path = "/World/Guide/Detail" if detail else "/World/Overview"
 
     camera(initial == "Detail")
-    criterion = ("Example: %+.0f deg (tolerance 3 deg)." % animation.angle if kind == "rotate"
-                 else "Released and supported inside the tray.")
-    panel = ui.Window("LabToolBench | " + task, width=365, height=254)
+    action, event, result, invariant = GOALS[task]
+    criterion = "Required: " + result.replace("_", " ")
+    panel = ui.Window("LabToolBench | " + task, width=365, height=324)
     with panel.frame:
         with ui.VStack(spacing=5):
             phase = ui.Label(task, height=20)
-            ui.Label(ACTIONS[task], word_wrap=True, height=42)
-            ui.Label(criterion, height=20)
-            ui.Label("Withdraw and hold the result for 2 s.", height=20)
-            ui.Label("Illustration only. No live scoring.", height=20)
+            ui.Label(action, word_wrap=True, height=42)
+            ui.Label(criterion, word_wrap=True, height=40)
+            ui.Label("Maintain: " + invariant.replace("_", " "), height=30)
+            ui.Label("Release and withdraw. Observe for 2 s.", height=20)
+            ui.Label("DEMO ONLY   /   Outcome not verified", height=20)
             with ui.HStack(height=30):
                 ui.Button("Pause / Resume", clicked_fn=toggle)
                 ui.Button("Replay", clicked_fn=replay)
