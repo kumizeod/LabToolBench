@@ -78,6 +78,9 @@ def operation_result(task, frames, hz=120, mode="design"):
 
     None = not assessable, False = observed failure. No guide is a recorder.
     """
+    if task in ("H1", "H1-open"):
+        from labtool.exchange_score import evaluate
+        return evaluate(frames, hz, mode)
     if task not in GOALS:
         return score_motion(task, frames, hz, mode)
     if not frames or hz <= 0 or not math.isfinite(hz) or len(frames) > hz * 60:

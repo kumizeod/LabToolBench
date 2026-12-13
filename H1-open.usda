@@ -1,0 +1,240 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @./H1.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    over "Exchange"
+    {
+        over "Beam"
+        {
+            over "FrontTop" (
+                active = false
+            )
+            {
+            }
+
+            over "RearTop" (
+                active = false
+            )
+            {
+            }
+
+            over "L"
+            {
+                float3 xformOp:scale = (0.007, 0.014, 0.046099998)
+                double3 xformOp:translate = (0.47550000000000003, 0, 0.14205)
+            }
+
+            over "LFront"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.4855, -0.006, 0.1421)
+            }
+
+            over "LRear"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.4855, 0.006, 0.1421)
+            }
+
+            over "LFrontRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.482, -0.0034, 0.1421)
+            }
+
+            over "LRearRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.482, 0.0034, 0.1421)
+            }
+
+            over "R"
+            {
+                float3 xformOp:scale = (0.007, 0.014, 0.046099998)
+                double3 xformOp:translate = (0.5345, 0, 0.14205)
+            }
+
+            over "RFront"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.5245, -0.006, 0.1421)
+            }
+
+            over "RRear"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.5245, 0.006, 0.1421)
+            }
+
+            over "RFrontRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.528, -0.0034, 0.1421)
+            }
+
+            over "RRearRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.528, 0.0034, 0.1421)
+            }
+        }
+
+        over "Supply"
+        {
+            over "FrontTop" (
+                active = false
+            )
+            {
+            }
+
+            over "RearTop" (
+                active = false
+            )
+            {
+            }
+
+            over "L"
+            {
+                float3 xformOp:scale = (0.007, 0.014, 0.046099998)
+                double3 xformOp:translate = (0.4825, -0.324, 0.027050000000000008)
+            }
+
+            over "LFront"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.4925, -0.33, 0.027100000000000003)
+            }
+
+            over "LRear"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.4925, -0.318, 0.027100000000000003)
+            }
+
+            over "LFrontRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.489, -0.32739999999999997, 0.027100000000000003)
+            }
+
+            over "LRearRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.489, -0.32060000000000005, 0.027100000000000003)
+            }
+
+            over "R"
+            {
+                float3 xformOp:scale = (0.007, 0.014, 0.046099998)
+                double3 xformOp:translate = (0.5415, -0.324, 0.027050000000000008)
+            }
+
+            over "RFront"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.5315, -0.33, 0.027100000000000003)
+            }
+
+            over "RRear"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.5315, -0.318, 0.027100000000000003)
+            }
+
+            over "RFrontRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.535, -0.32739999999999997, 0.027100000000000003)
+            }
+
+            over "RRearRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.535, -0.32060000000000005, 0.027100000000000003)
+            }
+        }
+
+        over "Return"
+        {
+            over "FrontTop" (
+                active = false
+            )
+            {
+            }
+
+            over "RearTop" (
+                active = false
+            )
+            {
+            }
+
+            over "L"
+            {
+                float3 xformOp:scale = (0.007, 0.014, 0.046099998)
+                double3 xformOp:translate = (0.3355, -0.324, 0.027050000000000008)
+            }
+
+            over "LFront"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.34550000000000003, -0.33, 0.027100000000000003)
+            }
+
+            over "LRear"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.34550000000000003, -0.318, 0.027100000000000003)
+            }
+
+            over "LFrontRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.342, -0.32739999999999997, 0.027100000000000003)
+            }
+
+            over "LRearRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.342, -0.32060000000000005, 0.027100000000000003)
+            }
+
+            over "R"
+            {
+                float3 xformOp:scale = (0.007, 0.014, 0.046099998)
+                double3 xformOp:translate = (0.3945, -0.324, 0.027050000000000008)
+            }
+
+            over "RFront"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.3845, -0.33, 0.027100000000000003)
+            }
+
+            over "RRear"
+            {
+                float3 xformOp:scale = (0.013, 0.002, 0.046000004)
+                double3 xformOp:translate = (0.3845, -0.318, 0.027100000000000003)
+            }
+
+            over "RFrontRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.388, -0.32739999999999997, 0.027100000000000003)
+            }
+
+            over "RRearRail"
+            {
+                float3 xformOp:scale = (0.006, 0.0032000002, 0.046000004)
+                double3 xformOp:translate = (0.388, -0.32060000000000005, 0.027100000000000003)
+            }
+        }
+    }
+}

@@ -18,7 +18,7 @@ def show(app, task, initial, english=False):
     from omni.kit.viewport.utility import get_active_viewport
 
     tasks = json.loads((ROOT / "tasks.json").read_text())
-    name = EXTRA[task] if task in EXTRA else tasks[task][0]
+    name = task if task in ("H1","H1-open") else EXTRA[task] if task in EXTRA else tasks[task][0]
     context = omni.usd.get_context()
     timeline = omni.timeline.get_timeline_interface()
     timeline.stop()
@@ -37,7 +37,11 @@ def show(app, task, initial, english=False):
             raise RuntimeError("Missing " + path)
     stage.SetEditTarget(stage.GetSessionLayer())
 
-    animation = (AccessDemo(stage, task) if task in EXTRA else Illustration(stage, task, tasks[task][1]))
+    if task in ("H1","H1-open"):
+        from labtool.ftir import Exchange, DURATION
+        animation = Exchange(stage)
+    else:
+        animation = AccessDemo(stage, task) if task in EXTRA else Illustration(stage, task, tasks[task][1])
     elapsed = 0.0
     playing = True
 
@@ -53,8 +57,14 @@ def show(app, task, initial, english=False):
         view.camera_path = "/World/Guide/Detail" if detail else "/World/Overview"
 
     camera(initial == "Detail")
-    title = CARDS[task][0]
-    action, _, result, invariant = GOALS[task]
+    if task in ("H1","H1-open"):
+        title = "FTIR | Reference exchange" if task == "H1" else "FTIR | Open control"
+        action = "Park amber A, then seat teal B in the beam path."
+        result = "Both supported, reference B aligned"
+        invariant = "Keep both film faces untouched"
+    else:
+        title = CARDS[task][0]
+        action, _, result, invariant = GOALS[task]
     label = ROOT / "labtool" / "cards_zh" / (task + ".png")
     panel = ui.Window("LabToolBench | " + title, width=430, height=365)
     with panel.frame:
