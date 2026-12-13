@@ -22,9 +22,9 @@ H1 的两处卡座入口为 10 mm，2 mm 厚卡片在中部两侧各余 4 mm，�
 
 H1-open 仅降低上沿，露出 30.1 mm 的卡片。保持手、目标、初态、容差、动作预算一致。先证明裸爪在开放对照能完成相同的装片和对准，否则受限组的失败可能来自策略能力。使用全状态规划、人工遥操作反例搜索和最强固定库。统一时间和重试预算，保留全部失败和异常。不得人为禁止合法接触来制造难度。
 
-## 运行和检查
+## 运行和检查（历史夹具）
 
-- `python3 -m labtool guide --task H1` 自动解包 FTIR，播放动作示例。换成 `H1-open` 看开放对照。新原型使用英文面板。两者不保存任何物理成绩。
+- 原始夹具和对照为 H1.usda 和 H1-open.usda。新版 `python3 -m labtool guide --task I1` 只展示样片进入机内卡座，省略桌面供片步骤。
 - `python3 unpack.py lab_jasco_ftir4700` 后可直接打开根目录的两个 USD。安装 OpenUSD 和 numpy 后执行 `python3 check_exchange.py` 检查入口、样片沿示意轨迹与仪器及卡座的包围盒干涉、FR3 静止及评分反例。生成器为 `python3 -c 'from labtool.ftir import build; build()'`。
 - `python3 score.py trial.json` 接收独立裁判的 task、hz、mode、frames。仅供离线测试。每帧含连续 step、source=physics、B 位姿，格式为 [世界坐标毫米, 三个局部轴在世界系中的单位向量]，以及 [判定函数](../labtool/exchange_score.py) 所列接触、支撑、撤离和稳定标志。样片需有合法接触和离座记录；工具组另验抓持与抬起。全程不触碰薄膜。终态卡片中心偏差 ≤0.75 mm、角误差 ≤1.5°，卡片由测量座支撑。沿世界 Y 轴投射 22 × 8 mm 的光束，四角穿过 B 窗口前后两面。退出接触后连续稳定 2 秒。
 - `python3 check_trials.py 受限组记录目录` 检查 H1 的配对结果。每个 JSON 文件包含 task、baseline、seed、initial_state_sha256、termination、hz 和 frames。30 个独立初态（0–29），每个分别测 bare、rod、hook、fork、socket、expert，120 Hz，60 秒上限。每个基线单独优化。只有裸爪及四种固定工具各 0/30、人工专用工具 ≥24/30 才通过计数筛查。任何有效反例立即否决。设计器另用保留集，不参与挑选任务。
